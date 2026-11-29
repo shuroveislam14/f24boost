@@ -133,6 +133,20 @@
         /* ===== WALLET ===== */
         .wallet-card { background: linear-gradient(145deg, #24154f, #3a2285); border-radius: 20px; padding: 18px 20px; color: white; margin-bottom: 14px; transition: background 0.3s, color 0.3s; }
         .wallet-card .wallet-row { display: flex; justify-content: space-between; align-items: center; }
+        .multi-wallet-balances{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+        .multi-wallet-item{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 8px;min-width:0}
+        .multi-wallet-item small{display:block;opacity:.76;font-size:.68rem}
+        .multi-wallet-item strong{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .job-title{font-size:1.08rem!important;font-weight:800!important;line-height:1.35}
+        .job-meta .job-reward{font-size:1rem;font-weight:800;color:#8a641b;background:#fff7df;border-radius:9px;padding:4px 8px}
+        .submitted-jobs-accordion{margin:8px 0 12px}
+        .submitted-jobs-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;border:1px solid #e6e9ef;background:#fff;border-radius:12px;padding:12px 14px;font-weight:700;color:#252b35}
+        .submitted-jobs-submenu{display:none;padding:8px 10px;background:#f8f9fc;border:1px solid #e6e9ef;border-top:0;border-radius:0 0 12px 12px}
+        .submitted-jobs-accordion.open .submitted-jobs-submenu{display:grid;gap:7px}
+        .submitted-jobs-submenu button{border:0;background:#fff;text-align:left;padding:10px 12px;border-radius:9px;color:#343b48}
+        .toast-container{top:74px!important;right:10px!important;left:auto!important;max-width:min(300px,calc(100vw - 20px));}
+        .toast-container .alert{margin-bottom:7px;max-height:54px;overflow:hidden;box-shadow:0 5px 18px rgba(0,0,0,.13)}
+        @media(max-width:420px){.multi-wallet-item strong{font-size:.86rem}.job-title{font-size:1rem!important}}
         .wallet-card .coin-amount { font-size: 2rem; font-weight: 700; }
         .wallet-card .coin-amount small { font-size: 0.8rem; font-weight: 400; opacity: 0.7; }
         .wallet-card .wallet-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
@@ -978,7 +992,13 @@
         <div class="menu-sec">Navigation</div>
         <div class="menu-item active" data-page="home" onclick="navigateTo('home'); closeSideMenu();"><i class="fas fa-table-columns"></i> Dashboard</div>
         <div class="menu-item" data-page="search" onclick="navigateTo('search'); closeSideMenu();"><i class="fas fa-magnifying-glass"></i> Find Jobs</div>
-        <div class="menu-item" onclick="openMyProjects(); closeSideMenu();"><i class="fas fa-clipboard-check"></i> Submitted Jobs <span class="badge" id="sideProjectCount">0</span></div>
+        <div class="submitted-jobs-accordion" id="submittedJobsMenu">
+            <button class="submitted-jobs-toggle" type="button" onclick="toggleSubmittedJobsMenu()"><span><i class="fas fa-clipboard-check me-2"></i>Submitted Jobs <span class="badge" id="sideProjectCount">0</span></span><i class="fas fa-chevron-down"></i></button>
+            <div class="submitted-jobs-submenu">
+                <button type="button" onclick="openMyProjects();switchMyProjectsTab('myprojects');closeSideMenu()"><i class="fas fa-folder text-success me-2"></i>My Projects</button>
+                <button type="button" onclick="openMyProjects();switchMyProjectsTab('submissions');closeSideMenu()"><i class="fas fa-file-alt text-primary me-2"></i>My Submissions</button>
+            </div>
+        </div>
         <div class="menu-item" data-page="create" onclick="navigateTo('create'); closeSideMenu();"><i class="fas fa-circle-plus"></i> Create Project</div>
         <div class="menu-item" data-page="community" onclick="navigateTo('community'); closeSideMenu();"><i class="fas fa-users"></i> Community</div>
         <div class="menu-sec">Wallet</div>
@@ -1360,7 +1380,8 @@
                     <span class="web-user" onclick="event.stopPropagation();document.getElementById('webUserMenu').classList.toggle('open')"><span class="web-av" id="webAv"><i class="fas fa-user"></i></span><i class="fas fa-chevron-down" style="font-size:.65rem;"></i>
                         <div class="web-dd" id="webUserMenu">
                             <a onclick="navigateTo('profile')"><i class="fas fa-user"></i>Profile</a>
-                            <a onclick="openMyProjects()"><i class="fas fa-folder"></i>My Projects</a>
+                            <a onclick="openMyProjects();switchMyProjectsTab('myprojects')"><i class="fas fa-folder"></i>My Projects</a>
+                            <a onclick="openMyProjects();switchMyProjectsTab('submissions')"><i class="fas fa-file-alt"></i>My Submissions</a>
                             <a onclick="openVerify()"><i class="fas fa-id-card"></i>Verification</a>
                             <a onclick="goHome()"><i class="fas fa-globe"></i>ওয়েবসাইট হোম</a>
                             <a onclick="openPremiumPurchase()"><i class="fas fa-crown"></i>Premium</a>
@@ -1400,6 +1421,11 @@
                     <div class="wallet-row">
                         <div><div style="font-size:0.7rem;opacity:0.7;">Available Coin</div><div class="coin-amount" id="walletCoins">০ <small>Coin</small></div></div>
                         <div style="text-align:right;"><div style="font-size:0.7rem;opacity:0.7;">Pending</div><div style="font-weight:600;font-size:1.1rem;cursor:pointer;" id="pendingCoins" onclick="openTransactionHistory()">০</div></div>
+                    </div>
+                    <div class="multi-wallet-balances">
+                        <div class="multi-wallet-item"><small>Bangladeshi Taka</small><strong id="walletBdt">৳0.00</strong></div>
+                        <div class="multi-wallet-item"><small>US Dollar</small><strong id="walletUsd">$0.00</strong></div>
+                        <div class="multi-wallet-item"><small>Coin</small><strong id="walletCoinMini">0</strong></div>
                     </div>
                     <div class="wallet-actions">
                         <button class="btn-action" onclick="openBuyCoins()"><i class="fas fa-plus-circle me-1"></i>Buy</button>
@@ -1701,6 +1727,19 @@
         const ticketsRef = ref(db, 'support_tickets');
         const paymentMethodsRef = ref(db, 'payment_methods');
         const platformsRef = ref(db, 'platforms');
+
+        // Search history is stored under the signed-in user's Firebase profile.
+        async function saveAccountSearch(term) {
+            const value = String(term || '').trim();
+            if (!value || !currentUserKey) return;
+            try {
+                const snap = await get(ref(db, `users/${currentUserKey}/searchHistory`));
+                const old = snap.val() || {};
+                const entries = Object.values(old).filter(x => x && x.term && x.term.toLowerCase() !== value.toLowerCase());
+                entries.unshift({ term: value, searchedAt: Date.now() });
+                await set(ref(db, `users/${currentUserKey}/searchHistory`), entries.slice(0, 30));
+            } catch (e) { console.warn('Search history save failed', e); }
+        }
 
         // ===== GLOBALS =====
         let currentUser = null;
@@ -2248,6 +2287,11 @@
         // ==========================================================
         // ===== PULL TO REFRESH =====
         // ==========================================================
+        window.toggleSubmittedJobsMenu = function() {
+            const menu = document.getElementById('submittedJobsMenu');
+            if (menu) menu.classList.toggle('open');
+        };
+
         function setupPullToRefresh() {
             const homePage = document.getElementById('homePage');
             let startY = 0, isDragging = false;
@@ -2277,9 +2321,9 @@
         async function refreshHomePage() {
             const indicator = document.getElementById('pullRefreshIndicator');
             indicator.classList.add('show');
-            showToast('🔄 রিফ্রেশ করা হচ্ছে...');
             await loadProjects();
-            setTimeout(() => { indicator.classList.remove('show'); showToast('✅ রিফ্রেশ সম্পন্ন!'); }, 1000);
+            indicator.classList.remove('show');
+            showToast('✅ রিফ্রেশ সম্পন্ন!');
         }
 
         async function refreshCommunityFeed() {
@@ -2313,6 +2357,12 @@
         function updateUI() {
             document.getElementById('headerCoins').textContent = currentUser.coins || 0;
             document.getElementById('walletCoins').innerHTML = (currentUser.coins || 0) + ' <small>Coin</small>';
+            const bdt = Number(currentUser.bdtBalance || currentUser.bdt || 0);
+            const usd = Number(currentUser.usdBalance || currentUser.usd || 0);
+            const bdtEl = document.getElementById('walletBdt'), usdEl = document.getElementById('walletUsd'), coinMini = document.getElementById('walletCoinMini');
+            if (bdtEl) bdtEl.textContent = '৳' + bdt.toFixed(2);
+            if (usdEl) usdEl.textContent = '$' + usd.toFixed(2);
+            if (coinMini) coinMini.textContent = Number(currentUser.coins || 0).toLocaleString();
             document.getElementById('pendingCoins').textContent = currentUser.pendingCoins || 0;
             document.getElementById('totalEarned').textContent = currentUser.totalEarned || 0;
             document.getElementById('totalUsed').textContent = currentUser.totalUsed || 0;
@@ -2776,7 +2826,7 @@
                 html += `<div class="job-row" onclick="openProjectModal('${p.id}')">
                     <div class="job-ic" style="background:${ji.bg}"><i class="${ji.ic}"></i></div>
                     <div class="job-main"><div class="job-title">${p.title || 'শিরোনাম'}</div><div class="job-chips"><span class="plat">${p.platform || '—'}</span>${chips}</div>
-                        <div class="job-meta"><span><i class="fas fa-coins"></i>${p.reward || 0} Coin</span><span><i class="fas fa-users"></i>${p.remaining || 0}টি বাকি</span><span>${progress}%</span></div>
+                        <div class="job-meta"><span class="job-reward">${p.rewardCurrency === 'BDT' ? '৳' : p.rewardCurrency === 'USD' ? '$' : '🪙'} ${Number(p.reward || 0).toLocaleString()} ${p.rewardCurrency || 'Coin'}</span><span><i class="fas fa-users"></i>${p.remaining || 0}টি বাকি</span><span>${progress}%</span></div>
                         <div class="job-bar"><span style="width:${progress}%"></span></div></div>
                     <button class="job-join" ${isFull ? 'disabled' : ''} onclick="event.stopPropagation(); openProjectModal('${p.id}')">${isFull ? 'Full' : 'Join Now'}</button>
                 </div>`;
@@ -4824,6 +4874,12 @@
 
         window.showToast = function(msg) {
             const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const normalized = String(msg || '').replace(/<[^>]*>/g,'').trim();
+            if (container.dataset.lastMessage === normalized && Date.now() - Number(container.dataset.lastAt || 0) < 2500) return;
+            container.dataset.lastMessage = normalized;
+            container.dataset.lastAt = String(Date.now());
+            while (container.children.length >= 2) container.firstElementChild.remove();
             const toast = document.createElement('div');
             toast.className = 'alert alert-info alert-dismissible fade show shadow-sm';
             toast.role = 'alert';
