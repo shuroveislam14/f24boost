@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
     <meta name="description" content="F24 Boost — micro-task marketplace. Find projects, complete tasks, submit proof and track rewards." />
     <meta name="theme-color" content="#101014" />
-    <title>F24 Boost — Micro Task Marketplace</title>
+    <title>F24 Boost — Micro Task Marketplace | Updated</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <script type="importmap">
@@ -1418,14 +1418,15 @@
 
                 <!-- Wallet -->
                 <div class="wallet-card">
+                    <div class="d-flex justify-content-end mb-2"><span id="activeCurrencyModeBadge" style="font-size:.68rem;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:30px;">Active: Coin</span></div>
                     <div class="wallet-row">
-                        <div><div style="font-size:0.7rem;opacity:0.7;">Available Coin</div><div class="coin-amount" id="walletCoins">০ <small>Coin</small></div></div>
+                        <div id="walletCoinBlock"><div style="font-size:0.7rem;opacity:0.7;">Available Coin</div><div class="coin-amount" id="walletCoins">০ <small>Coin</small></div></div>
                         <div style="text-align:right;"><div style="font-size:0.7rem;opacity:0.7;">Pending</div><div style="font-weight:600;font-size:1.1rem;cursor:pointer;" id="pendingCoins" onclick="openTransactionHistory()">০</div></div>
                     </div>
                     <div class="multi-wallet-balances">
-                        <div class="multi-wallet-item"><small>Bangladeshi Taka</small><strong id="walletBdt">৳0.00</strong></div>
-                        <div class="multi-wallet-item"><small>US Dollar</small><strong id="walletUsd">$0.00</strong></div>
-                        <div class="multi-wallet-item"><small>Coin</small><strong id="walletCoinMini">0</strong></div>
+                        <div class="multi-wallet-item" id="walletBdtBlock"><small>Bangladeshi Taka</small><strong id="walletBdt">৳0.00</strong></div>
+                        <div class="multi-wallet-item" id="walletUsdBlock"><small>US Dollar</small><strong id="walletUsd">$0.00</strong></div>
+                        <div class="multi-wallet-item" id="walletCoinMiniBlock"><small>Coin</small><strong id="walletCoinMini">0</strong></div>
                     </div>
                     <div class="wallet-actions">
                         <button class="btn-action" onclick="openBuyCoins()"><i class="fas fa-plus-circle me-1"></i>Buy</button>
@@ -1727,6 +1728,22 @@
         const ticketsRef = ref(db, 'support_tickets');
         const paymentMethodsRef = ref(db, 'payment_methods');
         const platformsRef = ref(db, 'platforms');
+
+        // Global currency mode: display-only switch. Existing balances and historical transactions are never converted here.
+        let activeCurrencyMode = 'coin';
+        onValue(ref(db, 'settings/currencyMode'), (snap) => {
+            const cfg = snap.val() || {};
+            const mode = ['coin','bdt','usd'].includes(String(cfg.active || '').toLowerCase()) ? String(cfg.active).toLowerCase() : 'coin';
+            const enabled = cfg.enabled || { coin: true, bdt: true, usd: true };
+            activeCurrencyMode = enabled[mode] === false ? 'coin' : mode;
+            const labels = { coin: 'Coin Mode', bdt: 'BDT Mode', usd: 'USD Mode' };
+            const badge = document.getElementById('activeCurrencyModeBadge');
+            if (badge) badge.textContent = labels[activeCurrencyMode];
+            const visibility = { walletCoinBlock: activeCurrencyMode === 'coin', walletCoinMiniBlock: activeCurrencyMode === 'coin', walletBdtBlock: activeCurrencyMode === 'bdt', walletUsdBlock: activeCurrencyMode === 'usd' };
+            Object.entries(visibility).forEach(([id, show]) => { const el = document.getElementById(id); if (el) el.style.display = show ? '' : 'none'; });
+            const pending = document.getElementById('pendingCoins');
+            if (pending) pending.parentElement.style.display = activeCurrencyMode === 'coin' ? '' : 'none';
+        });
 
         // Search history is stored under the signed-in user's Firebase profile.
         async function saveAccountSearch(term) {
@@ -4723,7 +4740,10 @@
         // ==========================================================
         // ===== SEARCH =====
         // ==========================================================
+        let accountSearchSaveTimer = null;
         window.handleSearch = function(query) {
+            clearTimeout(accountSearchSaveTimer);
+            if (String(query || '').trim().length >= 2) accountSearchSaveTimer = setTimeout(() => saveAccountSearch(query), 650);
             if (forceUpdateRequired) { showForceUpdateModal(latestVersionInfo.version, latestVersionInfo.notes, latestVersionInfo.url); return; }
             const results = document.getElementById('searchResults');
             if (!query || query.trim().length < 2) { results.innerHTML = ''; return; }
@@ -5189,5 +5209,6 @@
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- F24 Boost Master Plan update: global currency-mode display + account search history debounce. Existing records are not migrated. -->
 </body>
 </html>
