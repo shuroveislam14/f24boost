@@ -14,7 +14,10 @@
     <title>F24 Boost — Micro Task Marketplace | Updated</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-    <script type="importmap">
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js">
+<script type="importmap">
         {
             "imports": {
                 "firebase/app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
@@ -139,6 +142,26 @@
         .multi-wallet-item strong{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         .job-title{font-size:1.08rem!important;font-weight:800!important;line-height:1.35}
         .job-meta .job-reward{font-size:1rem;font-weight:800;color:#8a641b;background:#fff7df;border-radius:9px;padding:4px 8px}
+
+        /* ===== STEP1: modern tabs, purple Submitted Jobs, work flow ===== */
+        .tab-container{display:flex;gap:8px;background:#f1edff;padding:5px;border-radius:14px;margin-bottom:14px;overflow-x:auto}
+        .tab-btn{flex:1;white-space:nowrap;border:0;background:transparent;color:#5b4b8a;font-weight:700;font-size:.85rem;padding:10px 14px;border-radius:10px;cursor:pointer;transition:all .2s}
+        .tab-btn.active{background:#6c3ce0;color:#fff;box-shadow:0 4px 12px rgba(108,60,224,.3)}
+        .help-section{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+        .submitted-jobs-toggle{background:linear-gradient(135deg,#6c3ce0,#5a2fd0)!important;color:#fff!important;border-color:#6c3ce0!important}
+        .submitted-jobs-toggle .fa-chevron-down{transition:transform .25s}
+        .submitted-jobs-accordion.open .submitted-jobs-toggle .fa-chevron-down{transform:rotate(180deg)}
+        .submitted-jobs-accordion.open .submitted-jobs-toggle{border-radius:12px 12px 0 0}
+        .submitted-jobs-submenu button{width:100%;font-weight:600}
+        .submitted-jobs-submenu button:hover{background:#efe9ff}
+        .work-next-card{text-align:center;padding:8px 4px}
+        .work-countdown{width:84px;height:84px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:#6c3ce0;border:6px solid #e8e0ff;border-top-color:#6c3ce0;animation:wspin 1s linear infinite}
+        .work-countdown span{animation:wspinr 1s linear infinite}
+        @keyframes wspin{to{transform:rotate(360deg)}} @keyframes wspinr{to{transform:rotate(-360deg)}}
+        .work-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+        .work-chip{border:2px solid #e2e8f0;background:#fff;border-radius:40px;padding:4px 12px;font-size:.75rem;font-weight:700;cursor:pointer}
+        .work-chip.active{border-color:#6c3ce0;background:#e8f0fe;color:#6c3ce0}
+        .work-preview{border:2px solid #e8e0ff;border-radius:16px;padding:12px;text-align:left;margin:10px 0}
         .submitted-jobs-accordion{margin:8px 0 12px}
         .submitted-jobs-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;border:1px solid #e6e9ef;background:#fff;border-radius:12px;padding:12px 14px;font-weight:700;color:#252b35}
         .submitted-jobs-submenu{display:none;padding:8px 10px;background:#f8f9fc;border:1px solid #e6e9ef;border-top:0;border-radius:0 0 12px 12px}
@@ -723,7 +746,7 @@
         #userApp { padding-bottom:0 !important; }
 
         /* ===== DARK LANDING ===== */
-        .lp-user { display:none; } .has-session .lp-user { display:inline-flex; } .has-session .lp-guest { display:none !important; }
+        .lp-user, .lp-guest { display:inline-flex; }
         body.on-landing { background:#0a0a1c !important; color:#fff !important; }
         .lp-head { background:rgba(10,10,28,.88); border-bottom:1px solid #1e2048; } .lp-brand { color:#fff; } .lp-links a { color:#a9abd6; } .lp-links a:hover { color:#fff; }
         .lp-btn.ghost { color:#fff; } .lp-btn.outline { background:#131431; color:#fff; border:1px solid #2b2e63; }
@@ -942,7 +965,149 @@
         .side-menu .menu-item.active { color:#8b692d !important; border-left-color:var(--f24-gold) !important; background:#f7f1e4 !important; }
         @media (max-width:700px) { .lp-live-section { padding:48px 0 !important; } }
 
-    </style>
+    
+.submitted-jobs-submenu{background:#1d1740!important;border-color:#3a2f6b!important}
+.submitted-jobs-submenu button{background:#130f2a!important;color:#fff!important}
+
+/* F24 BOOST PREMIUM SYSTEM — applied to the real user app */
+:root{--f24-navy:#111a45;--f24-purple:#352078;--f24-purple2:#5933c4;--f24-gold:#e6bd59;--f24-ink:#18234f;--f24-soft:#f4f6fc}
+body{background:#f3f5fb;color:#17224a;font-family:'Hind Siliguri','Segoe UI',sans-serif}
+body.dark-mode{background:#101326;color:#f6f4ff}
+#userApp .top-header,.app-header,.header-bar{background:linear-gradient(110deg,var(--f24-navy),var(--f24-purple))!important;color:#fff!important;box-shadow:0 8px 24px #17174722}
+#userApp .side-menu{background:linear-gradient(180deg,var(--f24-navy),var(--f24-purple))!important;color:#fff!important}
+#userApp .menu-item.active{background:linear-gradient(100deg,#e8c36a,#d7a940)!important;color:#241b3b!important;border-radius:0 14px 14px 0}
+#userApp .submitted-jobs-toggle{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.12)!important}
+#userApp .submitted-jobs-accordion.open .submitted-jobs-toggle{background:#342078!important;color:#fff!important}
+#userApp .project-card,#userApp .post-card,#userApp .submission-card,#userApp .search-wrap{border-radius:18px!important;box-shadow:0 5px 18px rgba(26,35,82,.06)}
+#userApp .wallet-card{background:linear-gradient(135deg,var(--f24-navy),var(--f24-purple))!important;border:1px solid rgba(230,189,89,.32)!important;box-shadow:0 14px 30px #19144b20}
+#userApp .btn-primary,#userApp .btn-action.primary{background:linear-gradient(110deg,var(--f24-gold),#d4a642)!important;border-color:#d4a642!important;color:#20183c!important}
+#userApp .task-filter-btn.active,#userApp .category-tab-btn.active{background:#e8edff!important;color:#38218a!important;border-color:#5a3bc1!important}
+#userApp .dashboard-welcome{position:relative;overflow:hidden;border-radius:24px;padding:22px;margin:10px 0 14px;color:#fff;background:linear-gradient(115deg,var(--f24-navy) 0%,var(--f24-purple2) 65%,#2585c8 100%);box-shadow:0 14px 32px #25205c24}
+#userApp .dashboard-welcome:after{content:'↗';position:absolute;right:18px;top:-26px;font-size:150px;line-height:1;color:#ffffff12;font-weight:900;pointer-events:none}
+#userApp .dashboard-welcome .welcome-eyebrow{font-size:.72rem;letter-spacing:.12em;opacity:.8;text-transform:uppercase}
+#userApp .dashboard-welcome h2{font-size:1.45rem;font-weight:800;margin:4px 0}
+#userApp .dashboard-welcome p{margin:0;color:#e3e8ff}
+#userApp .dashboard-mini-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+#userApp .dashboard-mini-stat{background:#fff;border:1px solid #e5e9f4;border-radius:17px;padding:14px;box-shadow:0 4px 14px #19245b08}
+#userApp .dashboard-mini-stat span{display:block;color:#687694;font-size:.78rem}
+#userApp .dashboard-mini-stat strong{display:block;color:#172451;font-size:1.35rem;margin-top:3px}
+#userApp .dashboard-notifications{background:#fff;border:1px solid #e6e9f3;border-radius:20px;padding:15px;margin:12px 0;box-shadow:0 5px 18px #19245b0b}
+#userApp .dashboard-notifications h3{font-size:1.05rem;font-weight:800;margin:0 0 10px;color:#1a2450}
+#userApp .dashboard-notification-item{padding:9px 0;border-top:1px solid #edf0f6;font-size:.84rem;color:#58627a}
+#userApp .dashboard-notification-item:first-of-type{border-top:0}
+#userApp #searchPage h5{font-size:1.35rem;font-weight:800;color:#172451}
+#userApp #searchPage .search-wrap{position:sticky;top:68px;z-index:30;background:#fff;border:1px solid #dfe5f1;padding:8px 14px;margin-bottom:12px}
+#userApp #searchPage .search-wrap input{font-size:1rem;min-height:42px}
+#userApp .learning-hero{background:linear-gradient(120deg,#171747,#5633b9);color:#fff;border-radius:24px;padding:22px;margin-bottom:16px}
+#userApp .learning-card{background:#fff;border:1px solid #e5e9f4;border-radius:18px;padding:16px;margin-bottom:12px}
+#userApp .learning-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#userApp .learning-team-card{text-align:center;background:#fff;border:1px solid #e5e9f4;border-radius:16px;padding:14px}
+#userApp .learning-team-card img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #e8d08d}
+#userApp .learning-team-card .team-placeholder{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin:auto;background:#f0edff;color:#4b31a5;font-size:1.8rem}
+#userApp .dashboard-quick-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+#userApp .dashboard-quick-links button{border:0;border-radius:16px;padding:12px 5px;background:#edf1ff;color:#283b83;font-weight:700;font-size:.72rem}
+#userApp .dashboard-quick-links i{display:block;font-size:1.2rem;margin-bottom:5px}
+@media(max-width:420px){#userApp .dashboard-welcome{padding:18px}#userApp .dashboard-mini-stat{padding:11px}#userApp .dashboard-quick-links{gap:6px}#userApp .dashboard-quick-links button{font-size:.66rem}}
+
+
+/* F24 premium refinement: balanced medium scale, calm navigation and dedicated job detail page */
+#userApp{font-size:15px!important;max-width:100%;}
+#userApp .container{max-width:1180px!important;}
+#userApp .submitted-jobs-toggle{background:#e9e7f1!important;color:#30285b!important;border:1px solid #d9d5e8!important;box-shadow:none!important;}
+#userApp .submitted-jobs-toggle .fa-chevron-down{color:#655b83!important;}
+#userApp .submitted-jobs-submenu{background:#f5f4f8!important;}
+#userApp .submitted-jobs-submenu button{background:transparent!important;color:#39334f!important;}
+#userApp .page-section{zoom:.94;}
+#jobDetailsPage{padding-bottom:28px;}
+.f24-job-detail{background:#fff;border:1px solid #e6e8ef;border-radius:22px;overflow:hidden;box-shadow:0 12px 34px rgba(26,31,56,.08);}
+.f24-job-detail-hero{width:100%;aspect-ratio:16/7;max-height:340px;background:#eef0f5;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.f24-job-detail-hero img{width:100%;height:100%;object-fit:cover;}
+.f24-job-detail-body{padding:clamp(18px,3vw,30px);}
+.f24-job-detail-body h2{font-size:clamp(1.25rem,2.4vw,1.8rem);font-weight:800;color:#1b2450;margin:8px 0 12px;}
+.f24-job-detail-block{padding:16px 0;border-top:1px solid #edf0f5;}
+.f24-job-detail-link{display:block;overflow-wrap:anywhere;background:#f5f6fb;padding:13px;border-radius:12px;color:#4534a0;}
+.f24-job-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+.f24-job-detail-actions button{border-radius:12px;padding:12px 20px;font-weight:700;}
+#landingPage .lp-about{padding:58px 0;background:linear-gradient(135deg,#f7f7fc,#fff);}
+#landingPage .lp-about-card{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:26px;align-items:center;background:#fff;border:1px solid #e8e6f1;border-radius:24px;padding:26px;box-shadow:0 12px 32px rgba(25,20,65,.07);}
+#landingPage .lp-about-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;background:#f0eef7;}
+#landingPage .lp-about-card h2{font-weight:800;color:#24154f;}
+@media(max-width:650px){#landingPage .lp-about-card{grid-template-columns:1fr;padding:18px;}#landingPage .lp-about-card img{max-width:170px;} .f24-job-detail-hero{aspect-ratio:16/9;}}
+
+/* === UI scale + desktop layout + fixes === */
+html{font-size:13.5px}
+body{font-size:.95rem}
+.page-section{max-width:1120px;margin-left:auto;margin-right:auto}
+.search-wrap{position:relative;display:flex;align-items:center;gap:8px}
+.search-wrap input{flex:1;border:1px solid #d9d4f0;border-radius:40px;padding:9px 16px;font-size:.9rem;outline:none;background:#fff}
+.search-wrap input:focus{border-color:#6c3ce0;box-shadow:0 0 0 3px rgba(108,60,224,.12)}
+.lp-team{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.lp-team-card{background:#fff;border:1px solid #edf2f7;border-radius:18px;padding:18px;text-align:center}
+.lp-team-card img{width:92px;height:92px;border-radius:50%;object-fit:cover;margin-bottom:10px}
+.lp-team-card b{display:block}.lp-team-card em{display:block;color:#6c3ce0;font-style:normal;font-size:.8rem}
+.lp-team-card p{font-size:.82rem;color:#5d6f80;margin:8px 0 0}
+.carousel-item img,.banner-content img{max-width:100%}
+@media(min-width:992px){html{font-size:14.5px}}
+
+/* === round 2: sidebar colour match, Find Jobs, premium polish === */
+#userApp .submitted-jobs-accordion{margin:0}
+#userApp .submitted-jobs-accordion .submitted-jobs-toggle,#userApp .submitted-jobs-accordion.open .submitted-jobs-toggle{background:transparent!important;border:0!important;border-left:3px solid transparent!important;border-radius:0!important;padding:12px 20px!important;font-weight:400!important;font-size:.9rem;color:inherit!important;box-shadow:none!important}
+#userApp .submitted-jobs-accordion .submitted-jobs-toggle:hover{background:rgba(255,255,255,.05)!important}
+#userApp .submitted-jobs-accordion .submitted-jobs-toggle i{color:#8a9aa8}
+#userApp .submitted-jobs-accordion .submitted-jobs-submenu{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;gap:0}
+#userApp .submitted-jobs-accordion .submitted-jobs-submenu button{background:transparent!important;color:inherit!important;font-weight:400!important;border-radius:0!important;padding:10px 20px 10px 40px!important;font-size:.88rem}
+#userApp .submitted-jobs-accordion .submitted-jobs-submenu button:hover{background:rgba(255,255,255,.05)!important}
+.btn-action.claim-gold{background:linear-gradient(110deg,#f9c74f,#f8961e)!important;color:#20183c!important;font-weight:700}
+#findJobsList{margin-top:12px}
+#searchPage .notice-bar{margin:12px 0}
+.wallet-card{box-shadow:0 14px 34px rgba(60,30,140,.28);border-radius:22px}
+.dashboard-welcome,.dashboard-notifications,.stat-card{box-shadow:0 6px 22px rgba(36,21,79,.07)}
+.project-card,.project-item{transition:transform .15s,box-shadow .2s}
+.project-card:hover,.project-item:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(36,21,79,.12)}
+
+.dash-wallet-quick,.dash-activity{background:#fff;border:1px solid #edf2f7;border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 6px 22px rgba(36,21,79,.07)}
+.dwq-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:#24154f}
+.dwq-head span{background:#fff6dc;color:#8b692d;border-radius:40px;padding:3px 12px;font-weight:700;font-size:.85rem}
+.dwq-head a{font-size:.8rem;color:#6c3ce0;cursor:pointer}
+.dwq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px}
+.dwq-grid button{border:0;background:#eef0ff;border-radius:14px;padding:12px 6px;font-size:.78rem;font-weight:600;color:#24154f;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s}
+.dwq-grid button:hover{transform:translateY(-2px)}.dwq-grid button i{font-size:1.1rem;color:#6c3ce0}
+.dwq-grid button.gold{background:linear-gradient(110deg,#f9c74f,#f8961e);color:#20183c}.dwq-grid button.gold i{color:#20183c}
+.dwq-grid button:disabled{opacity:.55}
+.da-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.da-chips span{font-size:.75rem;font-weight:700;border-radius:40px;padding:4px 12px}
+.da-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f1f4f9;font-size:.85rem}
+.da-row:last-child{border-bottom:0}.da-row small{display:block;color:#8a9aa8}
+.da-st{font-size:.7rem;font-weight:700;border-radius:40px;padding:3px 10px;white-space:nowrap}
+.st-pending{background:#fff3cd;color:#856404}.st-approved,.st-completed{background:#d1f2e0;color:#146c43}.st-rejected{background:#f8d7da;color:#b02a37}
+
+#submissionModal .submission-task-card{padding:12px;margin-bottom:10px}
+#submissionModal .file-input-wrap{padding:8px!important;display:flex;align-items:center;justify-content:center;gap:8px;min-height:0}
+#submissionModal .file-input-wrap i{font-size:1.1rem!important;margin:0!important}
+#submissionModal .file-input-wrap .small{display:none}
+#submissionModal .task-instruction,#submissionModal .alert-info{display:none}
+#submissionModal .big-link-box{padding:10px}
+.lvl-card{background:#fff;border:1px solid #edf2f7;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 6px 22px rgba(36,21,79,.07)}
+.lvl-hero{background:linear-gradient(135deg,#24154f,#5a2fd0);color:#fff;border-radius:22px;padding:18px;margin-bottom:12px}
+.lvl-hero b{font-size:2rem}.lvl-bar{height:8px;border-radius:8px;background:#e8e4f7;overflow:hidden;margin:4px 0 10px}.lvl-bar i{display:block;height:100%;background:linear-gradient(90deg,#f9c74f,#f8961e)}
+.lvl-row{display:grid;grid-template-columns:44px 1fr 1fr 1fr;gap:6px;font-size:.78rem;padding:8px 0;border-bottom:1px solid #f1f4f9;align-items:center}.lvl-row.cur{background:#f7f1e4;border-radius:10px;padding-left:6px}
+.level-badge{cursor:pointer}
+
+#welcomePopup{position:fixed;inset:0;background:rgba(10,8,30,.55);z-index:100000;display:flex;align-items:center;justify-content:center;padding:14px;animation:wpFade .25s}
+@keyframes wpFade{from{opacity:0}to{opacity:1}}
+#welcomePopup .wp-card{background:#fff;border-radius:24px;width:100%;max-width:440px;max-height:84vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+#welcomePopup .wp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 8px}
+#welcomePopup .wp-head b{flex:1;text-align:center;font-size:1rem;color:#1b1b2f}
+#welcomePopup .wp-x{width:40px;height:40px;border-radius:50%;border:0;background:#e91e63;color:#fff;font-size:1.3rem;line-height:1;flex-shrink:0}
+#welcomePopup .wp-body{padding:4px 16px 8px;overflow-y:auto;font-size:.9rem;color:#222;line-height:1.7;word-break:break-word}
+#welcomePopup .wp-body img{width:100%;border-radius:14px;margin:6px 0 10px;display:block}
+#welcomePopup .wp-body a{color:#0b7bd8}
+#welcomePopup .wp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#welcomePopup .wp-chips a{background:#eef4ff;border-radius:40px;padding:5px 14px;font-size:.8rem;text-decoration:none}
+#welcomePopup .wp-foot{display:flex;justify-content:flex-end;align-items:center;gap:18px;padding:12px 18px 16px}
+#welcomePopup .wp-skip{background:none;border:0;color:#0b7bd8;font-weight:600}
+#welcomePopup .wp-close{border:0;color:#fff;font-weight:600;border-radius:40px;padding:9px 26px;background:linear-gradient(110deg,#e91e63,#f4511e)}
+</style>
 </head>
 <body>
 
@@ -995,21 +1160,24 @@
         <div class="submitted-jobs-accordion" id="submittedJobsMenu">
             <button class="submitted-jobs-toggle" type="button" onclick="toggleSubmittedJobsMenu()"><span><i class="fas fa-clipboard-check me-2"></i>Submitted Jobs <span class="badge" id="sideProjectCount">0</span></span><i class="fas fa-chevron-down"></i></button>
             <div class="submitted-jobs-submenu">
-                <button type="button" onclick="openMyProjects();switchMyProjectsTab('myprojects');closeSideMenu()"><i class="fas fa-folder text-success me-2"></i>My Projects</button>
-                <button type="button" onclick="openMyProjects();switchMyProjectsTab('submissions');closeSideMenu()"><i class="fas fa-file-alt text-primary me-2"></i>My Submissions</button>
+                <button type="button" onclick="openMyProjects();closeSideMenu()"><i class="fas fa-folder text-success me-2"></i>My Projects</button>
+                <button type="button" onclick="openMySubmissions();closeSideMenu()"><i class="fas fa-file-alt text-primary me-2"></i>My Submissions</button>
             </div>
         </div>
         <div class="menu-item" data-page="create" onclick="navigateTo('create'); closeSideMenu();"><i class="fas fa-circle-plus"></i> Create Project</div>
         <div class="menu-item" data-page="community" onclick="navigateTo('community'); closeSideMenu();"><i class="fas fa-users"></i> Community</div>
         <div class="menu-sec">Wallet</div>
-        <div class="menu-item" onclick="openBuyCoins(); closeSideMenu();"><i class="fas fa-arrow-down-to-line"></i> Deposit</div>
-        <div class="menu-item" onclick="openWithdraw(); closeSideMenu();"><i class="fas fa-money-bill-transfer"></i> Withdraw</div>
+        <div class="menu-item" onclick="openBuyCoins(); closeSideMenu();"><i class="fas fa-download"></i> Deposit</div>
+        <div class="menu-item" onclick="openWithdraw(); closeSideMenu();"><i class="fas fa-money-bill-wave"></i> Withdraw</div>
+        <div class="menu-item" onclick="openConvertCoins(); closeSideMenu();"><i class="fas fa-right-left"></i> Coin Convert</div>
         <div class="menu-item" onclick="openTransactionHistory(); closeSideMenu();"><i class="fas fa-file-lines"></i> Wallet Statement</div>
+        <div class="menu-item" data-page="learning" onclick="navigateTo('learning'); closeSideMenu();"><i class="fas fa-graduation-cap"></i> Learning Center</div>
         <div class="menu-sec">Help &amp; Support</div>
-        <div class="menu-item" onclick="openInfo(); closeSideMenu();"><i class="fas fa-shield-halved"></i> FAQ ও Safety Tips</div>
+        <div class="menu-item" onclick="openInfo(); closeSideMenu();"><i class="fas fa-shield-halved"></i> FAQ and Safety Tips</div>
         <div class="menu-item" data-page="help" onclick="navigateTo('help'); closeSideMenu();"><i class="fas fa-headset"></i> Contact Support</div>
         <div class="menu-sec">Account</div>
         <div class="menu-item" onclick="openVerify(); closeSideMenu();"><i class="fas fa-id-card"></i> Verify ID <span class="badge" id="sideVerifyBadge" style="background:#6c757d;">—</span></div>
+        <div class="menu-item" onclick="openLevelUp(); closeSideMenu();"><i class="fas fa-ranking-star"></i> Level Up</div>
         <div class="menu-item" onclick="openReferral(); closeSideMenu();"><i class="fas fa-gift"></i> Refer &amp; Earn</div>
         <div class="menu-item" onclick="openLeaderboard(); closeSideMenu();"><i class="fas fa-trophy"></i> Leaderboard</div>
         <div class="menu-item" onclick="openPremiumPurchase(); closeSideMenu();"><i class="fas fa-crown"></i> Premium</div>
@@ -1097,16 +1265,8 @@
         </div>
     </div>
 
-    <!-- Submission Modal -->
-    <div class="modal-overlay" id="submissionModal">
-        <div class="modal-content" style="max-width:500px;max-height:90vh;overflow-y:auto;">
-            <button class="modal-close" onclick="closeModal('submissionModal')">&#215;</button>
-            <h5 class="fw-bold mb-3"><i class="fas fa-pencil-alt me-2 text-primary"></i>Submit Your Work</h5>
-            <div id="submissionContent"><p class="text-muted">Loading...</p></div>
-        </div>
-    </div>
-
-    <!-- User Profile Modal -->
+    <!-- Submission page (full page, not popup) -->
+<!-- User Profile Modal -->
     <div class="modal-overlay" id="userProfileModal">
         <div class="modal-content" style="max-width:450px;max-height:90vh;overflow-y:auto;">
             <button class="modal-close" onclick="closeModal('userProfileModal')">&#215;</button>
@@ -1114,16 +1274,21 @@
         </div>
     </div>
 
-    <!-- My Projects Modal -->
+    <!-- My Projects Modal (projects only) -->
     <div class="modal-overlay" id="myProjectsModal">
         <div class="modal-content" style="max-width:500px;max-height:90vh;overflow-y:auto;">
             <button class="modal-close" onclick="closeModal('myProjectsModal')">&#215;</button>
             <h5 class="fw-bold mb-3"><i class="fas fa-folder text-success me-2"></i>My Projects</h5>
-            <div class="tab-container">
-                <button class="tab-btn active" data-tab="myprojects" onclick="switchMyProjectsTab('myprojects')">My Projects</button>
-                <button class="tab-btn" data-tab="submissions" onclick="switchMyProjectsTab('submissions')">My Submissions</button>
-            </div>
             <div id="myProjectsContent"><div class="text-center text-muted py-3">Loading...</div></div>
+        </div>
+    </div>
+
+    <!-- My Submissions Modal (submissions only) -->
+    <div class="modal-overlay" id="mySubmissionsModal">
+        <div class="modal-content" style="max-width:500px;max-height:90vh;overflow-y:auto;">
+            <button class="modal-close" onclick="closeModal('mySubmissionsModal')">&#215;</button>
+            <h5 class="fw-bold mb-3"><i class="fas fa-file-alt text-primary me-2"></i>My Submissions</h5>
+            <div id="mySubmissionsContent"><div class="text-center text-muted py-3">Loading...</div></div>
         </div>
     </div>
 
@@ -1211,7 +1376,7 @@
     <div id="landingPage" style="display:none;">
         <header class="lp-head"><div class="lp-wrap lp-bar">
             <a class="lp-brand" onclick="goHome()"><span class="lp-mark"><i class="fas fa-crown"></i></span>F24 Boost</a>
-            <nav class="lp-links"><a href="#lp-how">কীভাবে কাজ করে</a><a href="#lp-calc">আয়ের হিসাব</a><a href="#lp-cats">কাজের ধরন</a><a href="#lp-plans">প্রিমিয়াম</a><a href="#lp-reviews">রিভিউ</a><a href="#lp-faq">প্রশ্নোত্তর</a></nav>
+            <nav class="lp-links"><a href="#lp-how">কীভাবে কাজ করে</a><a href="#lp-calc">আয়ের হিসাব</a><a href="#lp-cats">কাজের ধরন</a><a href="#lp-plans">প্রিমিয়াম</a><a href="#lp-reviews">রিভিউ</a><a href="#lp-about">About</a><a href="#lp-faq">প্রশ্নোত্তর</a></nav>
             <div class="lp-actions"><button class="lp-btn ghost lp-guest" onclick="goAuth('login')">লগইন</button><button class="lp-btn solid lp-guest" onclick="goAuth('register')">রেজিস্ট্রেশন</button><button class="lp-btn solid lp-user" onclick="enterDashboard()">ড্যাশবোর্ডে যান</button></div>
         </div></header>
 
@@ -1306,6 +1471,11 @@
         </div></div></section>
 
         <section class="lp-final"><div class="lp-wrap"><h2>আজই শুরু করুন</h2><p>রেজিস্ট্রেশন করে ভেরিফাই হোন, তারপর কাজ শুরু।</p><button class="lp-btn solid big" onclick="goAuth('register')">বিনামূল্যে রেজিস্ট্রেশন</button></div></section>
+        <section class="lp-about" id="lp-about"><div class="lp-wrap"><div class="lp-about-card">
+            <img id="landingAboutImage" src="https://placehold.co/480x480/24154f/ffffff?text=F24+Boost" alt="F24 Boost Founder / Team" loading="lazy">
+            <div><span class="lp-live-kicker">ABOUT F24 BOOST</span><h2 id="landingAboutTitle">F24 Boost সম্পর্কে</h2><p id="landingAboutDescription">F24 Boost একটি মাইক্রো-জব মার্কেটপ্লেস, যেখানে কাজ খোঁজা, কাজ সম্পন্ন করা এবং নিজের প্রজেক্ট পরিচালনা করা যায়। আমাদের লক্ষ্য হলো সহজ, স্বচ্ছ ও ব্যবহারবান্ধব একটি কাজের পরিবেশ তৈরি করা।</p><div id="landingAboutTeam" class="text-muted small">Earn · Work · Grow Together</div></div>
+        </div></div></section>
+        <section class="lp-sec" id="lp-team"><div class="lp-wrap"><h2 class="lp-h2">আমাদের টিম</h2><div class="lp-team" id="landingTeamGrid"></div></div></section>
         <footer class="lp-foot"><div class="lp-wrap"><span>© F24 Boost</span><span><a onclick="goAuth('login')">লগইন</a> · <a onclick="goAuth('register')">রেজিস্ট্রেশন</a></span></div></footer>
     </div>
 
@@ -1380,8 +1550,8 @@
                     <span class="web-user" onclick="event.stopPropagation();document.getElementById('webUserMenu').classList.toggle('open')"><span class="web-av" id="webAv"><i class="fas fa-user"></i></span><i class="fas fa-chevron-down" style="font-size:.65rem;"></i>
                         <div class="web-dd" id="webUserMenu">
                             <a onclick="navigateTo('profile')"><i class="fas fa-user"></i>Profile</a>
-                            <a onclick="openMyProjects();switchMyProjectsTab('myprojects')"><i class="fas fa-folder"></i>My Projects</a>
-                            <a onclick="openMyProjects();switchMyProjectsTab('submissions')"><i class="fas fa-file-alt"></i>My Submissions</a>
+                            <a onclick="openMyProjects()"><i class="fas fa-folder"></i>My Projects</a>
+                            <a onclick="openMySubmissions()"><i class="fas fa-file-alt"></i>My Submissions</a>
                             <a onclick="openVerify()"><i class="fas fa-id-card"></i>Verification</a>
                             <a onclick="goHome()"><i class="fas fa-globe"></i>ওয়েবসাইট হোম</a>
                             <a onclick="openPremiumPurchase()"><i class="fas fa-crown"></i>Premium</a>
@@ -1407,14 +1577,54 @@
                 </div>
 
                 <!-- Banner -->
-                <div id="bannerCarousel" class="carousel slide banner-slider" data-bs-ride="carousel">
+                <div id="bannerCarousel" class="carousel slide banner-slider" data-bs-ride="carousel" data-bs-interval="3500">
                     <div class="carousel-inner" id="bannerCarouselInner"></div>
                     <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
                     <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
                 </div>
 
-                <!-- Notice -->
-                <div class="notice-bar"><i class="fas fa-bullhorn notice-icon"></i><span class="notice-text" id="noticeText">স্বাগতম! নতুন প্রকল্প যোগ হয়েছে।</span></div>
+
+                <!-- Premium dashboard welcome + account summary -->
+                <section class="dashboard-welcome" id="dashboardWelcome">
+                    <div class="welcome-eyebrow">YOUR WORKSPACE</div>
+                    <h2 id="dashboardGreeting">স্বাগতম, F24 Boost-এ!</h2>
+                    <p id="dashboardJoinText">আপনার কাজ ও আয়ের অগ্রগতি এখানে দেখুন</p>
+                </section>
+                <div class="dashboard-mini-stats" id="dashboardMiniStats">
+                    <div class="dashboard-mini-stat"><span>মোট আয়</span><strong id="dashTotalEarned">0 Coin</strong></div>
+                    <div class="dashboard-mini-stat"><span>সম্পন্ন কাজ</span><strong id="dashCompletedTasks">0</strong></div>
+                    <div class="dashboard-mini-stat"><span>সদস্য হয়েছেন</span><strong id="dashJoinAge">—</strong></div>
+                    <div class="dashboard-mini-stat"><span>Downline</span><strong id="dashDownline">0</strong></div>
+                </div>
+                <div class="dashboard-quick-links">
+                    <button onclick="navigateTo('search')"><i class="fas fa-briefcase"></i>Find Jobs</button>
+                    <button onclick="openMyProjects()"><i class="fas fa-folder"></i>My Projects</button>
+                    <button onclick="openMySubmissions()"><i class="fas fa-file-lines"></i>Submissions</button>
+                    <button onclick="openReferral()"><i class="fas fa-gift"></i>Referral</button>
+                    <button onclick="openLevelUp()"><i class="fas fa-ranking-star"></i>Level Up</button>
+                </div>
+                <section class="dash-wallet-quick">
+  <div class="dwq-head"><b><i class="fas fa-wallet me-2"></i>ওয়ালেট</b><span id="dwqCoins">—</span></div>
+  <div class="dwq-grid">
+    <button onclick="openBuyCoins()"><i class="fas fa-download"></i>Deposit</button>
+    <button onclick="openWithdraw()"><i class="fas fa-money-bill-wave"></i>Withdraw</button>
+    <button onclick="openConvertCoins()"><i class="fas fa-right-left"></i>Convert</button>
+    <button onclick="openTransactionHistory()"><i class="fas fa-clock-rotate-left"></i>History</button>
+    <button class="gold" id="dailyClaimBtn" onclick="claimDailyReward()"><i class="fas fa-gift"></i>Daily Claim</button>
+  </div>
+</section>
+<section class="dash-activity">
+  <div class="dwq-head"><b><i class="fas fa-list-check me-2"></i>আমার সাম্প্রতিক কাজ</b><a onclick="openMySubmissions()">সব দেখুন</a></div>
+  <div class="da-chips" id="daChips"></div>
+  <div id="daList"><div class="small text-muted">লোড হচ্ছে...</div></div>
+  <div class="dwq-head mt-3"><b><i class="fas fa-money-bill-transfer me-2"></i>উইথড্র ও কনভার্ট</b></div>
+  <div id="daTx"><div class="small text-muted">লোড হচ্ছে...</div></div>
+</section>
+<div id="legacyDashHidden" style="display:none!important">
+<section class="dashboard-notifications" id="dashboardNotifications">
+                    <h3><i class="fas fa-bell me-2" style="color:#6846d6"></i>নোটিফিকেশন <button class="btn btn-sm btn-link float-end" onclick="window.openNotifications&&window.openNotifications()">সব দেখুন</button></h3>
+                    <div id="dashboardNotificationList"><div class="small text-muted">নোটিফিকেশন লোড হচ্ছে...</div></div>
+                </section>
 
                 <!-- Wallet -->
                 <div class="wallet-card">
@@ -1428,11 +1638,7 @@
                         <div class="multi-wallet-item" id="walletUsdBlock"><small>US Dollar</small><strong id="walletUsd">$0.00</strong></div>
                         <div class="multi-wallet-item" id="walletCoinMiniBlock"><small>Coin</small><strong id="walletCoinMini">0</strong></div>
                     </div>
-                    <div class="wallet-actions">
-                        <button class="btn-action" onclick="openBuyCoins()"><i class="fas fa-plus-circle me-1"></i>Buy</button>
-                        <button class="btn-action" onclick="openWithdraw()"><i class="fas fa-arrow-up me-1"></i>Withdraw</button>
-                        <button class="btn-action" onclick="openTransactionHistory()"><i class="fas fa-history me-1"></i>History</button>
-                    </div>
+                    
                     <div class="wallet-stats">
                         <div class="stat"><strong id="totalEarned">০</strong> Earned</div>
                         <div class="stat"><strong id="totalUsed">০</strong> Used</div>
@@ -1440,11 +1646,8 @@
                     </div>
                 </div>
 
-                <!-- Daily Reward -->
-                <div class="daily-reward">
-                    <div class="reward-info"><i class="fas fa-calendar-check"></i><div class="text">Daily Reward <small id="dailyRewardText">আজ চেক-ইন করুন</small></div></div>
-                    <button class="claim-btn" id="dailyClaimBtn" onclick="claimDailyReward()">Claim</button>
                 </div>
+<small id="dailyRewardText" style="display:none"></small>
 
                 <!-- Video Tutorial -->
                 <div id="videoTutorialSection" style="display:none;margin-bottom:14px;">
@@ -1462,6 +1665,35 @@
                     </div>
                 </div>
 
+                            </div>
+
+            <!-- ===== LEARNING CENTER / ABOUT ===== -->
+            <div class="page-section" id="submissionModal">
+                <button class="btn btn-sm btn-light rounded-pill mb-2" onclick="closeModal('submissionModal')"><i class="fas fa-arrow-left me-1"></i>ফিরে যান</button>
+                <h5 class="fw-bold mb-3"><i class="fas fa-pencil-alt me-2 text-primary"></i>কাজ জমা দিন</h5>
+                <div id="submissionContent"><p class="text-muted">Loading...</p></div>
+            </div>
+            <div class="page-section" id="levelPage">
+                <button class="btn btn-sm btn-light rounded-pill mb-2" onclick="navigateTo('home')"><i class="fas fa-arrow-left me-1"></i>হোম</button>
+                <div id="levelContent"><p class="text-muted">Loading...</p></div>
+            </div>
+            <div class="page-section" id="learningPage">
+                <div class="learning-hero"><div class="small text-uppercase opacity-75">F24 BOOST ACADEMY</div><h2 class="fw-bold mb-2">Learning Center</h2><p class="mb-0">কাজ শেখা, প্ল্যাটফর্ম বোঝা এবং F24 Boost সম্পর্কে জানুন।</p></div>
+                <section class="learning-card" id="learningAboutCard" style="display:none"><h4 class="fw-bold">About F24 Boost</h4><div id="learningAboutContent" class="text-muted">F24 Boost সম্পর্কে বিস্তারিত এখানে দেখানো হবে।</div></section>
+                <section class="learning-card" style="display:none"><h4 class="fw-bold mb-3"><i class="fas fa-users me-2 text-primary"></i>আমাদের টিম</h4><div id="learningTeamGrid" class="learning-team-grid"><div class="small text-muted">টিম তথ্য লোড হচ্ছে...</div></div></section>
+                <section class="learning-card"><h4 class="fw-bold mb-3"><i class="fas fa-circle-play me-2 text-primary"></i>ভিডিও সেশন ও টিউটোরিয়াল</h4><div id="learningTutorialList"><div class="small text-muted">টিউটোরিয়াল লোড হচ্ছে...</div></div></section>
+                <section class="learning-card"><h4 class="fw-bold mb-3"><i class="fas fa-headset me-2 text-primary"></i>Help Center</h4><div id="learningHelpLinks"></div></section>
+                <section class="learning-card"><h4 class="fw-bold mb-3"><i class="fas fa-share-nodes me-2 text-primary"></i>Stay Connected</h4><div id="learningSocialLinks"></div></section>
+            </div>
+
+            <!-- ===== SEARCH PAGE ===== -->
+            <div class="page-section" id="searchPage">
+                <h5 class="fw-bold mb-3"><i class="fas fa-magnifying-glass me-2 text-primary"></i>Find Jobs <small class="d-block text-muted fw-normal mt-1" style="font-size:.78rem">আপনার পছন্দের কাজ খুঁজুন ও ফিল্টার করুন</small></h5>
+                <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="searchInput2" placeholder="প্রকল্প, ক্রিয়েটর..." oninput="handleSearch(this.value)" /></div>
+                <div id="searchResults"></div>
+                <!-- Notice -->
+                <div class="notice-bar"><i class="fas fa-bullhorn notice-icon"></i><span class="notice-text" id="noticeText">স্বাগতম! নতুন প্রকল্প যোগ হয়েছে।</span></div>
+<div id="findJobsList">
                 <!-- Category Tabs -->
                 <div class="category-tabs" id="categoryTabs">
                     <button class="category-tab-btn active" data-category="all" onclick="selectCategory(this)"><i class="fas fa-th-large"></i>সব</button>
@@ -1487,13 +1719,13 @@
                 <!-- Projects -->
                 <h6 class="fw-bold mt-2"><i class="fas fa-list me-2"></i>Projects</h6>
                 <div class="project-grid" id="projectGrid"></div>
+</div>
             </div>
 
-            <!-- ===== SEARCH PAGE ===== -->
-            <div class="page-section" id="searchPage">
-                <h5 class="fw-bold mb-3"><i class="fas fa-search me-2 text-primary"></i>Search</h5>
-                <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="searchInput2" placeholder="প্রকল্প, ক্রিয়েটর..." oninput="handleSearch(this.value)" /></div>
-                <div id="searchResults"></div>
+            <!-- ===== DEDICATED MICRO JOB DETAILS PAGE ===== -->
+            <div class="page-section" id="jobDetailsPage">
+                <div class="d-flex align-items-center justify-content-between mb-3"><button class="btn btn-light rounded-pill" onclick="navigateTo('search')"><i class="fas fa-arrow-left me-2"></i>সব জব</button><span class="small text-muted">Job Details</span></div>
+                <div id="jobDetailsContent"><div class="text-center py-5 text-muted">একটি কাজ নির্বাচন করুন</div></div>
             </div>
 
             <!-- ===== CREATE PAGE ===== -->
@@ -1566,12 +1798,10 @@
                 <div class="create-post-area">
                     <textarea id="postInput" rows="2" placeholder="কী ভাবছেন? পোস্ট করুন..."></textarea>
                     <div class="post-tools">
-                        <button onclick="document.getElementById('postPhotoInput').click()"><i class="fas fa-image"></i> Photo</button>
-                        <button onclick="document.getElementById('postVideoInput').click()"><i class="fas fa-video"></i> Video</button>
+                        <button onclick="addPostMediaUrl('image')"><i class="fas fa-image"></i> Photo URL</button>
+                        <button onclick="addPostMediaUrl('video')"><i class="fas fa-video"></i> Video URL</button>
                         <button class="ms-auto btn btn-primary btn-sm rounded-pill px-3" onclick="createPost()"><i class="fas fa-paper-plane me-1"></i>Post</button>
                     </div>
-                    <input type="file" id="postPhotoInput" accept="image/*" style="display:none;" onchange="handlePostMedia(this, 'image')" />
-                    <input type="file" id="postVideoInput" accept="video/*" style="display:none;" onchange="handlePostMedia(this, 'video')" />
                     <div id="postMediaPreview" class="post-media-preview" style="display:none;"></div>
                     <div class="small text-muted mt-1" id="postPremiumHint" style="display:none;"><i class="fas fa-crown me-1" style="color:#f9c74f;"></i>প্রিমিয়াম ইউজার — পোস্ট সরাসরি পাবলিশ হবে</div>
                 </div>
@@ -1696,7 +1926,7 @@
     <!-- ============================================================ -->
     <script type="module">
         import { initializeApp } from "firebase/app";
-        import { getDatabase, ref, set, push, get, update, onValue, remove, increment, query, orderByChild, limitToLast } from "firebase/database";
+        import { getDatabase, ref, set, push, get, update, onValue, remove, increment, query, orderByChild, limitToLast, equalTo } from "firebase/database";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDbDnU34J_rYTcyhEUUzAh6lmft84YMCx4",
@@ -1712,6 +1942,21 @@
 
         // ===== REFERENCES =====
         const usersRef = ref(db, 'users');
+
+        let SITE_URL = (localStorage.getItem('f24_siteUrl') || location.origin).replace(/\/+$/,'');
+        onValue(ref(db, 'settings/siteUrl'), (sn) => { const v = sn.val(); if (v && /^https:\/\//.test(v)) { SITE_URL = v.replace(/\/+$/,''); localStorage.setItem('f24_siteUrl', SITE_URL); } });
+        const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('সংযোগ ধীর বা বন্ধ (timeout)')), ms))]);
+        async function findUserBy(field, value) {
+            if (!value) return null;
+            const snap = await get(query(usersRef, orderByChild(field), equalTo(value)));
+            if (!snap.exists()) return null;
+            const v = snap.val(); const k = Object.keys(v)[0];
+            return { key: k, user: v[k] };
+        }
+        async function findUserByLogin(id) {
+            for (const f of ['phone', 'email', 'username']) { const r = await findUserBy(f, id); if (r) return r; }
+            return null;
+        }
         const projectsRef = ref(db, 'projects');
         const settingsRef = ref(db, 'settings');
         const postsRef = ref(db, 'posts');
@@ -1769,6 +2014,9 @@
         let currentTaskFilter = 'all';
         let userSelectedScreenshotCount = 1;
         let myProjectsTab = 'myprojects';
+        let workCountdownTimer = null;
+        let workPlatformFilter = 'all';
+        let isSubmittingWork = false;
         let submissionsUnsubscribe = null;
         let projectsUnsubscribe = null;
         let adsData = {};
@@ -1904,12 +2152,9 @@
             if (newPass.length < 6) { status.innerHTML = '<span class="text-danger">পাসওয়ার্ড কমপক্ষে ৬ অক্ষর</span>'; return; }
             if (newPass !== confirmPass) { status.innerHTML = '<span class="text-danger">পাসওয়ার্ড মিলছে না</span>'; return; }
             try {
-                const snapshot = await get(usersRef);
-                const users = snapshot.val() || {};
                 let userKey = null;
-                for (const [key, user] of Object.entries(users)) {
-                    if (user.phone === phone && user.name === name) { userKey = key; break; }
-                }
+                const rh = await withTimeout(findUserBy('phone', phone), 15000);
+                if (rh && rh.user.name === name) userKey = rh.key;
                 if (!userKey) { status.innerHTML = '<span class="text-danger">এই ফোন ও নামে কোনো ইউজার নেই</span>'; return; }
                 const request = { userId: userKey, phone, name, newPassword: newPass, reason, status: 'pending', createdAt: Date.now(), adminNote: '' };
                 const newRef = push(passwordResetRef);
@@ -1954,21 +2199,27 @@
         });
 
         // ===== LOGIN =====
+        function setBtnLoading(btn, text) {
+            if (!btn) return () => {};
+            const orig = btn.innerHTML; btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>' + text;
+            return () => { btn.disabled = false; btn.innerHTML = orig; };
+        }
         document.getElementById('loginForm').addEventListener('submit', async function(e) {
             e.preventDefault();
+            if (this.dataset.busy === '1') return;
+            this.dataset.busy = '1';
+            const restoreBtn = setBtnLoading(this.querySelector('button[type="submit"]'), 'লগইন হচ্ছে, অপেক্ষা করুন...');
+            try { await loginSubmitInner(); } finally { restoreBtn(); this.dataset.busy = '0'; }
+        });
+        async function loginSubmitInner() {
             const email = document.getElementById('loginEmail').value.trim();
             const password = document.getElementById('loginPassword').value.trim();
             const msg = document.getElementById('loginMessage');
             if (!email || !password) { msg.innerHTML = '<span class="text-danger">সব ঘর পূরণ করুন</span>'; return; }
             try {
-                const snapshot = await get(usersRef);
-                const users = snapshot.val() || {};
-                let found = null, foundKey = null;
-                for (const [key, user] of Object.entries(users)) {
-                    if (user.phone === email || user.email === email || user.username === email) {
-                        found = user; foundKey = key; break;
-                    }
-                }
+                const hit = await withTimeout(findUserByLogin(email), 15000);
+                let found = hit ? hit.user : null, foundKey = hit ? hit.key : null;
                 if (!found) { msg.innerHTML = '<span class="text-danger">ইউজার পাওয়া যায়নি</span>'; return; }
                 if (found.password !== password) { msg.innerHTML = '<span class="text-danger">পাসওয়ার্ড ভুল</span>'; return; }
                 if (found.isBlocked) { msg.innerHTML = '<span class="text-danger">অ্যাকাউন্ট ব্লক করা হয়েছে</span>'; return; }
@@ -1976,11 +2227,17 @@
                 localStorage.setItem('f24_user', JSON.stringify({ key: foundKey, ...found }));
                 hideAutoLoginTimer();
                 enterApp();
-            } catch (error) { msg.innerHTML = '<span class="text-danger">সার্ভার সমস্যা, আবার চেষ্টা করুন</span>'; console.error('Login error:', error); }
-        });
+            } catch (error) { msg.innerHTML = '<span class="text-danger">সার্ভার সমস্যা: ' + ((error && (error.code || error.message)) || '') + '</span>'; console.error('Login error:', error); }
+        }
 
         // ===== REGISTER =====
         window.registerUser = async function() {
+            if (window.__regBusy) return;
+            window.__regBusy = true;
+            const rb = setBtnLoading(document.querySelector('[onclick="registerUser()"]'), 'অ্যাকাউন্ট তৈরি হচ্ছে, অপেক্ষা করুন...');
+            try { await registerUserInner(); } finally { rb(); window.__regBusy = false; }
+        };
+        async function registerUserInner() {
             const fullName = document.getElementById('regFullName').value.trim();
             const username = document.getElementById('regUsername').value.trim();
             const phone = document.getElementById('regPhone').value.trim();
@@ -1995,23 +2252,19 @@
             if (password.length < 6) { msg.innerHTML = '<span class="text-danger">পাসওয়ার্ড কমপক্ষে ৬ অক্ষর</span>'; return; }
             if (password !== confirmPass) { msg.innerHTML = '<span class="text-danger">পাসওয়ার্ড মিলছে না</span>'; return; }
             try {
-                const snapshot = await get(usersRef);
-                const users = snapshot.val() || {};
-                for (const [key, user] of Object.entries(users)) {
-                    if (user.username === username) { msg.innerHTML = '<span class="text-danger">ইউজারনেম নেওয়া হয়েছে</span>'; return; }
-                    if (user.phone === phone) { msg.innerHTML = '<span class="text-danger">ফোন নম্বর রেজিস্টার করা</span>'; return; }
-                    if (email && user.email === email) { msg.innerHTML = '<span class="text-danger">ইমেইল রেজিস্টার করা</span>'; return; }
-                }
+                const [dU, dP, dE] = await withTimeout(Promise.all([findUserBy('username', username), findUserBy('phone', phone), email ? findUserBy('email', email) : null]), 15000);
+                if (dU) { msg.innerHTML = '<span class="text-danger">ইউজারনেম নেওয়া হয়েছে</span>'; return; }
+                if (dP) { msg.innerHTML = '<span class="text-danger">ফোন নম্বর রেজিস্টার করা</span>'; return; }
+                if (dE) { msg.innerHTML = '<span class="text-danger">ইমেইল রেজিস্টার করা</span>'; return; }
                 let referrerId = null;
-                if (referralCode) {
-                    for (const [key, user] of Object.entries(users)) {
-                        if (user.referralCode === referralCode) { referrerId = key; break; }
-                    }
-                }
+                if (referralCode) { const rr = await findUserBy('referralCode', referralCode); if (rr) referrerId = rr.key; }
+                let newReferralCode = '';
+                for (let attempt=0; attempt<8; attempt++) { newReferralCode = 'F24' + Math.random().toString(36).slice(2,8).toUpperCase(); if (!(await findUserBy('referralCode', newReferralCode))) break; newReferralCode=''; }
+                if (!newReferralCode) throw new Error('Unique referral code তৈরি করা যায়নি, আবার চেষ্টা করুন।');
                 const newUser = {
                     name: fullName, username, phone, email: email || '',
                     password,
-                    referralCode: 'F24' + Math.random().toString(36).substring(2, 6).toUpperCase(),
+                    referralCode: newReferralCode,
                     profilePic: '',
                     level: 1, coins: 100, totalEarned: 0, totalUsed: 0, totalPurchased: 0,
                     isPremium: false, premiumExpiry: null, verified: false,
@@ -2023,36 +2276,18 @@
                 await set(newRef, newUser);
                 update(statsRef, { totalUsers: increment(1) });
                 if (referrerId) {
-                    const settingsSnap = await get(settingsRef);
-                    const settings = settingsSnap.val() || {};
-                    const bonusCoin = settings.referralBonusCoin || 50;
-                    const referrer = users[referrerId];
-                    if (referrer) {
-                        await Promise.all([
-                            update(ref(db, `users/${referrerId}`), {
-                                referralCount: (referrer.referralCount || 0) + 1,
-                                referralRewards: (referrer.referralRewards || 0) + bonusCoin,
-                                coins: (referrer.coins || 0) + bonusCoin
-                            }),
-                            (async () => {
-                                const notifRef = push(notificationsRef);
-                                await set(notifRef, {
-                                    userId: referrerId,
-                                    title: 'Referral Bonus',
-                                    message: `${fullName} রেফারেল করায় ${bonusCoin} Coin পেয়েছেন!`,
-                                    type: 'referral',
-                                    read: false,
-                                    timestamp: Date.now()
-                                });
-                            })()
-                        ]);
-                    }
+                    const referrer = (await get(ref(db, `users/${referrerId}`))).val() || {};
+                    await update(ref(db, `users/${referrerId}`), { referralCount: (referrer.referralCount || 0) + 1 });
+                    // Reward is intentionally deferred until the referred member completes the configured task milestone.
+                    await update(ref(db, `users/${newRef.key}`), { referralRewardStatus: 'pending', referralApprovedTasks: 0 });
+                    const notifRef = push(notificationsRef);
+                    await set(notifRef, { userId: referrerId, title: 'নতুন Referral যুক্ত হয়েছে', message: `${fullName} আপনার Referral Link দিয়ে রেজিস্ট্রেশন করেছেন। নির্ধারিত কাজ সম্পন্ন হলে Reward পাবেন।`, type: 'referral', read: false, timestamp: Date.now() });
                 }
                 msg.innerHTML = '<span class="text-success">✅ রেজিস্ট্রেশন সফল! লগইন করুন</span>';
                 setTimeout(showLoginForm, 1000);
                 document.getElementById('loginMessage').innerHTML = '<span class="text-success">🎉 অ্যাকাউন্ট তৈরি হয়েছে! লগইন করুন</span>';
             } catch (error) { msg.innerHTML = '<span class="text-danger">সার্ভার সমস্যা, আবার চেষ্টা করুন</span>'; console.error('Register error:', error); }
-        };
+        }
 
         // ==========================================================
         // ===== SPLASH + INIT =====
@@ -2131,7 +2366,7 @@
             document.getElementById('userApp').style.display = 'none';
             const timerDiv = document.getElementById('autoLoginTimer');
             timerDiv.style.display = 'block';
-            let countdown = 10;
+            let countdown = 1;
             document.getElementById('countdownDisplay').textContent = countdown;
             document.getElementById('loginEmail').value = currentUser.phone || currentUser.email || '';
             document.getElementById('loginPassword').value = currentUser.password || '';
@@ -2143,7 +2378,7 @@
                     hideAutoLoginTimer();
                     enterApp();
                 }
-            }, 1000);
+            }, 250);
             document.getElementById('loginForm').onsubmit = function(e) {
                 e.preventDefault();
                 clearInterval(autoLoginTimer);
@@ -2215,6 +2450,7 @@
         // ===== ENTER APP =====
         // ==========================================================
         function enterApp() {
+            setTimeout(() => { window.showWelcomePopup && window.showWelcomePopup(); }, 900);
             document.getElementById('landingPage').style.display = 'none'; document.body.classList.remove('on-landing');
             setTimeout(() => { if (needVerify() && !(verifyData && verifyData.status === 'pending')) openVerify(); }, 2500);
             hideAutoLoginTimer();
@@ -2356,12 +2592,14 @@
         function loadUserData() {
             if (!currentUser || !currentUserKey) return;
             updateUI();
+            renderDashboardNotifications();
             onValue(ref(db, `users/${currentUserKey}`), (snap) => {
                 if (snap.exists()) {
                     const userData = snap.val();
                     if (userData.isBlocked) { showToast('⚠️ অ্যাকাউন্ট ব্লক'); logoutUser(); return; }
                     currentUser = userData;
                     updateUI();
+                    renderDashboardNotifications();
                     updateDailyReward();
                     checkPremiumStatus();
                     updateSideMenu();
@@ -2372,6 +2610,7 @@
         }
 
         function updateUI() {
+            renderDashboardSummary();
             document.getElementById('headerCoins').textContent = currentUser.coins || 0;
             document.getElementById('walletCoins').innerHTML = (currentUser.coins || 0) + ' <small>Coin</small>';
             const bdt = Number(currentUser.bdtBalance || currentUser.bdt || 0);
@@ -2554,6 +2793,40 @@
         function applySettings(data) {
             if (data.notice) document.getElementById('noticeText').textContent = data.notice;
             if (data.dailyReward) { document.getElementById('dailyRewardText').textContent = data.dailyReward + ' Coin'; }
+            renderLearningCenter(data);
+            if(data.brandTheme){const t=data.brandTheme; if(/^#[0-9a-f]{6}$/i.test(t.primary||''))document.documentElement.style.setProperty('--f24-navy',t.primary); if(/^#[0-9a-f]{6}$/i.test(t.secondary||''))document.documentElement.style.setProperty('--f24-purple2',t.secondary); if(/^#[0-9a-f]{6}$/i.test(t.gold||''))document.documentElement.style.setProperty('--f24-gold',t.gold);}
+        }
+
+        function renderLearningCenter(settings) {
+            const about = settings.learningAbout || {};
+            const aboutBox = document.getElementById('learningAboutContent');
+            if (aboutBox) aboutBox.innerHTML = `<h5 class="fw-bold">${escapeHtml(about.title || 'Earn • Work • Grow Together')}</h5><p>${escapeHtml(about.description || 'F24 Boost একটি Micro Task Marketplace Platform। এখানে কাজ খোঁজা, কাজ সম্পন্ন করা এবং নিজের প্রজেক্ট পরিচালনার সুযোগ রয়েছে।')}</p>${about.imageUrl ? `<img src="${safeUrl(about.imageUrl)}" alt="About F24 Boost" loading="lazy" style="width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-top:8px">` : ''}`;
+            const teamBox = document.getElementById('learningTeamGrid');
+            if (teamBox) { const team = Array.isArray(about.team) ? about.team : []; teamBox.innerHTML = team.length ? team.map(m => `<article class="learning-team-card">${m.imageUrl ? `<img src="${safeUrl(m.imageUrl)}" alt="${escapeHtml(m.name||'Team member')}" loading="lazy">` : `<div class="team-placeholder"><i class="fas fa-user"></i></div>`}<h6 class="fw-bold mt-2 mb-1">${escapeHtml(m.name||'Team Member')}</h6><div class="small text-primary">${escapeHtml(m.role||'Team')}</div><p class="small text-muted mt-2 mb-0">${escapeHtml(m.bio||'')}</p></article>`).join('') : '<div class="small text-muted">টিম পরিচিতি শিগগিরই যুক্ত হবে।</div>'; }
+            const tutorialBox = document.getElementById('learningTutorialList');
+            if (tutorialBox) { const items = Array.isArray(settings.tutorialSessions) ? settings.tutorialSessions : []; tutorialBox.innerHTML = items.filter(x=>x.active!==false).map(x=>`<a class="d-flex align-items-center gap-3 text-decoration-none border-bottom py-3" href="${safeUrl(x.url)}" target="_blank" rel="noopener"><i class="fas fa-circle-play text-primary fa-lg"></i><span><strong class="d-block text-dark">${escapeHtml(x.title||'Video Tutorial')}</strong><small class="text-muted">${escapeHtml(x.section||'General')} · ${escapeHtml(x.description||'ভিডিও সেশন দেখুন')}</small></span><i class="fas fa-arrow-up-right-from-square ms-auto text-muted"></i></a>`).join('') || '<div class="small text-muted">এখনো কোনো ভিডিও সেশন প্রকাশ করা হয়নি।</div>'; }
+            const helpBox = document.getElementById('learningHelpLinks');
+            if (helpBox) { const links = Array.isArray(settings.helpCenterLinks) ? settings.helpCenterLinks : []; helpBox.innerHTML = links.map(x=>`<a class="btn btn-outline-primary btn-sm rounded-pill me-2 mb-2" href="${safeUrl(x.url)}" target="_blank" rel="noopener"><i class="fas fa-headset me-1"></i>${escapeHtml(x.label||'Support')}</a>`).join('') || '<span class="small text-muted">Help Center-এর লিংক Admin থেকে যুক্ত করা যাবে।</span>'; }
+            const socialBox=document.getElementById('learningSocialLinks'); if(socialBox){const social=settings.socialLinks||{};const names={facebook:'Facebook',youtube:'YouTube',telegram:'Telegram',whatsapp:'WhatsApp',instagram:'Instagram',website:'Website'};socialBox.innerHTML=Object.entries(names).filter(([k])=>social[k]).map(([k,label])=>`<a class="btn btn-light btn-sm rounded-pill me-2 mb-2" href="${safeUrl(social[k])}" target="_blank" rel="noopener">${label}</a>`).join('')||'<span class="small text-muted">Social link Admin থেকে যুক্ত করা যাবে।</span>'; }
+        }
+        function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+        function safeUrl(value){try{const u=new URL(String(value||''),location.href);return ['http:','https:'].includes(u.protocol)?u.href:'#';}catch(e){return '#';}}
+
+        function renderDashboardSummary() {
+            if (!currentUser) return;
+            const name = currentUser.name || currentUser.username || 'বন্ধু';
+            const greeting = document.getElementById('dashboardGreeting'); if(greeting) greeting.textContent = `Hello, ${name}! 👋`;
+            const joined = currentUser.joinDate ? new Date(currentUser.joinDate) : null;
+            const days = joined && !isNaN(joined) ? Math.max(0, Math.floor((Date.now()-joined.getTime())/86400000)) : null;
+            const joinText = document.getElementById('dashboardJoinText'); if(joinText) joinText.textContent = joined && !isNaN(joined) ? `F24 Boost-এ আপনার যাত্রা শুরু ${joined.toLocaleDateString()} · ${days} দিন সদস্য` : 'আপনার কাজ ও আয়ের অগ্রগতি এখানে দেখুন';
+            const earned=document.getElementById('dashTotalEarned'); if(earned) earned.textContent=`${Number(currentUser.totalEarned||0).toLocaleString()} Coin`;
+            const tasks=document.getElementById('dashCompletedTasks'); if(tasks) tasks.textContent=Number(currentUser.approvedTaskCount||currentUser.completedTasks||0).toLocaleString();
+            const age=document.getElementById('dashJoinAge'); if(age) age.textContent=days===null?'—':`${days} দিন`;
+            const down=document.getElementById('dashDownline'); if(down) down.textContent=Number(currentUser.downlineCount||currentUser.referralCount||0).toLocaleString();
+        }
+        function renderDashboardNotifications() {
+            const box=document.getElementById('dashboardNotificationList'); if(!box||!currentUserKey)return;
+            get(notificationsRef).then(s=>{const all=s.val()||{};const rows=Object.entries(all).filter(([k,n])=>n.userId===currentUserKey).sort((a,b)=>(b[1].timestamp||0)-(a[1].timestamp||0)).slice(0,3);box.innerHTML=rows.length?rows.map(([k,n])=>`<div class="dashboard-notification-item"><strong>${escapeHtml(n.title||'নোটিফিকেশন')}</strong><div>${escapeHtml(n.message||'')}</div><small>${n.timestamp?new Date(n.timestamp).toLocaleString():''}</small></div>`).join(''):'<div class="small text-muted">এখনো কোনো নোটিফিকেশন নেই।</div>';}).catch(()=>{box.innerHTML='<div class="small text-muted">নোটিফিকেশন লোড করা যায়নি।</div>';});
         }
 
         // ==========================================================
@@ -2691,7 +2964,7 @@
 
         function renderBannerAds() {
             const container = document.getElementById('bannerCarouselInner');
-            const bannerAds = getActiveAds('home_banner');
+            const bannerAds = getActiveAds('home_banner').slice(0, 15);
             if (bannerAds.length === 0) {
                 container.innerHTML = `
                     <div class="carousel-item active"><div class="banner-content" style="background:linear-gradient(145deg,#6c3ce0,#0b5ed7);"></div></div>
@@ -2840,12 +3113,12 @@
                 const isPremiumCreator = p.creatorPremium || false;
                 const isFull = p.remaining <= 0;
                 const ji = jobIcon(p); const chips = String(p.taskNames || '').split(',').map(t => t.trim()).filter(Boolean).slice(0, 3).map(t => `<span>${t}</span>`).join('');
-                html += `<div class="job-row" onclick="openProjectModal('${p.id}')">
+                html += `<div class="job-row" onclick="openProjectDetails('${p.id}')">
                     <div class="job-ic" style="background:${ji.bg}"><i class="${ji.ic}"></i></div>
                     <div class="job-main"><div class="job-title">${p.title || 'শিরোনাম'}</div><div class="job-chips"><span class="plat">${p.platform || '—'}</span>${chips}</div>
                         <div class="job-meta"><span class="job-reward">${p.rewardCurrency === 'BDT' ? '৳' : p.rewardCurrency === 'USD' ? '$' : '🪙'} ${Number(p.reward || 0).toLocaleString()} ${p.rewardCurrency || 'Coin'}</span><span><i class="fas fa-users"></i>${p.remaining || 0}টি বাকি</span><span>${progress}%</span></div>
                         <div class="job-bar"><span style="width:${progress}%"></span></div></div>
-                    <button class="job-join" ${isFull ? 'disabled' : ''} onclick="event.stopPropagation(); openProjectModal('${p.id}')">${isFull ? 'Full' : 'Join Now'}</button>
+                    <button class="job-join" ${isFull ? 'disabled' : ''} onclick="event.stopPropagation(); openProjectDetails('${p.id}')">${isFull ? 'Full' : 'Join Now'}</button>
                 </div>`;
                 if (ad && (index + 1) % 2 === 0 && index !== projects.length - 1) {
                     html += `
@@ -3063,8 +3336,8 @@
         };
 
         window.shareProject = function(projectId) {
-            const url = `https://f24boost.com/project/${projectId}`;
-            if (navigator.share) { navigator.share({ title: 'F24 Boost Project', url: url }).catch(() => {}); }
+            const url = `${SITE_URL}/project/${projectId}`;
+            if (navigator.share) { navigator.share({ title: 'F24 Boost Project', url: url }).catch(() => { navigator.clipboard.writeText(url).then(() => showToast('✅ লিংক কপি করা হয়েছে')).catch(() => showToast('📋 লিংক: ' + url)); }); }
             else { navigator.clipboard.writeText(url).then(() => showToast('✅ লিংক কপি করা হয়েছে')).catch(() => showToast('📋 লিংক: ' + url)); }
         };
 
@@ -3203,6 +3476,9 @@
         window.closeModal = function(modalId) {
             const modal = document.getElementById(modalId);
             if (modal) modal.classList.remove('active');
+            if (modalId === 'myProjectsModal' && projectsUnsubscribe) { projectsUnsubscribe(); projectsUnsubscribe = null; }
+            if (modalId === 'mySubmissionsModal' && submissionsUnsubscribe) { submissionsUnsubscribe(); submissionsUnsubscribe = null; }
+            if (workCountdownTimer) { clearInterval(workCountdownTimer); workCountdownTimer = null; }
             selectedProjectId = null;
             submissionProjectData = null;
         };
@@ -3219,6 +3495,8 @@
                 const project = snapshot.val();
                 if (!project) { showToast('প্রকল্প পাওয়া যায়নি'); return; }
                 if (project.remaining <= 0) { showToast('❌ এই প্রকল্পে আর অংশগ্রহণ করা যাবে না'); return; }
+                const prevState = project.participantsList && project.participantsList[currentUserKey];
+                if (prevState === 'pending' || prevState === 'approved') { showToast(prevState === 'approved' ? '✅ এই কাজ আগেই অনুমোদিত হয়েছে' : '⏳ এই কাজ ইতিমধ্যে রিভিউতে আছে'); return; }
                 submissionProjectData = project;
                 const tasksSnap = await get(ref(db, `tasks/${project.platform}`));
                 const platformTasks = tasksSnap.val() || {};
@@ -3247,7 +3525,7 @@
                     for (let i = 1; i <= screenshotCount; i++) {
                         screenshotInputs += `
                             <div class="mt-2">
-                                <div class="screenshot-label">📸 Screenshot ${i}/${screenshotCount}</div>
+                                <div class="screenshot-label">${slotLabel(taskName,i-1,screenshotCount)}</div>
                                 <div class="file-input-wrap" onclick="document.getElementById('sub_file_${taskName.replace(/\s/g,'_')}_${i}').click()">
                                     <i class="fas fa-cloud-upload-alt fa-2x" style="color:#8a9aa8;"></i>
                                     <div class="small text-muted">JPG, PNG, JPEG (Max 5MB)</div>
@@ -3300,7 +3578,7 @@
                         </div>
                         <div class="alert alert-info small">
                             <i class="fas fa-info-circle me-1"></i>
-                            প্রতিটি Task-এর জন্য ${screenshotCount}টি করে Screenshot দিতে হবে।
+                            প্রতিটি ধাপের স্ক্রিনশট দিন (${screenshotCount}টি)।
                         </div>
                     </div>
                     ${tasksHtml}
@@ -3312,20 +3590,99 @@
                     </div>
                 `;
                 document.getElementById('submissionContent').innerHTML = content;
+                document.getElementById('projectModal')&&document.getElementById('projectModal').classList.remove('active');
+                document.querySelectorAll('.page-section').forEach(x=>x.classList.remove('active'));
                 document.getElementById('submissionModal').classList.add('active');
+                window.scrollTo(0,0);
+                if (taskKeys.length === 1) {
+                    const only = document.querySelector('#submissionContent .task-select-btn');
+                    if (only) toggleTaskSelection(only, only.dataset.task);
+                }
             } catch (error) { showToast('❌ Submission লোড করতে সমস্যা'); console.error('Submission error:', error); }
         };
+
+
+        // ==========================================================
+        // ===== SMART WORK: Countdown -> Next Work =====
+        // ==========================================================
+        async function findNextWork(excludeId) {
+            const snap = await get(projectsRef);
+            const all = snap.val() || {};
+            return Object.entries(all)
+                .map(([id, p]) => ({ id, ...p }))
+                .filter(p => p.id !== excludeId && p.status === 'live' && (p.remaining || 0) > 0
+                    && p.creatorId !== currentUserKey
+                    && !(p.participantsList && p.participantsList[currentUserKey])
+                    && (workPlatformFilter === 'all' || (p.platform || '').toLowerCase() === workPlatformFilter.toLowerCase()))
+                .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        }
+
+        let workSettingsCache = null;
+        async function getWorkSettings() {
+            if (workSettingsCache) return workSettingsCache;
+            try { workSettingsCache = (await get(ref(db, 'settings/work'))).val() || {}; } catch (e) { workSettingsCache = {}; }
+            return workSettingsCache;
+        }
+
+        window.showNextWorkScreen = async function(doneId) {
+            const box = document.getElementById('submissionContent');
+            const ws = await getWorkSettings();
+            let secs = Math.min(5, Math.max(3, parseInt(ws.countdown, 10) || 4));
+            const render = () => { box.innerHTML = `<div class="work-next-card"><div style="font-size:2.2rem">✅</div><h6 class="fw-bold">কাজ জমা হয়েছে!</h6><div class="small text-muted">পরের কাজ প্রস্তুত হচ্ছে...</div><div class="work-countdown"><span>${secs}</span></div></div>`; };
+            render();
+            if (workCountdownTimer) clearInterval(workCountdownTimer);
+            await new Promise(res => { workCountdownTimer = setInterval(() => { secs--; if (secs <= 0) { clearInterval(workCountdownTimer); workCountdownTimer = null; res(); } else render(); }, 1000); });
+            window.renderNextWork(doneId);
+        };
+
+        window.setWorkPlatform = function(p, doneId) { workPlatformFilter = p; window.renderNextWork(doneId); };
+
+        window.renderNextWork = async function(doneId) {
+            const box = document.getElementById('submissionContent');
+            box.innerHTML = '<div class="text-center py-4"><i class="fas fa-spinner fa-spin fa-2x" style="color:#6c3ce0"></i></div>';
+            try {
+                const list = await findNextWork(doneId);
+                const wsx = await getWorkSettings();
+                const platforms = ['all', ...((wsx.platforms && wsx.platforms.length) ? wsx.platforms : ['Facebook', 'YouTube', 'Instagram', 'TikTok', 'Website'])];
+                const chips = platforms.map(p => `<button class="work-chip ${workPlatformFilter.toLowerCase() === p.toLowerCase() ? 'active' : ''}" onclick="setWorkPlatform('${p}','${doneId || ''}')">${p === 'all' ? 'All' : p}</button>`).join('');
+                const next = list[0];
+                const preview = next ? `<div class="work-preview"><div class="d-flex justify-content-between"><strong>${next.title || 'Project'}</strong><span class="badge bg-primary">${next.platform || ''}</span></div><div class="small text-muted mt-1">🪙 ${next.reward || 0} Coin · 📸 ${next.screenshotRequired || 1}টি Screenshot</div></div><button class="btn btn-primary rounded-pill w-100 py-2" onclick="startNextWork('${next.id}')">পরের কাজ <i class="fas fa-arrow-right ms-1"></i></button>` : `<div class="empty-state py-3"><div class="empty-state-title">এই মুহূর্তে কোনো কাজ নেই</div><div class="empty-state-sub">অন্য Platform বেছে দেখুন বা পরে আবার আসুন</div></div>`;
+                box.innerHTML = `<div class="work-next-card"><div class="small fw-bold mb-1">Platform বেছে নিন</div><div class="work-chips">${chips}</div>${preview}<button class="btn btn-outline-secondary rounded-pill w-100 mt-2" onclick="closeModal('submissionModal');openMySubmissions()">“আমার কাজ” খুলুন</button></div>`;
+            } catch (e) { console.error(e); box.innerHTML = '<div class="text-danger text-center py-3">❌ পরের কাজ লোড করা যায়নি</div>'; }
+        };
+
+        window.startNextWork = function(projectId) { selectedProjectId = projectId; openSubmission(); };
 
         window.previewSubmissionImage = function(input, taskId) {
             const file = input.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(ev) {
+            compressImageFile(file).then(dataUrl => {
+                const input2 = input; input2.dataset.compressed = dataUrl;
                 const preview = document.getElementById(`sub_preview_${taskId}`);
-                preview.innerHTML = `<img src="${ev.target.result}" class="preview-img" loading="lazy" />`;
-            };
-            reader.readAsDataURL(file);
+                preview.innerHTML = `<img src="${dataUrl}" class="preview-img" loading="lazy" />`;
+            }).catch(() => showToast('❌ ছবি পড়া যায়নি'));
         };
+
+        function compressImageFile(file, maxW = 1000, quality = 0.7) {
+            return new Promise((resolve, reject) => {
+                if (file.size > 5 * 1024 * 1024) { showToast('❌ ছবি ৫MB-এর বেশি'); reject(new Error('too large')); return; }
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onerror = () => resolve(ev.target.result);
+                    img.onload = () => {
+                        const scale = Math.min(1, maxW / img.width);
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+                        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                        resolve(c.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
 
         window.toggleTaskSelection = function(el, taskName) {
             el.classList.toggle('selected');
@@ -3338,6 +3695,7 @@
             if (forceUpdateRequired) { showForceUpdateModal(latestVersionInfo.version, latestVersionInfo.notes, latestVersionInfo.url); return; }
             if (!currentUser || !currentUserKey) { showToast('দয়া করে লগইন করুন'); return; }
             if (!submissionProjectData) { showToast('প্রকল্প ডেটা পাওয়া যায়নি'); return; }
+            if (isSubmittingWork) return;
             const project = submissionProjectData;
             const platformTasks = await (await get(ref(db, `tasks/${project.platform}`))).val() || {};
             const selectedBtns = document.querySelectorAll('.task-select-btn.selected');
@@ -3374,19 +3732,16 @@
                 for (let i = 1; i <= screenshotCount; i++) {
                     const fileInput = document.getElementById(`sub_file_${taskName.replace(/\s/g,'_')}_${i}`);
                     if (fileInput && fileInput.files[0]) {
-                        const promise = new Promise((resolve) => {
-                            const reader = new FileReader();
-                            reader.onload = function(ev) {
-                                submissionData[taskName].screenshots.push(ev.target.result);
-                                resolve();
-                            };
-                            reader.readAsDataURL(fileInput.files[0]);
-                        });
+                        const promise = (fileInput.dataset.compressed ? Promise.resolve(fileInput.dataset.compressed) : compressImageFile(fileInput.files[0]))
+                            .then(d => { submissionData[taskName].screenshots[i - 1] = d; });
                         screenshotPromises.push(promise);
                     }
                 }
             });
-            await Promise.all(screenshotPromises);
+            isSubmittingWork = true;
+            const submitBtn = document.querySelector('#submissionContent .btn-success');
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>জমা হচ্ছে...'; }
+            try { await Promise.all(screenshotPromises); } catch (e) { isSubmittingWork = false; if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Submit All Tasks'; } return; }
             try {
                 const totalReward = selectedTaskNames.reduce((sum, t) => { const r = platformTasks[t]?.reward || 0; return sum + r; }, 0);
                 const submission = {
@@ -3448,9 +3803,13 @@
                 showToast(`✅ কাজ জমা দেওয়া হয়েছে! +${totalReward} Coin pending`);
                 document.getElementById('submissionStatus').innerHTML = '<span class="text-success">✅ কাজ জমা দেওয়া হয়েছে! ক্রিয়েটর ও এডমিনের Approval এর অপেক্ষায়</span>';
                 removeFavoriteProject(selectedProjectId);
-                closeModal('submissionModal');
+                const doneProjectId = selectedProjectId;
+                isSubmittingWork = false;
                 updateUI();
+                showNextWorkScreen(doneProjectId);
             } catch (error) {
+                isSubmittingWork = false;
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Submit All Tasks'; }
                 showToast('❌ কাজ জমা দিতে সমস্যা');
                 console.error('Submit error:', error);
                 document.getElementById('submissionStatus').innerHTML = '<span class="text-danger">❌ সমস্যা হয়েছে, আবার চেষ্টা করুন</span>';
@@ -3463,25 +3822,23 @@
         window.openMyProjects = function() {
             if (forceUpdateRequired) { showForceUpdateModal(latestVersionInfo.version, latestVersionInfo.notes, latestVersionInfo.url); return; }
             if (!currentUser || !currentUserKey) { showToast('দয়া করে লগইন করুন'); return; }
+            document.getElementById('mySubmissionsModal').classList.remove('active');
+            if (submissionsUnsubscribe) { submissionsUnsubscribe(); submissionsUnsubscribe = null; }
             document.getElementById('myProjectsModal').classList.add('active');
-            loadMyProjectsData(myProjectsTab);
+            loadMyProjectsList(document.getElementById('myProjectsContent'));
         };
 
-        window.switchMyProjectsTab = function(tab) {
-            myProjectsTab = tab;
-            document.querySelectorAll('#myProjectsModal .tab-btn').forEach(b => b.classList.remove('active'));
-            const btn = document.querySelector(`#myProjectsModal .tab-btn[data-tab="${tab}"]`);
-            if (btn) btn.classList.add('active');
-            loadMyProjectsData(tab);
+        window.openMySubmissions = function() {
+            if (forceUpdateRequired) { showForceUpdateModal(latestVersionInfo.version, latestVersionInfo.notes, latestVersionInfo.url); return; }
+            if (!currentUser || !currentUserKey) { showToast('দয়া করে লগইন করুন'); return; }
+            document.getElementById('myProjectsModal').classList.remove('active');
+            if (projectsUnsubscribe) { projectsUnsubscribe(); projectsUnsubscribe = null; }
+            document.getElementById('mySubmissionsModal').classList.add('active');
+            loadMySubmissionsList(document.getElementById('mySubmissionsContent'));
         };
 
-        function loadMyProjectsData(tab) {
-            const container = document.getElementById('myProjectsContent');
-            container.innerHTML = `<div class="text-center text-muted py-4"><i class="fas fa-spinner fa-spin fa-2x mb-2" style="color:#6c3ce0;"></i><p>Loading...</p></div>`;
-            if (!currentUserKey) { container.innerHTML = '<div class="text-danger text-center py-3">Please login first</div>'; return; }
-            if (tab === 'myprojects') loadMyProjectsList(container);
-            else if (tab === 'submissions') loadMySubmissionsList(container);
-        }
+        // পুরোনো কল সামঞ্জস্য রাখার জন্য
+        window.switchMyProjectsTab = function(tab) { if (tab === 'submissions') openMySubmissions(); else openMyProjects(); };
 
         function loadMyProjectsList(container) {
             if (projectsUnsubscribe) { projectsUnsubscribe(); projectsUnsubscribe = null; }
@@ -3511,7 +3868,7 @@
                     const rejectedCount = projectSubmissions.filter(([k, s]) => s.status === 'rejected').length;
                     const totalSubmissions = projectSubmissions.length;
                     const progress = p.participants > 0 ? Math.round((p.completed || 0) / p.participants * 100) : 0;
-                    html += `<div class="my-project-card" onclick="openProjectModal('${p.id}')"><div class="d-flex gap-2"><div class="project-mini-thumb">${p.thumbnail ? `<img src="${p.thumbnail}" loading="lazy" />` : `<i class="fas fa-image" style="display:flex;align-items:center;justify-content:center;height:100%;width:100%;color:#8a9aa8;"></i>`}</div><div class="flex-1" style="min-width:0;"><div class="d-flex justify-content-between align-items-start"><strong style="font-size:0.9rem;">${p.title || 'Project'}</strong><span class="badge ${statusColor}" style="font-size:0.6rem;">${p.status || '—'}</span></div><div class="small text-muted">${p.platform || '—'} · ${p.taskNames || '—'}</div><div class="d-flex gap-2 small flex-wrap"><span>👥 ${p.completed || 0}/${p.participants || 0}</span><span>🪙 ${p.reward || 0} Coin</span><span>📸 ${p.screenshotRequired || 1}টি</span></div><div class="d-flex gap-2 small flex-wrap mt-1"><span class="badge bg-success">✅ ${approvedCount}</span><span class="badge bg-warning text-dark">⏳ ${pendingCount}</span><span class="badge bg-danger">❌ ${rejectedCount}</span><span class="badge bg-secondary">📥 ${totalSubmissions}</span></div><div class="progress-bar mt-1"><div class="fill" style="width:${progress}%"></div></div><div class="d-flex justify-content-between align-items-center mt-1"><span class="small text-muted">${progress}% Complete</span><button class="view-participants-btn" onclick="event.stopPropagation(); viewParticipants('${p.id}')"><i class="fas fa-users me-1"></i>View Participants</button></div></div></div></div>`;
+                    html += `<div class="my-project-card" onclick="openProjectDetails('${p.id}')"><div class="d-flex gap-2"><div class="project-mini-thumb">${p.thumbnail ? `<img src="${p.thumbnail}" loading="lazy" />` : `<i class="fas fa-image" style="display:flex;align-items:center;justify-content:center;height:100%;width:100%;color:#8a9aa8;"></i>`}</div><div class="flex-1" style="min-width:0;"><div class="d-flex justify-content-between align-items-start"><strong style="font-size:0.9rem;">${p.title || 'Project'}</strong><span class="badge ${statusColor}" style="font-size:0.6rem;">${p.status || '—'}</span></div><div class="small text-muted">${p.platform || '—'} · ${p.taskNames || '—'}</div><div class="d-flex gap-2 small flex-wrap"><span>👥 ${p.completed || 0}/${p.participants || 0}</span><span>🪙 ${p.reward || 0} Coin</span><span>📸 ${p.screenshotRequired || 1}টি</span></div><div class="d-flex gap-2 small flex-wrap mt-1"><span class="badge bg-success">✅ ${approvedCount}</span><span class="badge bg-warning text-dark">⏳ ${pendingCount}</span><span class="badge bg-danger">❌ ${rejectedCount}</span><span class="badge bg-secondary">📥 ${totalSubmissions}</span></div><div class="progress-bar mt-1"><div class="fill" style="width:${progress}%"></div></div><div class="d-flex justify-content-between align-items-center mt-1"><span class="small text-muted">${progress}% Complete</span><button class="view-participants-btn" onclick="event.stopPropagation(); viewParticipants('${p.id}')"><i class="fas fa-users me-1"></i>View Participants</button></div></div></div></div>`;
                 });
                 container.innerHTML = html;
             }).catch(error => {
@@ -3520,7 +3877,7 @@
                 projects.forEach(p => {
                     const statusColor = p.status === 'live' ? 'bg-success' : p.status === 'pending' ? 'bg-warning text-dark' : 'bg-danger';
                     const progress = p.participants > 0 ? Math.round((p.completed || 0) / p.participants * 100) : 0;
-                    html += `<div class="my-project-card" onclick="openProjectModal('${p.id}')"><div class="d-flex gap-2"><div class="project-mini-thumb">${p.thumbnail ? `<img src="${p.thumbnail}" loading="lazy" />` : `<i class="fas fa-image" style="display:flex;align-items:center;justify-content:center;height:100%;width:100%;color:#8a9aa8;"></i>`}</div><div class="flex-1" style="min-width:0;"><div class="d-flex justify-content-between align-items-start"><strong style="font-size:0.9rem;">${p.title || 'Project'}</strong><span class="badge ${statusColor}" style="font-size:0.6rem;">${p.status || '—'}</span></div><div class="small text-muted">${p.platform || '—'} · ${p.taskNames || '—'}</div><div class="d-flex gap-2 small flex-wrap"><span>👥 ${p.completed || 0}/${p.participants || 0}</span><span>🪙 ${p.reward || 0} Coin</span><span>📸 ${p.screenshotRequired || 1}টি</span></div><div class="progress-bar mt-1"><div class="fill" style="width:${progress}%"></div></div><div class="d-flex justify-content-between align-items-center mt-1"><span class="small text-muted">${progress}% Complete</span><button class="view-participants-btn" onclick="event.stopPropagation(); viewParticipants('${p.id}')"><i class="fas fa-users me-1"></i>View Participants</button></div></div></div></div>`;
+                    html += `<div class="my-project-card" onclick="openProjectDetails('${p.id}')"><div class="d-flex gap-2"><div class="project-mini-thumb">${p.thumbnail ? `<img src="${p.thumbnail}" loading="lazy" />` : `<i class="fas fa-image" style="display:flex;align-items:center;justify-content:center;height:100%;width:100%;color:#8a9aa8;"></i>`}</div><div class="flex-1" style="min-width:0;"><div class="d-flex justify-content-between align-items-start"><strong style="font-size:0.9rem;">${p.title || 'Project'}</strong><span class="badge ${statusColor}" style="font-size:0.6rem;">${p.status || '—'}</span></div><div class="small text-muted">${p.platform || '—'} · ${p.taskNames || '—'}</div><div class="d-flex gap-2 small flex-wrap"><span>👥 ${p.completed || 0}/${p.participants || 0}</span><span>🪙 ${p.reward || 0} Coin</span><span>📸 ${p.screenshotRequired || 1}টি</span></div><div class="progress-bar mt-1"><div class="fill" style="width:${progress}%"></div></div><div class="d-flex justify-content-between align-items-center mt-1"><span class="small text-muted">${progress}% Complete</span><button class="view-participants-btn" onclick="event.stopPropagation(); viewParticipants('${p.id}')"><i class="fas fa-users me-1"></i>View Participants</button></div></div></div></div>`;
                 });
                 container.innerHTML = html;
             });
@@ -4095,8 +4452,8 @@
         };
 
         window.sharePost = function(postId) {
-            const url = `https://f24boost.com/post/${postId}`;
-            if (navigator.share) { navigator.share({ title: 'F24 Boost Post', url: url }).catch(() => {}); }
+            const url = `${SITE_URL}/post/${postId}`;
+            if (navigator.share) { navigator.share({ title: 'F24 Boost Post', url: url }).catch(() => { navigator.clipboard.writeText(url).then(() => showToast('✅ লিংক কপি করা হয়েছে')).catch(() => showToast('📋 লিংক: ' + url)); }); }
             else { navigator.clipboard.writeText(url).then(() => showToast('✅ লিংক কপি করা হয়েছে')).catch(() => showToast('📋 লিংক: ' + url)); }
         };
 
@@ -4510,7 +4867,7 @@
                 };
                 const newRef = push(transactionsRef);
                 await set(newRef, withdrawRequest);
-                await update(ref(db, `users/${currentUserKey}`), { coins: (currentUser.coins || 0) - amount, pendingCoins: (currentUser.pendingCoins || 0) + amount });
+                await update(ref(db, `users/${currentUserKey}`), { coins: increment(-amount), pendingCoins: increment(amount) });
                 showToast('✅ Withdraw Request সাবমিট হয়েছে! Admin Approval এর অপেক্ষায়');
                 document.getElementById('withdrawStatus').innerHTML = '<span class="text-success">✅ Request সাবমিট হয়েছে! Pending Approval</span>';
                 closeModal('withdrawModal');
@@ -4524,7 +4881,7 @@
         window.openTransactionHistory = function() {
             if (forceUpdateRequired) { showForceUpdateModal(latestVersionInfo.version, latestVersionInfo.notes, latestVersionInfo.url); return; }
             if (!currentUser || !currentUserKey) { showToast('দয়া করে লগইন করুন'); return; }
-            get(transactionsRef).then(snapshot => {
+            get(query(transactionsRef, orderByChild('userId'), equalTo(currentUserKey))).then(snapshot => {
                 const allTransactions = snapshot.val() || {};
                 const userTransactions = Object.entries(allTransactions).filter(([key, tx]) => tx.userId === currentUserKey).sort((a, b) => new Date(b[1].dateTime) - new Date(a[1].dateTime)).map(([key, tx]) => ({ id: key, ...tx }));
                 if (userTransactions.length === 0) { showToast('📄 কোনো Transaction পাওয়া যায়নি'); return; }
@@ -4547,13 +4904,26 @@
                 const bonusCoin = settings.referralBonusCoin || 50;
                 const referralEnabled = settings.referralEnabled !== false;
                 if (!referralEnabled) { showToast('⚠️ Referral বর্তমানে বন্ধ আছে'); return; }
-                const referralLink = `https://f24boost.com/register?ref=${currentUser.referralCode || 'F24'}`;
-                const modalHtml = `<div class="modal-overlay active" id="referralModal"><div class="modal-content" style="max-width:450px;"><button class="modal-close" onclick="closeModal('referralModal')">&#215;</button><h5 class="fw-bold mb-3"><i class="fas fa-share-alt text-primary me-2"></i>Referral</h5><div class="referral-card" style="background:#f8fafc;border-radius:16px;padding:16px;border:1px solid #edf2f7;margin-bottom:12px;"><div class="referral-code-box" style="background:white;border-radius:12px;padding:12px;border:2px dashed #6c3ce0;text-align:center;font-size:1.2rem;font-weight:700;letter-spacing:2px;"><span id="referralCodeDisplay">${currentUser.referralCode || 'F24'}</span></div><div class="d-flex gap-2 mt-2"><button class="btn btn-outline-primary btn-sm rounded-pill flex-1" onclick="copyReferralLink('${referralLink}')"><i class="fas fa-copy me-1"></i>Copy</button><button class="btn btn-primary btn-sm rounded-pill flex-1" onclick="shareReferralLink('${referralLink}')"><i class="fas fa-share-alt me-1"></i>Share</button></div></div><div class="referral-stats-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;"><div class="referral-stat" style="background:white;border-radius:12px;padding:10px;text-align:center;border:1px solid #edf2f7;"><div class="num" style="font-size:1.2rem;font-weight:700;">${currentUser.referralCount || 0}</div><div class="label" style="font-size:0.65rem;color:#8a9aa8;">Total Referrals</div></div><div class="referral-stat" style="background:white;border-radius:12px;padding:10px;text-align:center;border:1px solid #edf2f7;"><div class="num" style="font-size:1.2rem;font-weight:700;">${currentUser.referralRewards || 0}</div><div class="label" style="font-size:0.65rem;color:#8a9aa8;">Total Coins</div></div></div><div class="mt-2 small text-muted"><i class="fas fa-info-circle me-1"></i>প্রতি রেফারেলে ${bonusCoin} Coin পাবেন</div></div></div>`;
+                const referralLink = `${SITE_URL}/register?ref=${currentUser.referralCode || 'F24'}`;
+                const modalHtml = `<div class="modal-overlay active" id="referralModal"><div class="modal-content" style="max-width:450px;"><button class="modal-close" onclick="closeModal('referralModal')">&#215;</button><h5 class="fw-bold mb-3"><i class="fas fa-share-alt text-primary me-2"></i>Referral</h5><div class="referral-card" style="background:#f8fafc;border-radius:16px;padding:16px;border:1px solid #edf2f7;margin-bottom:12px;"><div class="referral-code-box" style="background:white;border-radius:12px;padding:12px;border:2px dashed #6c3ce0;text-align:center;font-size:1.2rem;font-weight:700;letter-spacing:2px;"><span id="referralCodeDisplay">${currentUser.referralCode || 'F24'}</span></div><div class="d-flex gap-2 mt-2"><button class="btn btn-outline-primary btn-sm rounded-pill flex-1" onclick="copyReferralLink('${referralLink}')"><i class="fas fa-copy me-1"></i>Copy</button><button class="btn btn-primary btn-sm rounded-pill flex-1" onclick="shareReferralLink('${referralLink}')"><i class="fas fa-share-alt me-1"></i>Share</button></div></div><div class="referral-stats-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;"><div class="referral-stat" style="background:white;border-radius:12px;padding:10px;text-align:center;border:1px solid #edf2f7;"><div class="num" style="font-size:1.2rem;font-weight:700;">${currentUser.referralCount || 0}</div><div class="label" style="font-size:0.65rem;color:#8a9aa8;">Total Referrals</div></div><div class="referral-stat" style="background:white;border-radius:12px;padding:10px;text-align:center;border:1px solid #edf2f7;"><div class="num" style="font-size:1.2rem;font-weight:700;">${currentUser.referralRewards || 0}</div><div class="label" style="font-size:0.65rem;color:#8a9aa8;">Total Coins</div></div></div><div class="mt-2 small text-muted"><i class="fas fa-info-circle me-1"></i>${settings.referralTaskThreshold||5}টি Approved Task সম্পন্ন হলে ${bonusCoin} Coin স্বয়ংক্রিয়ভাবে যোগ হবে।</div><div class="mt-3 border-top pt-3"><h6 class="fw-bold">Upline</h6><div id="refUplineBox" class="small text-muted">লোড হচ্ছে...</div><h6 class="fw-bold mt-3">My Downline</h6><div id="refDownlineBox" class="small text-muted">লোড হচ্ছে...</div></div></div></div>`;
                 const existing = document.getElementById('referralModal');
                 if (existing) existing.remove();
                 document.body.insertAdjacentHTML('beforeend', modalHtml);
+                renderReferralNetwork(settings.referralTaskThreshold || 5);
             }).catch(error => { showToast('❌ Settings লোড করতে সমস্যা'); console.error('Referral error:', error); });
         };
+
+        async function renderReferralNetwork(threshold) {
+            const up=document.getElementById('refUplineBox'), down=document.getElementById('refDownlineBox'); if(!up||!down)return;
+            const maskPhone=(v)=>{const x=String(v||'');return x.length>6?x.slice(0,3)+'••••'+x.slice(-3):(x?'••••':'');};
+            try {
+                const [dSnap,uSnap]=await Promise.all([get(query(usersRef,orderByChild('referrerId'),equalTo(currentUserKey))),currentUser.referrerId?get(ref(db,`users/${currentUser.referrerId}`)):Promise.resolve(null)]); const all=Object.assign({},dSnap.val()||{}); if(uSnap&&uSnap.exists())all[currentUser.referrerId]=uSnap.val();
+                if(currentUser.referrerId && all[currentUser.referrerId]) { const u=all[currentUser.referrerId]; up.innerHTML=`<div class="p-2 rounded-3" style="background:#f2f4fb"><strong>${escapeHtml(u.name||'Upline')}</strong><div>@${escapeHtml(u.username||'—')} · ${maskPhone(u.phone)}</div></div>`; }
+                else up.textContent='আপনার কোনো Upline তথ্য নেই।';
+                const rows=Object.entries(all).filter(([id,u])=>u.referrerId===currentUserKey);
+                down.innerHTML=rows.length?rows.map(([id,u])=>{const n=Number(u.referralApprovedTasks||0), pct=Math.min(100,Math.round(n/Math.max(1,threshold)*100));const done=u.referralRewardGranted===true;return `<div class="p-3 rounded-3 mb-2" style="background:#f5f6fb;border:1px solid #e6e9f2"><div class="d-flex justify-content-between gap-2"><strong>${escapeHtml(u.name||u.username||'Member')}</strong><span class="small ${done?'text-success':'text-muted'}">${done?'Reward Paid':`${n}/${threshold} Tasks`}</span></div><div class="small text-muted">@${escapeHtml(u.username||'—')} · ${maskPhone(u.phone)}</div><div class="progress mt-2" style="height:6px"><div class="progress-bar" style="width:${pct}%;background:#dfb653"></div></div><div class="small mt-1 text-muted">${done?`${Number(u.referralRewardAmount||0)} Coin Reward সম্পন্ন`:'Milestone Reward স্বয়ংক্রিয়ভাবে যোগ হবে'}</div></div>`;}).join(''):'<div class="small text-muted">এখনো কোনো Downline যুক্ত হয়নি।';
+            } catch(e){up.textContent='Upline তথ্য লোড করা যায়নি।';down.textContent='Downline তথ্য লোড করা যায়নি।';console.error('Referral network load error',e);}
+        }
 
         window.copyReferralLink = function(link) { navigator.clipboard.writeText(link).then(() => showToast('✅ লিংক কপি করা হয়েছে')).catch(() => showToast('📋 লিংক: ' + link)); };
         window.shareReferralLink = function(link) { if (navigator.share) { navigator.share({ title: 'F24 Boost - Join Now!', text: 'F24 Boost-এ যোগ দিন এবং Coin উপার্জন করুন!', url: link }).catch(() => {}); } else { copyReferralLink(link); } };
@@ -4578,7 +4948,7 @@
                 let isFollowing = false;
                 Object.entries(follows).forEach(([key, val]) => { if (val.follower === currentUserKey && val.following === userId) isFollowing = true; });
                 const completedProjects = userProjects.filter(p => p.status === 'live').length;
-                const content = `<div class="user-profile-card" style="background:white;border-radius:20px;padding:20px;border:1px solid #edf2f7;margin-bottom:14px;"><div class="user-avatar" style="width:80px;height:80px;border-radius:50%;background:#dce3ec;overflow:hidden;margin:0 auto 10px;">${user.profilePic ? `<img src="${user.profilePic}" loading="lazy" />` : `<i class="fas fa-user-circle" style="font-size:4rem;display:flex;align-items:center;justify-content:center;height:100%;color:#8a9aa8;"></i>`}</div><div class="user-name" style="font-weight:700;font-size:1.1rem;text-align:center;">${user.name || '—'}</div><div class="user-username" style="font-size:0.8rem;color:#8a9aa8;text-align:center;">@${user.username || '—'} ${user.isPremium ? '<span class="badge bg-warning text-dark"><i class="fas fa-crown me-1"></i>Premium</span>' : ''}</div><div class="user-stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;"><div style="text-align:center;background:#f8fafc;border-radius:12px;padding:8px;border:1px solid #edf2f7;"><strong style="display:block;font-size:1rem;">${userProjects.length}</strong><span style="font-size:0.6rem;color:#8a9aa8;">Projects</span></div><div style="text-align:center;background:#f8fafc;border-radius:12px;padding:8px;border:1px solid #edf2f7;"><strong style="display:block;font-size:1rem;">${completedProjects}</strong><span style="font-size:0.6rem;color:#8a9aa8;">Completed</span></div><div style="text-align:center;background:#f8fafc;border-radius:12px;padding:8px;border:1px solid #edf2f7;"><strong style="display:block;font-size:1rem;">${followers}</strong><span style="font-size:0.6rem;color:#8a9aa8;">Followers</span></div><div style="text-align:center;background:#f8fafc;border-radius:12px;padding:8px;border:1px solid #edf2f7;"><strong style="display:block;font-size:1rem;">${user.totalEarned || 0}</strong><span style="font-size:0.6rem;color:#8a9aa8;">Earned Coin</span></div><div style="text-align:center;background:#f8fafc;border-radius:12px;padding:8px;border:1px solid #edf2f7;"><strong style="display:block;font-size:1rem;">L${user.level || 1}</strong><span style="font-size:0.6rem;color:#8a9aa8;">Level</span></div><div style="text-align:center;background:#f8fafc;border-radius:12px;padding:8px;border:1px solid #edf2f7;"><strong style="display:block;font-size:1rem;">${new Date(user.joinDate).toLocaleDateString()}</strong><span style="font-size:0.6rem;color:#8a9aa8;">Joined</span></div></div><button class="follow-btn ${isFollowing ? 'following' : ''}" onclick="toggleFollow('${userId}')" style="display:block;width:100%;padding:8px;border-radius:40px;border:2px solid #6c3ce0;background:${isFollowing ? '#6c3ce0' : 'transparent'};color:${isFollowing ? 'white' : '#6c3ce0'};font-weight:600;cursor:pointer;transition:0.2s;">${isFollowing ? '✅ Following' : '➕ Follow'}</button></div>${userProjects.length > 0 ? `<div class="mt-3"><h6 class="fw-bold"><i class="fas fa-list me-2"></i>${user.name}-এর প্রকল্পসমূহ</h6>${userProjects.slice(0, 5).map(p => `<div class="my-project-card" onclick="openProjectModal('${p.id}')"><div class="d-flex gap-2"><div class="project-mini-thumb">${p.thumbnail ? `<img src="${p.thumbnail}" loading="lazy" />` : `<i class="fas fa-image" style="display:flex;align-items:center;justify-content:center;height:100%;"></i>`}</div><div class="flex-1"><strong>${p.title || 'Project'}</strong><div class="small text-muted">${p.platform || '—'} · ${p.taskNames || '—'}</div><div class="small">🪙 ${p.reward || 0} Coin · 👥 ${p.completed || 0}/${p.participants || 0}</div></div></div></div>`).join('')}${userProjects.length > 5 ? `<p class="text-muted small">এবং আরও ${userProjects.length - 5}টি প্রকল্প...</p>` : ''}</div>` : '<p class="text-muted small">এই ইউজার এখনো কোনো প্রকল্প তৈরি করেনি</p>'}`;
+                const content = `<div class="user-profile-card" style="background:white;border-radius:20px;padding:20px;border:1px solid #edf2f7;margin-bottom:14px;"><div class="user-avatar" style="width:80px;height:80px;border-radius:50%;background:#dce3ec;overflow:hidden;margin:0 auto 10px;">${user.profilePic ? `<img src="${user.profilePic}" loading="lazy" />` : `<i class="fas fa-user-circle" style="font-size:4rem;display:flex;align-items:center;justify-content:center;height:100%;color:#8a9aa8;"></i>`}</div><div class="user-name" style="font-weight:700;font-size:1.1rem;text-align:center;">${user.name || '—'}</div><div class="user-username" style="font-size:0.8rem;color:#8a9aa8;text-align:center;">@${user.username || '—'} ${user.isPremium ? '<span class="badge bg-warning text-dark"><i class="fas fa-crown me-1"></i>Premium</span>' : ''}</div><div class="user-stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;"><div style="text-align:center;background:#f8fafc;border-radius:12px;padding:8px;border:1px solid #edf2f7;"><strong style="display:block;font-size:1rem;">${userProjects.length}</strong><span style="font-size:0.6rem;color:#8a9aa8;">Projects</span></div><div style="text-align:center;background:#f8fafc;border-radius:12px;padding:8px;border:1px solid #edf2f7;"><strong style="display:block;font-size:1rem;">${completedProjects}</strong><span style="font-size:0.6rem;color:#8a9aa8;">Completed</span></div><div style="text-align:center;background:#f8fafc;border-radius:12px;padding:8px;border:1px solid #edf2f7;"><strong style="display:block;font-size:1rem;">${followers}</strong><span style="font-size:0.6rem;color:#8a9aa8;">Followers</span></div><div style="text-align:center;background:#f8fafc;border-radius:12px;padding:8px;border:1px solid #edf2f7;"><strong style="display:block;font-size:1rem;">${user.totalEarned || 0}</strong><span style="font-size:0.6rem;color:#8a9aa8;">Earned Coin</span></div><div style="text-align:center;background:#f8fafc;border-radius:12px;padding:8px;border:1px solid #edf2f7;"><strong style="display:block;font-size:1rem;">L${user.level || 1}</strong><span style="font-size:0.6rem;color:#8a9aa8;">Level</span></div><div style="text-align:center;background:#f8fafc;border-radius:12px;padding:8px;border:1px solid #edf2f7;"><strong style="display:block;font-size:1rem;">${new Date(user.joinDate).toLocaleDateString()}</strong><span style="font-size:0.6rem;color:#8a9aa8;">Joined</span></div></div><button class="follow-btn ${isFollowing ? 'following' : ''}" onclick="toggleFollow('${userId}')" style="display:block;width:100%;padding:8px;border-radius:40px;border:2px solid #6c3ce0;background:${isFollowing ? '#6c3ce0' : 'transparent'};color:${isFollowing ? 'white' : '#6c3ce0'};font-weight:600;cursor:pointer;transition:0.2s;">${isFollowing ? '✅ Following' : '➕ Follow'}</button></div>${userProjects.length > 0 ? `<div class="mt-3"><h6 class="fw-bold"><i class="fas fa-list me-2"></i>${user.name}-এর প্রকল্পসমূহ</h6>${userProjects.slice(0, 5).map(p => `<div class="my-project-card" onclick="openProjectDetails('${p.id}')"><div class="d-flex gap-2"><div class="project-mini-thumb">${p.thumbnail ? `<img src="${p.thumbnail}" loading="lazy" />` : `<i class="fas fa-image" style="display:flex;align-items:center;justify-content:center;height:100%;"></i>`}</div><div class="flex-1"><strong>${p.title || 'Project'}</strong><div class="small text-muted">${p.platform || '—'} · ${p.taskNames || '—'}</div><div class="small">🪙 ${p.reward || 0} Coin · 👥 ${p.completed || 0}/${p.participants || 0}</div></div></div></div>`).join('')}${userProjects.length > 5 ? `<p class="text-muted small">এবং আরও ${userProjects.length - 5}টি প্রকল্প...</p>` : ''}</div>` : '<p class="text-muted small">এই ইউজার এখনো কোনো প্রকল্প তৈরি করেনি</p>'}`;
                 document.getElementById('userProfileContent').innerHTML = content;
                 document.getElementById('userProfileModal').classList.add('active');
             } catch (error) { showToast('❌ প্রোফাইল লোড করতে সমস্যা'); console.error('User profile error:', error); }
@@ -4751,7 +5121,7 @@
                 const data = snapshot.val() || {};
                 const filtered = Object.entries(data).filter(([key, val]) => { const searchTerm = query.toLowerCase().trim(); return (val.title?.toLowerCase().includes(searchTerm) || val.creator?.toLowerCase().includes(searchTerm) || val.platform?.toLowerCase().includes(searchTerm) || val.taskNames?.toLowerCase().includes(searchTerm)) && val.status === 'live' && !val.hidden && val.remaining > 0; }).map(([key, val]) => ({ id: key, ...val }));
                 if (filtered.length === 0) { results.innerHTML = '<div class="empty-state"><i class="fas fa-search"></i><p>কোনো ফলাফল নেই</p></div>'; return; }
-                results.innerHTML = filtered.map(p => `<div class="bg-white p-3 rounded-4 border mb-2" style="cursor:pointer;transition:background 0.2s;" onclick="openProjectModal('${p.id}')" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'"><strong>${p.title}</strong> <span class="text-muted">${p.creator}</span><span class="badge bg-secondary float-end">${p.platform}</span><div class="small text-muted">${p.taskNames || '—'} · ${p.reward || 0} Coin</div></div>`).join('');
+                results.innerHTML = filtered.map(p => `<div class="bg-white p-3 rounded-4 border mb-2" style="cursor:pointer;transition:background 0.2s;" onclick="openProjectDetails('${p.id}')" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'"><strong>${p.title}</strong> <span class="text-muted">${p.creator}</span><span class="badge bg-secondary float-end">${p.platform}</span><div class="small text-muted">${p.taskNames || '—'} · ${p.reward || 0} Coin</div></div>`).join('');
             }).catch(error => { console.error('Search error:', error); results.innerHTML = '<p class="text-danger">সার্চ করতে সমস্যা</p>'; });
         };
 
@@ -5123,12 +5493,12 @@
         window.landingJoinProject = function(id) {
             if (!currentUser) { goAuth('login'); return; }
             enterDashboard();
-            setTimeout(() => { if (typeof window.openProjectModal === 'function') window.openProjectModal(id); }, 700);
+            setTimeout(() => { if (typeof window.openProjectModal === 'function') window.openProjectDetails(id); }, 700);
         };
         window.landingViewAllJobs = function() {
             if (!currentUser) { goAuth('register'); return; }
             enterDashboard();
-            setTimeout(() => { if (typeof window.navigateTo === 'function') window.navigateTo('home'); }, 500);
+            setTimeout(() => { if (typeof window.navigateTo === 'function') window.navigateTo('search'); }, 500);
         };
         function needVerify() { return verifySettings.enabled !== false && !(currentUser && currentUser.verified); }
         const _openProject = window.openProjectModal;
@@ -5205,10 +5575,163 @@
                 if (faq.length) document.getElementById('lpFaqList').innerHTML = faq.map(a => `<details><summary>${escT(a[0])}</summary><p>${escT(a[1])}</p></details>`).join(''); } catch (e) {}
         };
 
+        // Referral landing: preserve the inviter code and open registration directly.
+        const referralFromUrl = new URLSearchParams(location.search).get('ref');
+        if (referralFromUrl) {
+            const refInput = document.getElementById('regReferral');
+            if (refInput) refInput.value = referralFromUrl.trim().toUpperCase();
+            const cleanUrl = new URL(location.href); cleanUrl.searchParams.delete('ref');
+            history.replaceState({}, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+        }
         initApp();
-    </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+// ===== F24 dedicated job details page (full page, not a popup) =====
+window.openProjectDetails = async function(projectId){
+  if(!currentUser || !currentUserKey){ goAuth('login'); return; }
+  if(typeof needVerify==='function' && needVerify()){ if(typeof openVerify==='function') openVerify(); else showToast('কাজ করতে আগে ভেরিফিকেশন সম্পন্ন করুন'); return; }
+  try{
+    const snap=await get(ref(db,`projects/${projectId}`)); const p=snap.val();
+    if(!p){showToast('কাজটি পাওয়া যায়নি');return;}
+    selectedProjectId=projectId;
+    const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const image=p.thumbnail?`<img src="${esc(p.thumbnail)}" alt="${esc(p.title||'Job image')}" loading="lazy">`:`<div class="text-muted"><i class="fas fa-image fa-3x"></i><p class="mt-2">কোনো কভার ছবি দেওয়া হয়নি</p></div>`;
+    const link=p.link?`<a class="f24-job-detail-link" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square me-2"></i>${esc(p.link)}</a>`:'<span class="text-muted">এই কাজের জন্য আলাদা লিংক দেওয়া হয়নি।</span>';
+    const currency=esc(p.rewardCurrency||p.currency||'Coin');
+    document.getElementById('jobDetailsContent').innerHTML=`<article class="f24-job-detail"><div class="f24-job-detail-hero">${image}</div><div class="f24-job-detail-body"><div class="d-flex flex-wrap gap-2 align-items-center"><span class="badge text-bg-light">${esc(p.platform||'Micro Job')}</span><span class="badge text-bg-light">${esc(p.status||'Live')}</span></div><h2>${esc(p.title||'Untitled Job')}</h2><div class="d-flex flex-wrap gap-3 align-items-center"><strong class="fs-5 text-warning-emphasis">${esc(p.reward||0)} ${currency}</strong><span class="small text-muted"><i class="fas fa-users me-1"></i>${esc(p.remaining??'—')} জন বাকি</span><span class="small text-muted"><i class="fas fa-chart-line me-1"></i>${esc(p.completed||0)} সম্পন্ন</span></div><section class="f24-job-detail-block"><h5 class="fw-bold">কাজের বিবরণ</h5><p class="mb-0" style="white-space:pre-wrap">${esc(p.desc||'এই কাজের বিস্তারিত বিবরণ দেওয়া হয়নি।')}</p></section><section class="f24-job-detail-block"><h5 class="fw-bold">কীভাবে করবেন</h5><p class="mb-0" style="white-space:pre-wrap">${esc(p.instructions||p.howTo||p.taskInstructions||'উপরের নির্দেশনা অনুসরণ করে কাজ সম্পন্ন করুন। প্রয়োজনীয় প্রমাণ সাবমিশনের সময় জমা দিন।')}</p></section><section class="f24-job-detail-block"><h5 class="fw-bold">কাজের লিংক</h5>${link}</section><section class="f24-job-detail-block"><h5 class="fw-bold">সাবমিশন</h5><p class="text-muted small">কাজ সম্পন্ন হলে প্রয়োজনীয় লিংক বা স্ক্রিনশট দিয়ে সাবমিট করুন। অনুমোদনের পর Reward যোগ হবে।</p><div class="f24-job-detail-actions"><button class="btn btn-primary" onclick="openSubmission()"><i class="fas fa-paper-plane me-2"></i>কাজ জমা দিন</button><button class="btn btn-outline-secondary" onclick="navigateTo('search')">অন্য কাজ দেখুন</button></div></section></div></article>`;
+    document.querySelectorAll('.page-section').forEach(x=>x.classList.remove('active')); document.getElementById('jobDetailsPage').classList.add('active');
+    document.querySelectorAll('.bottom-nav .nav-item').forEach(x=>x.classList.remove('active'));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){console.error('Job detail load failed',e);showToast('কাজের বিস্তারিত লোড করা যায়নি');}
+};
+
+// Load editable landing About fields from public settings when available.
+try{ onValue(ref(db,'settings/learningAbout'),s=>{const a=s.val()||{};const t=document.getElementById('landingAboutTitle'),d=document.getElementById('landingAboutDescription'),im=document.getElementById('landingAboutImage'),tm=document.getElementById('landingAboutTeam');if(t&&a.title)t.textContent=a.title;if(d&&a.description)d.textContent=a.description;if(im&&a.imageUrl)im.src=a.imageUrl;if(tm){const team=Array.isArray(a.team)?a.team.map(x=>[x.name,x.role].filter(Boolean).join(' · ')).filter(Boolean).join('  |  '):'';tm.textContent=team||'Earn · Work · Grow Together';}}); }catch(e){console.warn('Landing About settings not connected',e);}
+
+// ===== URL-based community media =====
+window.addPostMediaUrl=function(type){
+  const url=(prompt(type==='image'?'ছবির URL দিন (https://...)':'ভিডিওর URL দিন (YouTube/MP4 https://...)')||'').trim();
+  if(!url)return;
+  if(!/^https:\/\//i.test(url)){showToast('শুধু https:// লিংক দেওয়া যাবে');return;}
+  postMedia={type:type,data:url};
+  const pv=document.getElementById('postMediaPreview'); if(!pv)return; pv.style.display='block';
+  const yt=url.match(/(?:youtu\.be\/|v=)([\w-]{11})/);
+  pv.innerHTML=type==='image'?`<img src="${escapeHtml(url)}" style="max-width:100%;max-height:200px;border-radius:12px" onerror="this.replaceWith(document.createTextNode('ছবি লোড হয়নি'))">`
+    :(yt?`<iframe src="https://www.youtube.com/embed/${yt[1]}" style="width:100%;height:200px;border:0;border-radius:12px" allowfullscreen></iframe>`:`<video src="${escapeHtml(url)}" controls style="max-width:100%;max-height:200px;border-radius:12px"></video>`);
+};
+
+// ===== Coin -> BDT / USD convert (rates & fee controlled from Admin) =====
+window.openConvertCoins=async function(){
+  if(!currentUser||!currentUserKey){showToast('লগইন করুন');return;}
+  const c=(await get(ref(db,'settings/coinConvert'))).val()||{};
+  if(!c.enabled){showToast('কনভার্ট সুবিধা এখন বন্ধ আছে');return;}
+  window._cv={bdt:+c.bdtRate||0,usd:+c.usdRate||0,fee:+c.feeCoins||0,min:+c.minCoins||1};
+  document.getElementById('convertModal')?.remove();
+  document.body.insertAdjacentHTML('beforeend',`<div class="modal-overlay active" id="convertModal"><div class="modal-content" style="max-width:420px"><button class="modal-close" onclick="closeModal('convertModal')">&#215;</button>
+  <h5 class="fw-bold mb-3"><i class="fas fa-right-left me-2"></i>Coin Convert</h5>
+  <label class="form-label">Coin সংখ্যা (সর্বনিম্ন ${window._cv.min})</label><input type="number" id="cvAmount" class="form-control mb-2" min="${window._cv.min}" oninput="calcConvert()">
+  <label class="form-label">কনভার্ট করুন</label><select id="cvTo" class="form-select mb-2" onchange="calcConvert()"><option value="bdt">টাকা (৳)</option><option value="usd">ডলার ($)</option></select>
+  <div class="small p-2 rounded-3" style="background:#f2f4fb">ফি: <b>${window._cv.fee} Coin</b> · আপনি পাবেন: <b id="cvOut">0</b><br>মোট কাটা হবে: <b id="cvTotal">0</b> Coin</div>
+  <button class="btn btn-primary rounded-pill w-100 mt-3" onclick="submitConvert()">কনভার্ট করুন</button></div></div>`);
+};
+window.calcConvert=function(){const a=parseInt(document.getElementById('cvAmount').value)||0,t=document.getElementById('cvTo').value,r=window._cv[t];
+  document.getElementById('cvOut').textContent=(t==='bdt'?'৳':'$')+(a*r).toFixed(2);document.getElementById('cvTotal').textContent=a+window._cv.fee;};
+window.submitConvert=async function(){
+  const a=parseInt(document.getElementById('cvAmount').value)||0,t=document.getElementById('cvTo').value,cv=window._cv;
+  if(a<cv.min){showToast('সর্বনিম্ন '+cv.min+' Coin');return;}
+  const fresh=(await get(ref(db,`users/${currentUserKey}`))).val()||{};
+  if((fresh.coins||0)<a+cv.fee){showToast('পর্যাপ্ত Coin নেই');return;}
+  const got=+(a*cv[t]).toFixed(2), f=t==='bdt'?'walletBdtBalance':'walletUsdBalance';
+  try{
+    await update(ref(db,`users/${currentUserKey}`),{coins:increment(-(a+cv.fee)),totalUsed:increment(a+cv.fee),[f]:increment(got)});
+    await set(push(transactionsRef),{userId:currentUserKey,userName:currentUser.name||'',type:'convert',amount:a,fee:cv.fee,currency:t,payableAmount:got,status:'completed',dateTime:new Date().toISOString()});
+    closeModal('convertModal');showToast('✅ কনভার্ট সম্পন্ন: '+(t==='bdt'?'৳':'$')+got);
+  }catch(e){console.error(e);showToast('❌ কনভার্ট করা যায়নি');}
+};
+
+// ===== Landing: team with photo + bio =====
+try{onValue(ref(db,'settings/learningAbout'),s=>{const a=s.val()||{},g=document.getElementById('landingTeamGrid'),sec=document.getElementById('lp-team');if(!g)return;
+  const team=Array.isArray(a.team)?a.team:[];if(sec)sec.style.display=team.length?'':'none';
+  g.innerHTML=team.map(m=>`<article class="lp-team-card">${m.imageUrl?`<img src="${safeUrl(m.imageUrl)}" alt="${escapeHtml(m.name||'')}" loading="lazy">`:'<div style="width:92px;height:92px;border-radius:50%;background:#efeafd;margin:0 auto 10px"></div>'}<b>${escapeHtml(m.name||'')}</b><em>${escapeHtml(m.role||'')}</em><p>${escapeHtml(m.bio||m.description||'')}</p></article>`).join('');});}catch(e){}
+
+// Find Jobs: hide the list while a search is active
+(function(){const i=document.getElementById('searchInput2'),l=document.getElementById('findJobsList');if(i&&l)i.addEventListener('input',()=>{l.style.display=i.value.trim()?'none':'';});})();
+
+// ===== Dashboard: wallet coins + recent work / withdraw activity =====
+(function(){
+ const st={pending:'অপেক্ষমান',approved:'অ্যাপ্রুভড',rejected:'রিজেক্টেড',completed:'সম্পন্ন'};
+ const fmt=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleDateString()+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});};
+ async function load(){
+  if(typeof currentUserKey==='undefined'||!currentUserKey||!document.getElementById('daList'))return;
+  try{
+   const c=document.getElementById('dwqCoins'); if(c&&currentUser)c.textContent=(currentUser.coins||0).toLocaleString()+' Coin';
+   const [ss,ts]=await Promise.all([get(query(submissionsRef,orderByChild('userId'),equalTo(currentUserKey))),get(query(transactionsRef,orderByChild('userId'),equalTo(currentUserKey)))]);
+   const subs=Object.values(ss.val()||{}).sort((a,b)=>(b.submittedAt||0)-(a.submittedAt||0));
+   const n=s=>subs.filter(x=>x.status===s).length;
+   document.getElementById('daChips').innerHTML=['pending','approved','rejected'].map(s=>`<span class="da-st st-${s}">${st[s]} ${n(s)}</span>`).join('');
+   const top=subs.slice(0,8);
+   document.getElementById('daList').innerHTML=top.length?top.map(x=>`<div class="da-row"><div><b>${escapeHtml(x.projectTitle||x.projectName||'কাজ')}</b><small>${fmt(x.submittedAt)}</small></div><div class="text-end"><span class="da-st st-${x.status}">${st[x.status]||x.status}</span><small>+${x.totalReward||0} Coin</small></div></div>`).join(''):'<div class="small text-muted">এখনো কোনো কাজ জমা দেননি।</div>';
+   const tx=Object.values(ts.val()||{}).filter(x=>x.type==='withdraw'||x.type==='convert').sort((a,b)=>new Date(b.dateTime)-new Date(a.dateTime)).slice(0,5);
+   document.getElementById('daTx').innerHTML=tx.length?tx.map(x=>`<div class="da-row"><div><b>${x.type==='convert'?'Convert → '+(x.currency==='usd'?'$':'৳'):'Withdraw · '+escapeHtml(x.paymentMethod||'')}</b><small>${fmt(x.dateTime)}</small></div><div class="text-end"><span class="da-st st-${x.status}">${st[x.status]||x.status}</span><small>${x.amount||0} Coin</small></div></div>`).join(''):'<div class="small text-muted">কোনো উইথড্র বা কনভার্ট নেই।</div>';
+  }catch(e){console.warn('activity load',e);}
+ }
+ window.refreshDashActivity=load; setTimeout(load,2500); setInterval(load,45000);
+})();
+
+// ===== submit page: back, slot labels =====
+(function(){const _cm=window.closeModal;window.closeModal=function(id){
+  if(id==='submissionModal'){document.querySelectorAll('.page-section').forEach(x=>x.classList.remove('active'));const jd=document.getElementById('jobDetailsPage');(jd&&typeof selectedProjectId!=='undefined'&&selectedProjectId?jd:document.getElementById('homePage')).classList.add('active');window.scrollTo(0,0);return;}
+  return _cm&&_cm(id);};})();
+window.slotLabel=function(task,i,n){const parts=String(task).split(/[_,+\/\s]+/).filter(x=>x&&!/^(video|page|channel|post|and|ও)$/i.test(x));
+  return '📸 '+(parts.length>=n&&parts[i]?parts[i]+' এর স্ক্রিনশট':(n>1?('স্ক্রিনশট '+(i+1)+'/'+n):'স্ক্রিনশট'));};
+
+// ===== Level Up =====
+const DEFAULT_LEVELS=[{level:1,minTasks:0,minReferrals:0,commission:0,rewardCoins:0},{level:2,minTasks:10,minReferrals:2,commission:2,rewardCoins:20},{level:3,minTasks:50,minReferrals:10,commission:4,rewardCoins:50},{level:4,minTasks:150,minReferrals:30,commission:6,rewardCoins:150},{level:5,minTasks:400,minReferrals:80,commission:8,rewardCoins:400}];
+window.openLevelUp=async function(){
+  if(!currentUser||!currentUserKey){goAuth('login');return;}
+  document.querySelectorAll('.page-section').forEach(x=>x.classList.remove('active'));document.getElementById('levelPage').classList.add('active');window.scrollTo(0,0);
+  const box=document.getElementById('levelContent');box.innerHTML='<p class="text-muted">লোড হচ্ছে...</p>';
+  try{
+    const [cs,us]=await Promise.all([get(ref(db,'settings/levelConfig')),get(ref(db,`users/${currentUserKey}`))]);
+    let cfg=cs.val();cfg=(Array.isArray(cfg)?cfg:Object.values(cfg||{})).filter(Boolean);if(!cfg.length)cfg=DEFAULT_LEVELS;cfg.sort((a,b)=>a.level-b.level);
+    const u=us.val()||{},tasks=u.approvedTasks||0,refs=u.referralCount||0;
+    let cur=cfg[0];cfg.forEach(l=>{if(tasks>=l.minTasks&&refs>=l.minReferrals)cur=l;});
+    const nxt=cfg.find(l=>l.level>cur.level),pc=(v,m)=>m?Math.min(100,Math.round(v/m*100)):100;
+    box.innerHTML=`<div class="lvl-hero"><div class="small opacity-75">আপনার বর্তমান লেভেল</div><b>Level ${cur.level}</b><div class="small">প্রতি রেফারে কমিশন: <b>${cur.commission}%</b> · অ্যাপ্রুভড কাজ: ${tasks} · রেফার: ${refs}</div></div>
+    ${nxt?`<div class="lvl-card"><b>পরের লেভেল (Level ${nxt.level}) এর জন্য</b>
+      <div class="small mt-2">অ্যাপ্রুভড কাজ ${tasks}/${nxt.minTasks}</div><div class="lvl-bar"><i style="width:${pc(tasks,nxt.minTasks)}%"></i></div>
+      <div class="small">রেফার ${refs}/${nxt.minReferrals}</div><div class="lvl-bar"><i style="width:${pc(refs,nxt.minReferrals)}%"></i></div>
+      <div class="small">🎁 লেভেল-আপ রিওয়ার্ড: <b>${nxt.rewardCoins} Coin</b> · কমিশন হবে <b>${nxt.commission}%</b></div></div>`:'<div class="lvl-card">🏆 আপনি সর্বোচ্চ লেভেলে আছেন!</div>'}
+    <div class="lvl-card"><b>সব লেভেল</b><div class="lvl-row small text-muted"><span>লেভেল</span><span>কাজ / রেফার</span><span>কমিশন</span><span>রিওয়ার্ড</span></div>
+    ${cfg.map(l=>`<div class="lvl-row ${l.level===cur.level?'cur':''}"><b>L${l.level}</b><span>${l.minTasks} / ${l.minReferrals}</span><span>${l.commission}%</span><span>${l.rewardCoins} Coin</span></div>`).join('')}
+    <div class="small text-muted mt-2">লেভেল আপডেট ও রিওয়ার্ড আপনার কাজ অ্যাপ্রুভ হওয়ার সময় স্বয়ংক্রিয়ভাবে যোগ হয়।</div></div>`;
+  }catch(e){console.error(e);box.innerHTML='<p class="text-danger">লোড করা যায়নি</p>';}
+};
+(function(){const b=document.getElementById('headerLevel');if(b)b.addEventListener('click',()=>openLevelUp());})();
+
+// ===== Welcome popup (content managed from Admin -> welcome_popup) =====
+(function(){
+ let last=0;
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const href=u=>{u=String(u).replace(/[.,;)]+$/,'');return /^https?:\/\//i.test(u)?u:'https://'+u;};
+ const linkify=t=>esc(t).replace(/((?:https?:\/\/)?(?:[\w-]+\.)+(?:com|me|bd|net|org|io|be|html|app|co)(?:\/[^\s<]*)?)/gi,m=>`<a href="${href(m)}" target="_blank" rel="noopener noreferrer">${m}</a>`).replace(/\n/g,'<br>');
+ window.closeWelcomePopup=function(skip){const e=document.getElementById('welcomePopup');if(e)e.remove();if(skip){try{localStorage.setItem('f24_welcome_skip',new Date().toDateString());}catch(x){}}};
+ window.showWelcomePopup=async function(){
+  if(Date.now()-last<4000||document.getElementById('welcomePopup'))return;last=Date.now();
+  try{
+   const c=(await get(ref(db,'welcome_popup'))).val();
+   if(!c||c.enabled===false)return;
+   if(c.showSkip!==false&&localStorage.getItem('f24_welcome_skip')===new Date().toDateString())return;
+   const links=Array.isArray(c.links)?c.links:Object.values(c.links||{});
+   const chips=links.filter(l=>l&&l.url).map(l=>`<a href="${href(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label||l.url)}</a>`).join('');
+   const img=c.imageUrl&&/^(https:\/\/|data:image\/)/i.test(c.imageUrl)?`<img src="${esc(c.imageUrl)}" alt="" loading="lazy">`:'';
+   document.body.insertAdjacentHTML('beforeend',`<div id="welcomePopup" onclick="if(event.target===this)closeWelcomePopup()"><div class="wp-card"><div class="wp-head"><b>${esc(c.title||'স্বাগতম!')}</b><button class="wp-x" onclick="closeWelcomePopup()" aria-label="close">&times;</button></div>
+    <div class="wp-body">${img}<div>${linkify(c.body||'')}</div>${chips?`<div class="wp-chips">${chips}</div>`:''}</div>
+    <div class="wp-foot">${c.showSkip!==false?'<button class="wp-skip" onclick="closeWelcomePopup(true)">Skip for today</button>':''}<button class="wp-close" onclick="closeWelcomePopup()">close</button></div></div></div>`);
+  }catch(e){console.warn('welcome popup',e);}
+ };
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <!-- F24 Boost Master Plan update: global currency-mode display + account search history debounce. Existing records are not migrated. -->
 </body>
 </html>
