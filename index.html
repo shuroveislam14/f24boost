@@ -1162,15 +1162,25 @@ body{font-size:.95rem}
 #notifAsk b{display:block}#notifAsk small{opacity:.8}#notifAsk .na-t{flex:1}
 #notifAsk button{border:0;border-radius:40px;padding:8px 14px;font-weight:700}#notifAsk .ok{background:linear-gradient(110deg,#f4d58a,#d6ad55);color:#17130a}#notifAsk .no{background:transparent;color:#fff}
 #resetBanner{position:fixed;top:10px;left:10px;right:10px;z-index:100002;max-width:520px;margin:0 auto;border-radius:16px;padding:12px 14px;background:#0f5132;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.goog-te-spinner-pos,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,.VIpgJd-ZVi9od-aZ2wEe-OiiCO,.VIpgJd-ZVi9od-aZ2wEe,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf-ti6hGc{display:none!important;visibility:hidden!important}
+#langBar{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.96);border-radius:40px;padding:3px 6px 3px 10px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+#langBar .lb-ico{color:#4285f4;font-size:1.05rem}#langBar select{border:0!important;background:transparent!important;box-shadow:none!important}
+#notifGate{position:fixed;inset:0;z-index:100003;background:linear-gradient(160deg,#0b0b12,#2a2112);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#notifGate .ng-card{max-width:380px}#notifGate img{width:84px;height:84px;border-radius:22px;object-fit:cover;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#notifGate button{border:0;border-radius:40px;padding:12px 26px;font-weight:800;background:linear-gradient(110deg,#f4d58a,#d6ad55);color:#17130a;margin-top:14px}
+#notifGate small{display:block;opacity:.8;margin-top:10px}
+
+.brand-logo{height:30px;width:30px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;background:#fff}
+.splash-logo .brand-logo{height:72px;width:72px;display:block;margin:0 auto 10px}
 </style>
 </head>
 <body>
-<div id="langBar"><select id="langSelect" aria-label="Language" onchange="setSiteLang(this.value)"><option value="en">🌐 English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="id">Indonesia</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh-CN">中文</option><option value="ne">नेपाली</option><option value="ta">தமிழ்</option><option value="vi">Tiếng Việt</option></select></div><div id="google_translate_element" style="display:none"></div>
+<div id="langBar"><i class="fas fa-language lb-ico"></i><select id="langSelect" aria-label="Language" onchange="setSiteLang(this.value)"><option value="en">🌐 English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="id">Indonesia</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh-CN">中文</option><option value="ne">नेपाली</option><option value="ta">தமிழ்</option><option value="vi">Tiếng Việt</option></select></div><div id="google_translate_element" style="display:none"></div>
 
 
     <!-- ===== SPLASH ===== -->
     <div id="splashScreen">
-        <div class="splash-logo"><i class="fas fa-crown"></i> F24 Boost</div>
+        <div class="splash-logo"><img class="brand-logo" src="https://www.image2url.com/r2/default/images/1796342839179-788c45a0-357a-4654-8d34-b8504ca12573.jpg" alt="F24 Boost"> F24 Boost</div>
         <div class="splash-loader"></div>
         <div class="splash-text">লোড হচ্ছে...</div>
     </div>
@@ -1209,7 +1219,7 @@ body{font-size:.95rem}
 
     <!-- ===== SIDE MENU ===== -->
     <div class="side-menu" id="sideMenu">
-        <div class="menu-header"><span class="logo-text"><i class="fas fa-crown"></i> F24 Boost</span><button class="close-btn" onclick="closeSideMenu()"><i class="fas fa-times"></i></button></div>
+        <div class="menu-header"><span class="logo-text"><img class="brand-logo" src="https://www.image2url.com/r2/default/images/1796342839179-788c45a0-357a-4654-8d34-b8504ca12573.jpg" alt="F24 Boost"> F24 Boost</span><button class="close-btn" onclick="closeSideMenu()"><i class="fas fa-times"></i></button></div>
         <div class="user-info"><div class="avatar" id="sideAvatar"><i class="fas fa-user-circle"></i></div><div class="user-details"><div class="name" id="sideName">User</div><div class="username" id="sideUsername">@username</div><div class="coins"><i class="fas fa-coins"></i> <span id="sideCoins">0</span> USD</div></div></div>
         <div class="menu-sec">Navigation</div>
         <div class="menu-item active" data-page="home" onclick="navigateTo('home'); closeSideMenu();"><i class="fas fa-table-columns"></i> Dashboard</div>
@@ -1432,7 +1442,7 @@ body{font-size:.95rem}
     <!-- ===== LANDING PAGE ===== -->
     <div id="landingPage" style="display:none;">
         <header class="lp-head"><div class="lp-wrap lp-bar">
-            <a class="lp-brand" onclick="goHome()"><span class="lp-mark"><i class="fas fa-crown"></i></span>F24 Boost</a>
+            <a class="lp-brand" onclick="goHome()"><span class="lp-mark" style="background:none;padding:0"><img class="brand-logo" style="margin:0;width:34px;height:34px" src="https://www.image2url.com/r2/default/images/1796342839179-788c45a0-357a-4654-8d34-b8504ca12573.jpg" alt="F24 Boost"></span>F24 Boost</a>
             <nav class="lp-links"><a href="#lp-how">How it works</a><a href="#lp-calc">Earnings</a><a href="#lp-cats">Task types</a><a href="#lp-plans">Premium</a><a href="#lp-reviews">Reviews</a><a href="#lp-about">About</a><a href="#lp-faq">FAQ</a></nav>
             <div class="lp-actions"><button class="lp-btn ghost lp-guest" onclick="goAuth('login')">Login</button><button class="lp-btn solid lp-guest" onclick="goAuth('register')">Register</button><button class="lp-btn solid lp-user" onclick="enterDashboard()">Go to Dashboard</button></div>
         </div></header>
@@ -1543,7 +1553,7 @@ body{font-size:.95rem}
             <h2>Work. Earn.<br>Or hire.</h2>
             <ul><li><i class="fas fa-shield-halved"></i>Document and face verified community</li><li><i class="fas fa-bolt"></i>Real-time wallet and approvals</li><li><i class="fas fa-crown"></i>Premium projects and community posts</li></ul></div>
         <div class="auth-card" style="background:#ffffff;border-radius:24px;padding:32px 28px;box-shadow:0 8px 30px rgba(0,0,0,0.08);border:1px solid #edf2f7;width:100%;">
-            <div class="brand" style="font-size:1.6rem;font-weight:700;color:#17130a;text-align:center;margin-bottom:6px;"><i class="fas fa-crown" style="color:#f9c74f;margin-right:6px;"></i> F24 Boost</div>
+            <div class="brand" style="font-size:1.6rem;font-weight:700;color:#17130a;text-align:center;margin-bottom:6px;"><img class="brand-logo" style="width:54px;height:54px;display:block;margin:0 auto 6px" src="https://www.image2url.com/r2/default/images/1796342839179-788c45a0-357a-4654-8d34-b8504ca12573.jpg" alt="F24 Boost"> F24 Boost</div>
             <div class="sub" style="text-align:center;color:#5d6f80;font-size:0.9rem;margin-bottom:24px;">Creator community</div>
             <div id="autoLoginTimer" class="auto-login-timer text-center" style="display:none;"><i class="fas fa-clock me-1"></i> Auto login in <span id="countdownDisplay">10</span> seconds...</div>
             <form id="loginForm">
@@ -1591,7 +1601,7 @@ body{font-size:.95rem}
             <div class="top-row">
                 <div style="display:flex;align-items:center;gap:12px;">
                     <i class="fas fa-bars menu-icon" onclick="toggleSideMenu()"></i>
-                    <span class="logo" onclick="navigateTo('home')"><i class="fas fa-crown"></i> F24 Boost</span>
+                    <span class="logo" onclick="navigateTo('home')"><img class="brand-logo" src="https://www.image2url.com/r2/default/images/1796342839179-788c45a0-357a-4654-8d34-b8504ca12573.jpg" alt="F24 Boost"> F24 Boost</span>
                     <div class="bottom-nav web-nav">
                         <div class="nav-item active" data-page="home" onclick="navigateTo('home')"><i class="fas fa-home"></i>Home</div>
                         <div class="nav-item" data-page="search" onclick="navigateTo('search')"><i class="fas fa-search"></i>Search</div>
@@ -2218,6 +2228,7 @@ body{font-size:.95rem}
                 const request = { userId: userKey, phone, name, newPassword: newPass, reason, status: 'pending', createdAt: Date.now(), adminNote: '' };
                 const newRef = push(passwordResetRef);
                 await set(newRef, request);
+                try { window.f24SaveTokenFor && await window.f24SaveTokenFor(userKey); } catch (e) {}
                 try { localStorage.setItem('f24_pr', JSON.stringify({ id: newRef.key, phone: phone })); } catch (e) {}
                 const adminNotif = push(notificationsRef);
                 await set(adminNotif, { userId: 'admin', title: '🔑 পাসওয়ার্ড রিসেট রিকোয়েস্ট', message: `${name} (${phone}) পাসওয়ার্ড রিসেট চেয়েছেন। কারণ: ${reason}`, type: 'password_reset', read: false, timestamp: Date.now(), requestId: newRef.key });
@@ -5860,10 +5871,10 @@ window.setSiteLang=function(l){try{localStorage.setItem('f24_lang',l);}catch(e){
  const supported='Notification' in window;
  const seenKey='f24_notif_seen';
  const getSeen=()=>+(localStorage.getItem(seenKey)||0), setSeen=t=>{try{localStorage.setItem(seenKey,String(t));}catch(e){}};
- window.f24Notify=async function(title,body,tag){
+ window.f24Notify=async function(title,body,tag,image){
   try{showToast(title+' — '+body);}catch(e){}
   if(!supported||Notification.permission!=='granted')return;
-  const o={body:body,icon:'https://cdn-icons-png.flaticon.com/512/1827/1827349.png',badge:'https://cdn-icons-png.flaticon.com/512/1827/1827349.png',tag:tag||('f24-'+Date.now()),renotify:true,vibrate:[120,60,120]};
+  const o={body:body,icon:window.F24_LOGO,badge:window.F24_LOGO,image:image||undefined,tag:tag||('f24-'+Date.now()),renotify:true,vibrate:[120,60,120]};
   try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
     if(reg){await reg.showNotification(title,o);return;}}catch(e){}
   try{const n=new Notification(title,o);n.onclick=()=>{window.focus();n.close();};}catch(e){}
@@ -5887,7 +5898,7 @@ window.setSiteLang=function(l){try{localStorage.setItem('f24_lang',l);}catch(e){
   if(!getSeen())setSeen(Date.now());
   onChildAdded(query(notificationsRef,orderByChild('userId'),equalTo(currentUserKey)),snap=>{
    const n=snap.val()||{};const t=n.timestamp||0;if(t<=getSeen())return;setSeen(t);
-   f24Notify(String(n.title||'F24 Boost').replace(/[<>]/g,''),String(n.message||'').replace(/[<>]/g,''),snap.key);});
+   f24Notify(String(n.title||'F24 Boost').replace(/[<>]/g,''),String(n.message||'').replace(/[<>]/g,''),'n'+t,n.image,n.link);});
   let first=true;
   onChildAdded(query(projectsRef,limitToLast(1)),snap=>{if(first){first=false;return;}const p=snap.val()||{};
    f24Notify('🆕 New task available',(p.title||p.name||'A new task')+(p.reward?' · $'+p.reward:''),'proj-'+snap.key);});
@@ -5905,6 +5916,120 @@ window.setSiteLang=function(l){try{localStorage.setItem('f24_lang',l);}catch(e){
    else{f24Notify('❌ Password reset rejected',r.adminNote||'Please contact support.','pr-'+pr.id);banner('❌ <b>Password reset was rejected.</b><br>'+(r.adminNote||'Please contact support.'),false);}
   }catch(e){}
  },8000);
+})();
+
+// ===== Branding, mandatory notifications, verification gates, background push (FCM) =====
+window.F24_LOGO='https://www.image2url.com/r2/default/images/1796342839179-788c45a0-357a-4654-8d34-b8504ca12573.jpg';
+(function(){
+ function applyLogo(){['icon','apple-touch-icon'].forEach(r=>{let l=document.querySelector(`link[rel="${r}"]`);if(!l){l=document.createElement('link');l.rel=r;document.head.appendChild(l);}l.href=window.F24_LOGO;});
+  document.querySelectorAll('#notifGate img').forEach(i=>i.src=window.F24_LOGO);}
+ applyLogo();get(ref(db,'branding/logoUrl')).then(x=>{if(x.val()){window.F24_LOGO=x.val();applyLogo();}}).catch(()=>{});
+ // 1) mandatory notification permission after login / registration
+ window.askNotifPermission=function(){};
+ function gate(){
+  if(!currentUserKey||!('Notification' in window)||location.protocol!=='https:')return;
+  const g=document.getElementById('notifGate');
+  if(Notification.permission==='granted'){g&&g.remove();return;}
+  if(g)return;
+  document.body.insertAdjacentHTML('beforeend',`<div id="notifGate"><div class="ng-card"><img src="${window.F24_LOGO}" alt="F24 Boost"><h4>Turn on notifications</h4><p>Notifications are required to use F24 Boost. You will get new tasks, approvals, payments and important updates, even when the app is closed.</p><button onclick="notifGateAllow()">Allow notifications</button><small id="ngHelp"></small></div></div>`);
+ }
+ window.notifGateAllow=async function(){
+  try{const r=await Notification.requestPermission();
+   if(r==='granted'){document.getElementById('notifGate')?.remove();window._pushReg=false;f24Notify('Notifications on 🎉','You will now get task, approval and payment alerts.');}
+   else if(r==='denied'){document.getElementById('ngHelp').innerHTML='Notifications are blocked. Open your browser menu → Site settings → Notifications → Allow for this site, then come back and tap Allow again.';}
+  }catch(e){}};
+ setInterval(gate,1500);
+ // 2) verification required for tasks and withdrawals
+ function vGate(n){const o=window[n];if(typeof o!=='function')return;window[n]=function(){
+  if(currentUser&&needVerify()){showToast(verifyData&&verifyData.status==='pending'?'⏳ Verification is under review — you can work after approval':'🔒 Verify your identity first to do tasks or withdraw');if(!(verifyData&&verifyData.status==='pending'))openVerify();return;}
+  return o.apply(this,arguments);};}
+ ['openProjectDetails','openWithdraw','submitWithdrawRequest'].forEach(vGate);
+ // 3) background push token (works on https hosting such as Vercel)
+ const VAPID_KEY='PASTE_YOUR_VAPID_PUBLIC_KEY_HERE';window.F24_VAPID=VAPID_KEY;
+ async function regPush(){try{
+  if(!currentUserKey||Notification.permission!=='granted'||location.protocol!=='https:'||!('serviceWorker' in navigator))return;
+  update(ref(db,`users/${currentUserKey}`),{lastActive:Date.now()});
+  if(VAPID_KEY.startsWith('PASTE'))return;
+  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+  const {getApps}=await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js');
+  const {getMessaging,getToken}=await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging.js');
+  const token=await getToken(getMessaging(getApps()[0]),{vapidKey:VAPID_KEY,serviceWorkerRegistration:reg});
+  if(token)await update(ref(db,`fcmTokens/${currentUserKey}`),{[token.slice(-24).replace(/[^\w-]/g,'_')]:{token:token,ts:Date.now()}});
+ }catch(e){console.warn('push registration',e);}}
+ setInterval(()=>{if(!window._pushReg&&currentUserKey&&('Notification' in window)&&Notification.permission==='granted'){window._pushReg=true;regPush();}},3000);
+})();
+
+// ===== Round: USD-only convert to any currency, notification deep links, reset needs notifications =====
+window.f24Notify=async function(title,body,tag,image,link){
+  try{showToast(title+' — '+body);}catch(e){}
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const url=location.origin+'/'+(link||'');
+  const o={body:body,icon:window.F24_LOGO,badge:window.F24_LOGO,image:image||undefined,tag:tag||('f24-'+Date.now()),renotify:true,vibrate:[120,60,120],data:{url:url}};
+  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.showNotification(title,o);return;}}catch(e){}
+  try{const x=new Notification(title,o);x.onclick=()=>{window.focus();if(link)location.hash=link.replace(/^#/,'');x.close();};}catch(e){}
+};
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.go){const h=String(e.data.go).split('#')[1];if(h){location.hash='';setTimeout(()=>{location.hash=h;},30);}}});}catch(e){}
+
+// deep links: #task/ID  #wallet  #submissions  #projects  #referral  #level  #tasks
+(function(){let pending=null;
+ function take(){const h=location.hash.replace('#','');if(/^(task\/.+|wallet|submissions|projects|referral|level)$/.test(h))pending=h;}
+ function run(){if(!pending||typeof currentUserKey==='undefined'||!currentUserKey)return;const h=pending;pending=null;
+  const call=(n,...a)=>typeof window[n]==='function'&&window[n](...a);
+  if(h.startsWith('task/'))call('openProjectDetails',h.slice(5));else if(h==='wallet')call('openTransactionHistory');
+  else if(h==='submissions')call('openMySubmissions');else if(h==='projects')call('openMyProjects');else if(h==='referral')call('openReferral');else if(h==='level')call('openLevelUp');}
+ window.addEventListener('hashchange',()=>{take();});take();setInterval(run,800);})();
+
+// convert: USD -> any local currency (rates + fee managed in Admin)
+window.openConvertCoins=async function(){
+  if(!currentUser||!currentUserKey){showToast('Please log in');return;}
+  const [c,r]=await Promise.all([get(ref(db,'settings/coinConvert')),get(ref(db,'settings/currencyRates'))]);
+  const cfg=c.val()||{},rates=r.val()||{};
+  if(!cfg.enabled){showToast('Currency conversion is currently off');return;}
+  const cur=Object.keys(rates).filter(k=>+rates[k]>0);if(!cur.length){showToast('No currencies set by admin yet');return;}
+  window._cv={rates:rates,fee:+cfg.feeCoins||0,min:+cfg.minCoins||1};
+  document.getElementById('convertModal')?.remove();
+  document.body.insertAdjacentHTML('beforeend',`<div class="modal-overlay active" id="convertModal"><div class="modal-content"><button class="modal-close" onclick="closeModal('convertModal')">&#215;</button>
+  <h5 class="fw-bold mb-3"><i class="fas fa-right-left me-2"></i>Convert USD to local currency</h5>
+  <div class="small mb-2">Balance: <b>$${(currentUser.coins||0).toLocaleString()}</b></div>
+  <label class="form-label">Amount in USD (min $${window._cv.min})</label><input type="number" id="cvAmount" class="form-control mb-2" min="${window._cv.min}" step="0.01" oninput="calcConvert()">
+  <label class="form-label">Convert to</label><select id="cvTo" class="form-select mb-2" onchange="calcConvert()">${cur.map(k=>`<option value="${k}">${k} (1 USD = ${rates[k]} ${k})</option>`).join('')}</select>
+  <div class="small p-2 rounded-3" style="background:#f2f4fb">Fee: <b>$${window._cv.fee}</b> · You will get: <b id="cvOut">0</b><br>Total deducted: <b id="cvTotal">$0</b></div>
+  <button class="btn btn-primary rounded-pill w-100 mt-3" onclick="submitConvert()">Convert now</button></div></div>`);
+};
+window.calcConvert=function(){const a=parseFloat(document.getElementById('cvAmount').value)||0,t=document.getElementById('cvTo').value;
+  document.getElementById('cvOut').textContent=(Math.max(0,a-window._cv.fee)*window._cv.rates[t]).toFixed(2)+' '+t;document.getElementById('cvTotal').textContent='$'+(a).toFixed(2);};
+window.submitConvert=async function(){
+  const a=parseFloat(document.getElementById('cvAmount').value)||0,t=document.getElementById('cvTo').value,cv=window._cv;
+  if(a<cv.min||a<=cv.fee){showToast('Minimum amount is $'+cv.min);return;}
+  const fresh=(await get(ref(db,`users/${currentUserKey}`))).val()||{};if((fresh.coins||0)<a){showToast('Insufficient balance');return;}
+  const got=+((a-cv.fee)*cv.rates[t]).toFixed(2);
+  try{await update(ref(db,`users/${currentUserKey}`),{coins:increment(-a),totalUsed:increment(a),['localWallet/'+t]:increment(got)});
+   await set(push(transactionsRef),{userId:currentUserKey,userName:currentUser.name||'',type:'convert',amount:a,fee:cv.fee,currency:t,payableAmount:got,status:'completed',dateTime:new Date().toISOString()});
+   closeModal('convertModal');showToast('✅ Converted: '+got+' '+t);}catch(e){console.error(e);showToast('❌ Conversion failed');}
+};
+
+// password reset: notifications must be allowed first (the new password is delivered by notification)
+(function(){
+ const rf=document.getElementById('resetForm');
+ if(rf&&'Notification' in window)rf.addEventListener('submit',async e=>{
+  if(Notification.permission==='granted'||rf._ok)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const st=document.getElementById('resetStatus');
+  const r=await Notification.requestPermission();
+  if(r==='granted'){rf._ok=true;rf.requestSubmit();rf._ok=false;}
+  else if(st)st.innerHTML='<span class="text-danger">Please allow notifications — your reset result is delivered by notification.</span>';
+ },true);
+ window.f24SaveTokenFor=async function(key){try{
+  if(!key||Notification.permission!=='granted'||location.protocol!=='https:'||!('serviceWorker' in navigator))return;
+  const VAPID=window.F24_VAPID||'';if(!VAPID||VAPID.startsWith('PASTE'))return;
+  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+  const {getApps}=await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js');const {getMessaging,getToken}=await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging.js');
+  const tk=await getToken(getMessaging(getApps()[0]),{vapidKey:VAPID,serviceWorkerRegistration:reg});
+  if(tk)await update(ref(db,`fcmTokens/${key}`),{[tk.slice(-24).replace(/[^\w-]/g,'_')]:{token:tk,ts:Date.now()}});}catch(e){}};
+ // soft permission ask before login (landing / auth pages)
+ setTimeout(()=>{if(typeof currentUserKey!=='undefined'&&currentUserKey)return;if(!('Notification' in window)||Notification.permission!=='default'||location.protocol!=='https:')return;
+  if(document.getElementById('notifAsk')||localStorage.getItem('f24_notif_later')===new Date().toDateString())return;
+  document.body.insertAdjacentHTML('beforeend','<div id="notifAsk"><img class="brand-logo" src="'+window.F24_LOGO+'" style="width:38px;height:38px;margin:0"><div class="na-t"><b>Stay updated</b><small>Allow notifications for tasks, approvals and password reset.</small></div><button class="no" onclick="notifLater()">Later</button><button class="ok" onclick="notifAllow()">Allow</button></div>');},3500);
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
