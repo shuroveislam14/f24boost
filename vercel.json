@@ -7,3 +7,6 @@
     }
   ]
 }
+{
+  "crons": [ { "path": "/api/inactive", "schedule": "0 9 * * *" } ]
+}
