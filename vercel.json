@@ -1,12 +1,15 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/register",
+      "source": "/((?!api/|assets/|admin|sw\\.js|manifest\\.webmanifest|favicon\\.ico).*)",
       "destination": "/index.html"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/inactive",
+      "schedule": "0 9 * * *"
+    }
   ]
-}
-{
-  "crons": [ { "path": "/api/inactive", "schedule": "0 9 * * *" } ]
 }
