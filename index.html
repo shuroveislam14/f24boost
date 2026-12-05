@@ -13,6 +13,7 @@
     <meta name="keywords" content="micro tasks, micro jobs, earn money online, online income, social media tasks, YouTube subscribe task, Facebook like task, Instagram follow task, Telegram join task, work from home, freelance, paid tasks, get paid in USD, task marketplace, Bangladesh, India, Pakistan, worldwide, F24 Boost" />
 <meta property="og:title" content="F24 Boost – Micro Task Marketplace" /><meta property="og:description" content="Complete small tasks, submit proof and get paid in dollars. Or post your own tasks and get them done by thousands." /><meta property="og:type" content="website" /><meta name="twitter:card" content="summary_large_image" /><meta name="robots" content="index,follow" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"F24 Boost","description":"Micro-task marketplace: complete tasks and earn dollars, or post tasks for workers worldwide."}</script>
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#101014" />
     <title>F24 Boost – Micro Task Marketplace | Earn Money Online With Small Tasks</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -1172,6 +1173,51 @@ body{font-size:.95rem}
 
 .brand-logo{height:30px;width:30px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;background:#fff}
 .splash-logo .brand-logo{height:72px;width:72px;display:block;margin:0 auto 10px}
+
+/* F24 Boost Mobile Recharge module */
+.recharge-hero{background:linear-gradient(135deg,#152d55,#167c68);color:#fff;border-radius:20px;padding:20px;margin-bottom:16px}
+.recharge-operators{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.recharge-operator{border:1px solid #e5e7eb;background:#fff;border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer;min-height:90px}
+.recharge-operator.active{border:2px solid #167c68;background:#effcf7}
+.recharge-operator img{width:46px;height:36px;object-fit:contain;display:block;margin:0 auto 6px}
+.recharge-package-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.recharge-package{border:1px solid #e5e7eb;border-radius:16px;padding:14px;background:var(--bs-body-bg,#fff)}
+.recharge-package .price{font-size:1.35rem;font-weight:800;color:#167c68}
+.recharge-muted{font-size:.82rem;color:#77808c}
+@media(max-width:575px){.recharge-operators{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* ===== final: back buttons, no overflow, task rows, notification center ===== */
+.modal-overlay.active .modal-close{position:sticky!important;top:0;float:none!important;width:auto!important;height:auto!important;padding:7px 16px!important;border-radius:30px!important;background:#fff!important;color:#17130a!important;font-size:0!important;border:1px solid #e5e7eb!important;box-shadow:0 2px 8px rgba(0,0,0,.1)!important;display:inline-flex!important;margin-bottom:10px;z-index:5}
+.modal-overlay.active .modal-close::after{content:'← Back';font-size:.85rem;font-weight:700}
+.modal-overlay.active{overflow-x:hidden!important}
+.modal-overlay.active .modal-content{box-sizing:border-box!important;overflow-x:hidden!important}
+.modal-overlay.active .modal-content *{max-width:100%;box-sizing:border-box}
+.job-row,.project-card{border-left:4px solid #d6ad55!important;border-radius:14px!important;background:#fff}
+.job-row [class*="reward"],.project-card [class*="reward"]{font-weight:800;font-size:1.05rem}
+.nc-item{display:flex;gap:12px;background:#fff;border:1px solid #edf0f5;border-radius:16px;padding:12px;margin-bottom:10px;cursor:pointer}
+.nc-item.unread{border-left:4px solid #d6ad55;background:#fffaf0}
+.nc-logo{width:42px;height:42px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.nc-brand{font-size:.72rem;font-weight:800;letter-spacing:.04em;color:#8b692d;text-transform:uppercase}
+.nc-body{min-width:0;flex:1}.nc-body p{margin:2px 0 6px;font-size:.88rem;color:#4a5568}.nc-body small{color:#8a94a6}
+.nc-img{width:100%;max-height:170px;object-fit:cover;border-radius:12px;margin-bottom:6px}
+.nc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-left:6px}
+
+/* ===== SproutGigs-style task list + tighter / desktop layout ===== */
+html{font-size:12.5px!important}
+@media(min-width:768px){html{font-size:13.5px!important}.page-section{max-width:1180px!important}}
+.sg-results{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:#6b7280;padding:2px 4px 6px}
+.job-row.sg-row{display:grid!important;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:12px 14px!important;background:#fff;border:1px solid #e8eaf0;border-left:4px solid #8b692d!important;border-radius:10px!important;box-shadow:0 1px 3px rgba(0,0,0,.04);cursor:pointer}
+.job-row.sg-row:hover{box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.sg-title{font-weight:700;color:#1f2430;font-size:.98rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.3}
+.sg-ic{width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;flex-shrink:0}
+.sg-badge{background:#6d28d9;color:#fff;font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:4px;letter-spacing:.03em}.sg-badge.new{background:#16a34a}
+.sg-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sg-chips span{font-size:.72rem;background:#f3f4f8;color:#4b5563;border-radius:5px;padding:2px 8px}.sg-chips .plat{background:#eef2ff;color:#3730a3;font-weight:700}
+.sg-mid{min-width:150px;font-size:.78rem;color:#4b5563}.sg-mid .job-bar{margin:4px 0;max-width:150px}.sg-left-n{color:#9ca3af}
+.sg-price{text-align:right;min-width:92px}.sg-amt{font-size:1.35rem;font-weight:800;color:#111827;line-height:1.1}.sg-sub{font-size:.7rem;color:#9ca3af;margin-bottom:6px}
+.sg-price .job-join{padding:5px 18px;font-size:.8rem;border-radius:6px!important;background:#16a34a!important;color:#fff!important;border:0}
+.sg-price .job-join:disabled{background:#9ca3af!important}
+@media(max-width:600px){.job-row.sg-row{grid-template-columns:1fr auto}.sg-mid{grid-column:1/2;grid-row:2}.sg-price{grid-row:1/3;grid-column:2}}
 </style>
 </head>
 <body>
@@ -1180,7 +1226,7 @@ body{font-size:.95rem}
 
     <!-- ===== SPLASH ===== -->
     <div id="splashScreen">
-        <div class="splash-logo"><img class="brand-logo" src="https://www.image2url.com/r2/default/images/1796342839179-788c45a0-357a-4654-8d34-b8504ca12573.jpg" alt="F24 Boost"> F24 Boost</div>
+        <div class="splash-logo"><img class="brand-logo" src="./assets/f24-mark.png" alt="F24 Boost"> F24 Boost</div>
         <div class="splash-loader"></div>
         <div class="splash-text">লোড হচ্ছে...</div>
     </div>
@@ -1219,7 +1265,7 @@ body{font-size:.95rem}
 
     <!-- ===== SIDE MENU ===== -->
     <div class="side-menu" id="sideMenu">
-        <div class="menu-header"><span class="logo-text"><img class="brand-logo" src="https://www.image2url.com/r2/default/images/1796342839179-788c45a0-357a-4654-8d34-b8504ca12573.jpg" alt="F24 Boost"> F24 Boost</span><button class="close-btn" onclick="closeSideMenu()"><i class="fas fa-times"></i></button></div>
+        <div class="menu-header"><span class="logo-text"><img class="brand-logo" src="./assets/f24-mark.png" alt="F24 Boost"> F24 Boost</span><button class="close-btn" onclick="closeSideMenu()"><i class="fas fa-times"></i></button></div>
         <div class="user-info"><div class="avatar" id="sideAvatar"><i class="fas fa-user-circle"></i></div><div class="user-details"><div class="name" id="sideName">User</div><div class="username" id="sideUsername">@username</div><div class="coins"><i class="fas fa-coins"></i> <span id="sideCoins">0</span> USD</div></div></div>
         <div class="menu-sec">Navigation</div>
         <div class="menu-item active" data-page="home" onclick="navigateTo('home'); closeSideMenu();"><i class="fas fa-table-columns"></i> Dashboard</div>
@@ -1248,6 +1294,7 @@ body{font-size:.95rem}
         <div class="menu-item" onclick="openReferral(); closeSideMenu();"><i class="fas fa-gift"></i> Refer &amp; Earn</div>
         <div class="menu-item" onclick="openLeaderboard(); closeSideMenu();"><i class="fas fa-trophy"></i> Leaderboard</div>
         <div class="menu-item" onclick="openPremiumPurchase(); closeSideMenu();"><i class="fas fa-crown"></i> Premium</div>
+        <div class="menu-item" data-page="recharge" onclick="navigateTo('recharge'); closeSideMenu();"><i class="fas fa-mobile-alt"></i> Mobile Recharge & Offers</div>
         <div class="menu-item" data-page="profile" onclick="navigateTo('profile'); closeSideMenu();"><i class="fas fa-user"></i> Profile</div>
         <div class="menu-item" onclick="navigateTo('settings'); closeSideMenu();"><i class="fas fa-gear"></i> Settings</div>
         <div class="menu-item danger" onclick="logoutUser(); closeSideMenu();"><i class="fas fa-arrow-right-from-bracket"></i> Logout</div>
@@ -1442,7 +1489,7 @@ body{font-size:.95rem}
     <!-- ===== LANDING PAGE ===== -->
     <div id="landingPage" style="display:none;">
         <header class="lp-head"><div class="lp-wrap lp-bar">
-            <a class="lp-brand" onclick="goHome()"><span class="lp-mark" style="background:none;padding:0"><img class="brand-logo" style="margin:0;width:34px;height:34px" src="https://www.image2url.com/r2/default/images/1796342839179-788c45a0-357a-4654-8d34-b8504ca12573.jpg" alt="F24 Boost"></span>F24 Boost</a>
+            <a class="lp-brand" onclick="goHome()"><span class="lp-mark" style="background:none;padding:0"><img class="brand-logo" style="margin:0;width:34px;height:34px" src="./assets/f24-mark.png" alt="F24 Boost"></span>F24 Boost</a>
             <nav class="lp-links"><a href="#lp-how">How it works</a><a href="#lp-calc">Earnings</a><a href="#lp-cats">Task types</a><a href="#lp-plans">Premium</a><a href="#lp-reviews">Reviews</a><a href="#lp-about">About</a><a href="#lp-faq">FAQ</a></nav>
             <div class="lp-actions"><button class="lp-btn ghost lp-guest" onclick="goAuth('login')">Login</button><button class="lp-btn solid lp-guest" onclick="goAuth('register')">Register</button><button class="lp-btn solid lp-user" onclick="enterDashboard()">Go to Dashboard</button></div>
         </div></header>
@@ -1553,7 +1600,7 @@ body{font-size:.95rem}
             <h2>Work. Earn.<br>Or hire.</h2>
             <ul><li><i class="fas fa-shield-halved"></i>Document and face verified community</li><li><i class="fas fa-bolt"></i>Real-time wallet and approvals</li><li><i class="fas fa-crown"></i>Premium projects and community posts</li></ul></div>
         <div class="auth-card" style="background:#ffffff;border-radius:24px;padding:32px 28px;box-shadow:0 8px 30px rgba(0,0,0,0.08);border:1px solid #edf2f7;width:100%;">
-            <div class="brand" style="font-size:1.6rem;font-weight:700;color:#17130a;text-align:center;margin-bottom:6px;"><img class="brand-logo" style="width:54px;height:54px;display:block;margin:0 auto 6px" src="https://www.image2url.com/r2/default/images/1796342839179-788c45a0-357a-4654-8d34-b8504ca12573.jpg" alt="F24 Boost"> F24 Boost</div>
+            <div class="brand" style="font-size:1.6rem;font-weight:700;color:#17130a;text-align:center;margin-bottom:6px;"><img class="brand-logo" style="width:54px;height:54px;display:block;margin:0 auto 6px" src="./assets/f24-mark.png" alt="F24 Boost"> F24 Boost</div>
             <div class="sub" style="text-align:center;color:#5d6f80;font-size:0.9rem;margin-bottom:24px;">Creator community</div>
             <div id="autoLoginTimer" class="auto-login-timer text-center" style="display:none;"><i class="fas fa-clock me-1"></i> Auto login in <span id="countdownDisplay">10</span> seconds...</div>
             <form id="loginForm">
@@ -1601,12 +1648,13 @@ body{font-size:.95rem}
             <div class="top-row">
                 <div style="display:flex;align-items:center;gap:12px;">
                     <i class="fas fa-bars menu-icon" onclick="toggleSideMenu()"></i>
-                    <span class="logo" onclick="navigateTo('home')"><img class="brand-logo" src="https://www.image2url.com/r2/default/images/1796342839179-788c45a0-357a-4654-8d34-b8504ca12573.jpg" alt="F24 Boost"> F24 Boost</span>
+                    <span class="logo" onclick="navigateTo('home')"><img class="brand-logo" src="./assets/f24-mark.png" alt="F24 Boost"> F24 Boost</span>
                     <div class="bottom-nav web-nav">
                         <div class="nav-item active" data-page="home" onclick="navigateTo('home')"><i class="fas fa-home"></i>Home</div>
                         <div class="nav-item" data-page="search" onclick="navigateTo('search')"><i class="fas fa-search"></i>Search</div>
                         <div class="nav-item" data-page="create" onclick="navigateTo('create')"><i class="fas fa-plus-circle"></i>Create</div>
                         <div class="nav-item" data-page="community" onclick="navigateTo('community')"><i class="fas fa-users"></i>Community</div>
+                        <div class="nav-item" data-page="recharge" onclick="navigateTo('recharge')"><i class="fas fa-mobile-alt"></i>Recharge</div>
                         <div class="nav-item" data-page="profile" onclick="navigateTo('profile')"><i class="fas fa-user"></i>Profile</div>
                     </div>
                 </div>
@@ -1856,6 +1904,31 @@ body{font-size:.95rem}
                     </div>
                     <button class="btn btn-success rounded-pill w-100 py-2" onclick="submitCreateProject()"><i class="fas fa-paper-plane me-2"></i>Submit Project</button>
                     <div id="createStatus" class="mt-2 text-center small"></div>
+                </div>
+            </div>
+
+            
+            <!-- ===== MOBILE RECHARGE & OFFERS PAGE ===== -->
+            <div class="page-section" id="rechargePage">
+                <div class="recharge-hero">
+                    <div class="d-flex align-items-center gap-2 mb-2"><i class="fas fa-mobile-alt fa-2x"></i><h4 class="mb-0 fw-bold">মোবাইল রিচার্জ করুন</h4></div>
+                    <div class="opacity-75">মিনিট, MB, কম্বো ও দৈনিক অফার প্যাক কিনুন</div>
+                    <div class="small mt-2">প্যাকেজের মূল্য ও শর্ত দেখে অর্ডার নিশ্চিত করুন। উপলভ্য ব্যালেন্স/পেমেন্ট যাচাইয়ের পর রিচার্জ সম্পন্ন হবে।</div>
+                </div>
+                <div class="card p-3 mb-3">
+                    <h6 class="fw-bold mb-3">অপারেটর নির্বাচন করুন</h6>
+                    <div class="recharge-operators" id="rechargeOperatorList"></div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-2">
+                    <h6 class="fw-bold mb-0">উপলভ্য অফার</h6>
+                    <select class="form-select form-select-sm" id="rechargeTypeFilter" style="width:auto" onchange="loadRechargePackages()">
+                        <option value="all">সব প্যাকেজ</option><option value="minute">মিনিট</option><option value="data">MB / ইন্টারনেট</option><option value="combo">কম্বো</option><option value="daily">দৈনিক</option><option value="weekly">সাপ্তাহিক</option><option value="monthly">মাসিক</option>
+                    </select>
+                </div>
+                <div id="rechargePackageList" class="recharge-package-grid"><div class="text-muted small">অফার লোড হচ্ছে...</div></div>
+                <div class="card p-3 mt-3">
+                    <h6 class="fw-bold"><i class="fas fa-receipt me-2"></i>আমার রিচার্জ অর্ডার</h6>
+                    <div id="myRechargeOrders" class="small text-muted">লগইন করলে অর্ডার দেখা যাবে।</div>
                 </div>
             </div>
 
@@ -2284,6 +2357,8 @@ body{font-size:.95rem}
             try { await loginSubmitInner(); } finally { restoreBtn(); this.dataset.busy = '0'; }
         });
         async function loginSubmitInner() {
+            if (!('Notification' in window)) { const x=document.getElementById('loginMessage')||document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">এই ব্রাউজারে Notification সমর্থিত নয়। HTTPS-এ সমর্থিত ব্রাউজার ব্যবহার করুন।</span>'; return; }
+            if (Notification.permission !== 'granted') { const x=document.getElementById('loginMessage')||document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">প্রথমে এই সাইটের Notification Allow করুন। Browser Site Settings → Notifications → Allow করে আবার চেষ্টা করুন।</span>'; try{if(Notification.permission==='default')await Notification.requestPermission();}catch(e){} return; }
             const email = document.getElementById('loginEmail').value.trim();
             const password = document.getElementById('loginPassword').value.trim();
             const msg = document.getElementById('loginMessage');
@@ -2309,6 +2384,8 @@ body{font-size:.95rem}
             try { await registerUserInner(); } finally { rb(); window.__regBusy = false; }
         };
         async function registerUserInner() {
+            if (!('Notification' in window)) { const x=document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">এই ব্রাউজারে Notification সমর্থিত নয়। HTTPS-এ সমর্থিত ব্রাউজার ব্যবহার করুন।</span>'; return; }
+            if (Notification.permission !== 'granted') { const x=document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">প্রথমে এই সাইটের Notification Allow করুন। Browser Site Settings → Notifications → Allow করে আবার চেষ্টা করুন।</span>'; try{if(Notification.permission==='default')await Notification.requestPermission();}catch(e){} return; }
             const fullName = document.getElementById('regFullName').value.trim();
             const username = document.getElementById('regUsername').value.trim();
             const phone = document.getElementById('regPhone').value.trim();
@@ -3178,18 +3255,22 @@ body{font-size:.95rem}
                 return;
             }
             const ad = getProjectGridAd();
-            let html = '';
+            let html = `<div class="sg-results"><span>${projects.length} results</span><span>Sort by: <b>Most Recent</b></span></div>`;
             projects.forEach((p, index) => {
                 const progress = p.totalTasks > 0 ? Math.round((p.completed || 0) / p.totalTasks * 100) : 0;
                 const isPremiumCreator = p.creatorPremium || false;
                 const isFull = p.remaining <= 0;
                 const ji = jobIcon(p); const chips = String(p.taskNames || '').split(',').map(t => t.trim()).filter(Boolean).slice(0, 3).map(t => `<span>${t}</span>`).join('');
-                html += `<div class="job-row" onclick="openProjectDetails('${p.id}')">
-                    <div class="job-ic" style="background:${ji.bg}"><i class="${ji.ic}"></i></div>
-                    <div class="job-main"><div class="job-title">${p.title || 'শিরোনাম'}</div><div class="job-chips"><span class="plat">${p.platform || '—'}</span>${chips}</div>
-                        <div class="job-meta"><span class="job-reward">${p.rewardCurrency === 'BDT' ? '৳' : p.rewardCurrency === 'USD' ? '$' : '🪙'} ${Number(p.reward || 0).toLocaleString()} ${p.rewardCurrency || 'USD'}</span><span><i class="fas fa-users"></i>${p.remaining || 0}টি বাকি</span><span>${progress}%</span></div>
-                        <div class="job-bar"><span style="width:${progress}%"></span></div></div>
-                    <button class="job-join" ${isFull ? 'disabled' : ''} onclick="event.stopPropagation(); openProjectDetails('${p.id}')">${isFull ? 'Full' : 'Join Now'}</button>
+                const fmtUsd = (n) => { n = Number(n || 0); if (n >= 1) return '$' + n.toFixed(2); let t = n.toFixed(4); if (t.endsWith('0')) t = t.slice(0, -1); return '$' + t; };
+                const total = Number(p.totalTasks || 0), done = Number(p.completed || 0);
+                const badge = isPremiumCreator ? '<span class="sg-badge">PREMIUM</span>' : (index < 2 && currentPlatformFilter === 'all' ? '<span class="sg-badge new">NEW</span>' : '');
+                html += `<div class="job-row sg-row" onclick="openProjectDetails('${p.id}')">
+                    <div class="sg-left">
+                        <div class="sg-title"><span class="sg-ic" style="background:${ji.bg}"><i class="${ji.ic}"></i></span>${p.title || 'Untitled'} ${badge}</div>
+                        <div class="sg-chips"><span class="plat">${p.platform || '—'}</span>${chips}</div>
+                    </div>
+                    <div class="sg-mid"><div class="sg-done"><b>${done}</b> of <b>${total || (done + Number(p.remaining || 0))}</b> done</div><div class="job-bar"><span style="width:${progress}%"></span></div><div class="sg-left-n">${Number(p.remaining || 0)} left</div></div>
+                    <div class="sg-price"><div class="sg-amt">${fmtUsd(p.reward)}</div><div class="sg-sub">per task</div><button class="job-join" ${isFull ? 'disabled' : ''} onclick="event.stopPropagation(); openProjectDetails('${p.id}')">${isFull ? 'Full' : 'Join'}</button></div>
                 </div>`;
                 if (ad && (index + 1) % 2 === 0 && index !== projects.length - 1) {
                     html += `
@@ -4846,7 +4927,7 @@ body{font-size:.95rem}
                     methodsHtml = '<p class="text-muted small">কোনো পেমেন্ট মাধ্যম কনফিগার করা নেই। এডমিনের সাথে যোগাযোগ করুন।</p>';
                 }
                 
-                const modalHtml = `<div class="modal-overlay active" id="withdrawModal"><div class="modal-content" style="max-width:450px;max-height:90vh;overflow-y:auto;"><button class="modal-close" onclick="closeModal('withdrawModal')">&#215;</button><h5 class="fw-bold mb-3"><i class="fas fa-arrow-up text-primary me-2"></i>Withdraw</h5><div class="wallet-card" style="background:#f8fafc;color:#17130a;border:1px solid #edf2f7;padding:12px;"><div class="d-flex justify-content-between"><span>Available Balance (USD)</span><strong>${currentUser.coins || 0}</strong></div><div class="d-flex justify-content-between"><span>Pending (USD)</span><strong>${currentUser.pendingCoins || 0}</strong></div></div><div class="mt-3"><label class="form-label fw-bold">Withdraw Rules</label><div style="background:#e8f0fe;border-radius:12px;padding:12px;font-size:0.85rem;"><div>Minimum: <strong>$${minWithdraw}</strong></div><div>Maximum: <strong>$${maxWithdraw}</strong></div><div>Conversion Rate: <strong>${conversionRate} ৳ per Coin</strong></div></div></div><div class="mt-3"><label class="form-label fw-bold">Select Payment Method</label><div id="withdrawMethodsList">${methodsHtml}</div></div><div class="mt-3" id="withdrawMethodDetailSection" style="display:none;"><label class="form-label fw-bold">Payment Instructions</label><div id="selectedWithdrawMethodDetail" style="background:#f8fafc;border-radius:12px;padding:12px;border:1px solid #edf2f7;"></div></div><div class="mt-3"><label class="form-label fw-bold">Withdraw Information</label><input type="text" class="form-control form-control-custom mb-2" id="withdrawAccount" placeholder="Account Number (bKash/Nagad)" /><input type="number" class="form-control form-control-custom" id="withdrawAmount" placeholder="Withdraw Amount (Coin)" min="${minWithdraw}" max="${maxWithdraw}" oninput="calculateWithdrawTotal()" /><div style="background:#f8fafc;border-radius:12px;padding:12px;margin-top:8px;"><div class="d-flex justify-content-between"><span>Will Receive</span><strong id="withdrawReceive">0 ৳</strong></div><div class="d-flex justify-content-between"><span>Coin Will Be Cut</span><strong id="withdrawCoinCut">$0</strong></div></div></div><button class="btn btn-primary rounded-pill w-100 py-2 mt-3" onclick="submitWithdrawRequest()"><i class="fas fa-paper-plane me-2"></i>Submit Withdraw Request</button><div id="withdrawStatus" class="mt-2 text-center small"></div></div></div>`;
+                const modalHtml = `<div class="modal-overlay active" id="withdrawModal"><div class="modal-content" style="max-width:450px;max-height:90vh;overflow-y:auto;"><button class="modal-close" onclick="closeModal('withdrawModal')">&#215;</button><h5 class="fw-bold mb-3"><i class="fas fa-arrow-up text-primary me-2"></i>Withdraw</h5><div class="wallet-card" style="background:#f8fafc;color:#17130a;border:1px solid #edf2f7;padding:12px;"><div class="d-flex justify-content-between"><span>Available Balance (USD)</span><strong>${currentUser.coins || 0}</strong></div><div class="d-flex justify-content-between"><span>Pending (USD)</span><strong>${currentUser.pendingCoins || 0}</strong></div></div><div class="mt-3"><label class="form-label fw-bold">Withdraw Rules</label><div style="background:#e8f0fe;border-radius:12px;padding:12px;font-size:0.85rem;"><div>Minimum: <strong>$${minWithdraw}</strong></div><div>Maximum: <strong>$${maxWithdraw}</strong></div><div>Conversion Rate: <strong>${conversionRate} ৳ per USD</strong></div></div></div><div class="mt-3"><label class="form-label fw-bold">Select Payment Method</label><div id="withdrawMethodsList">${methodsHtml}</div></div><div class="mt-3" id="withdrawMethodDetailSection" style="display:none;"><label class="form-label fw-bold">Payment Instructions</label><div id="selectedWithdrawMethodDetail" style="background:#f8fafc;border-radius:12px;padding:12px;border:1px solid #edf2f7;"></div></div><div class="mt-3"><label class="form-label fw-bold">Withdraw Information</label><input type="text" class="form-control form-control-custom mb-2" id="withdrawAccount" placeholder="Account Number (bKash/Nagad)" /><input type="number" class="form-control form-control-custom" id="withdrawAmount" placeholder="Withdraw Amount (USD)" min="${minWithdraw}" max="${maxWithdraw}" oninput="calculateWithdrawTotal()" /><div style="background:#f8fafc;border-radius:12px;padding:12px;margin-top:8px;"><div class="d-flex justify-content-between"><span>Will Receive</span><strong id="withdrawReceive">0 ৳</strong></div><div class="d-flex justify-content-between"><span>USD will be deducted</span><strong id="withdrawCoinCut">$0</strong></div></div></div><button class="btn btn-primary rounded-pill w-100 py-2 mt-3" onclick="submitWithdrawRequest()"><i class="fas fa-paper-plane me-2"></i>Submit Withdraw Request</button><div id="withdrawStatus" class="mt-2 text-center small"></div></div></div>`;
                 const existing = document.getElementById('withdrawModal');
                 if (existing) existing.remove();
                 document.body.insertAdjacentHTML('beforeend', modalHtml);
@@ -5120,7 +5201,7 @@ body{font-size:.95rem}
             const tasks = selectedTasks;
             const totalReward = tasks.reduce((sum, t) => sum + t.reward, 0);
             const participants = parseInt(document.getElementById('createParticipants')?.value) || 0;
-            const totalCost = totalReward * participants;
+            const totalCost = +(totalReward * participants * (1 + (window.F24_FEE_PCT ?? 3) / 100)).toFixed(4);
             const hasThumbnail = thumbnailBase64 ? '✅ আছে' : '❌ নেই';
             document.getElementById('sumPlatform').textContent = platform;
             document.getElementById('sumTasks').textContent = tasks.length ? tasks.map(t => t.name).join(', ') : '—';
@@ -5141,7 +5222,7 @@ body{font-size:.95rem}
             const link = document.getElementById('createLink').value.trim();
             const participants = parseInt(document.getElementById('createParticipants').value) || 0;
             const totalReward = selectedTasks.reduce((sum, t) => sum + t.reward, 0);
-            const totalCost = totalReward * participants;
+            const totalCost = +(totalReward * participants * (1 + (window.F24_FEE_PCT ?? 3) / 100)).toFixed(4);
             if (!createPlatform) { showToast('Platform নির্বাচন করুন'); return; }
             if (selectedTasks.length === 0) { showToast('কমপক্ষে একটি Task নির্বাচন করুন'); return; }
             if (!title) { showToast('শিরোনাম দিন'); return; }
@@ -5874,7 +5955,7 @@ window.setSiteLang=function(l){try{localStorage.setItem('f24_lang',l);}catch(e){
  window.f24Notify=async function(title,body,tag,image){
   try{showToast(title+' — '+body);}catch(e){}
   if(!supported||Notification.permission!=='granted')return;
-  const o={body:body,icon:window.F24_LOGO,badge:window.F24_LOGO,image:image||undefined,tag:tag||('f24-'+Date.now()),renotify:true,vibrate:[120,60,120]};
+  const o={body:body,icon:(String(window.F24_LOGO).startsWith("data:")?location.origin+"/assets/f24-icon-192.png":new URL(window.F24_LOGO,location.href).href),badge:(String(window.F24_LOGO).startsWith("data:")?location.origin+"/assets/f24-icon-192.png":new URL(window.F24_LOGO,location.href).href),image:image||undefined,tag:tag||('f24-'+Date.now()),renotify:true,vibrate:[120,60,120]};
   try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
     if(reg){await reg.showNotification(title,o);return;}}catch(e){}
   try{const n=new Notification(title,o);n.onclick=()=>{window.focus();n.close();};}catch(e){}
@@ -5919,7 +6000,7 @@ window.setSiteLang=function(l){try{localStorage.setItem('f24_lang',l);}catch(e){
 })();
 
 // ===== Branding, mandatory notifications, verification gates, background push (FCM) =====
-window.F24_LOGO='https://www.image2url.com/r2/default/images/1796342839179-788c45a0-357a-4654-8d34-b8504ca12573.jpg';
+window.F24_LOGO='./assets/f24-mark.png';
 (function(){
  function applyLogo(){['icon','apple-touch-icon'].forEach(r=>{let l=document.querySelector(`link[rel="${r}"]`);if(!l){l=document.createElement('link');l.rel=r;document.head.appendChild(l);}l.href=window.F24_LOGO;});
   document.querySelectorAll('#notifGate img').forEach(i=>i.src=window.F24_LOGO);}
@@ -5964,7 +6045,7 @@ window.f24Notify=async function(title,body,tag,image,link){
   try{showToast(title+' — '+body);}catch(e){}
   if(!('Notification' in window)||Notification.permission!=='granted')return;
   const url=location.origin+'/'+(link||'');
-  const o={body:body,icon:window.F24_LOGO,badge:window.F24_LOGO,image:image||undefined,tag:tag||('f24-'+Date.now()),renotify:true,vibrate:[120,60,120],data:{url:url}};
+  const o={body:body,icon:(String(window.F24_LOGO).startsWith("data:")?location.origin+"/assets/f24-icon-192.png":new URL(window.F24_LOGO,location.href).href),badge:(String(window.F24_LOGO).startsWith("data:")?location.origin+"/assets/f24-icon-192.png":new URL(window.F24_LOGO,location.href).href),image:image||undefined,tag:tag||('f24-'+Date.now()),renotify:true,vibrate:[120,60,120],data:{url:url}};
   try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.showNotification(title,o);return;}}catch(e){}
   try{const x=new Notification(title,o);x.onclick=()=>{window.focus();if(link)location.hash=link.replace(/^#/,'');x.close();};}catch(e){}
 };
@@ -6031,6 +6112,188 @@ window.submitConvert=async function(){
   if(document.getElementById('notifAsk')||localStorage.getItem('f24_notif_later')===new Date().toDateString())return;
   document.body.insertAdjacentHTML('beforeend','<div id="notifAsk"><img class="brand-logo" src="'+window.F24_LOGO+'" style="width:38px;height:38px;margin:0"><div class="na-t"><b>Stay updated</b><small>Allow notifications for tasks, approvals and password reset.</small></div><button class="no" onclick="notifLater()">Later</button><button class="ok" onclick="notifAllow()">Allow</button></div>');},3500);
 })();
+
+        // ===== MOBILE RECHARGE & OFFER PACKAGES =====
+        let rechargeOperator = 'all';
+        const rechargeOperatorsDefault = [
+            {id:'grameenphone',name:'Grameenphone',logo:'https://upload.wikimedia.org/wikipedia/en/thumb/9/9b/Grameenphone_Logo.svg/320px-Grameenphone_Logo.svg.png'},
+            {id:'robi',name:'Robi',logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Robi_Axiata_logo.svg/320px-Robi_Axiata_logo.svg.png'},
+            {id:'airtel',name:'Airtel',logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Airtel_logo.svg/320px-Airtel_logo.svg.png'},
+            {id:'teletalk',name:'Teletalk',logo:'https://upload.wikimedia.org/wikipedia/en/thumb/6/6e/Teletalk_Bangladesh_Logo.svg/320px-Teletalk_Bangladesh_Logo.svg.png'}
+        ];
+        let rechargeOperatorConfig = rechargeOperatorsDefault;
+        let rechargePackagesCache = {};
+        let selectedRechargePackage = null;
+        function renderRechargeOperators(){
+            const box=document.getElementById('rechargeOperatorList'); if(!box)return;
+            box.innerHTML=`<button class="recharge-operator ${rechargeOperator==='all'?'active':''}" onclick="selectRechargeOperator('all')"><i class="fas fa-sim-card fa-2x mb-2"></i><div class="small fw-bold">সব অপারেটর</div></button>`+
+            rechargeOperatorConfig.map(o=>`<button class="recharge-operator ${rechargeOperator===o.id?'active':''}" onclick="selectRechargeOperator('${o.id}')"><img src="${escapeRechargeHtml(o.logo||'')}" alt=""><div class="small fw-bold">${escapeRechargeHtml(o.name)}</div></button>`).join('');
+        }
+        function escapeRechargeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+        window.selectRechargeOperator=function(id){rechargeOperator=id;renderRechargeOperators();loadRechargePackages();};
+        window.loadRechargePackages=async function(){
+            const box=document.getElementById('rechargePackageList'); if(!box)return;
+            try{
+                const [ps,os]=await Promise.all([get(ref(db,'mobile_packages')),get(ref(db,'settings/mobileOperators'))]);
+                rechargePackagesCache=ps.val()||{};
+                const cfg=os.val()||{};
+                rechargeOperatorConfig=rechargeOperatorsDefault.map(d=>({...d,...(cfg[d.id]||{})}));
+                renderRechargeOperators();
+                const type=document.getElementById('rechargeTypeFilter')?.value||'all';
+                const rows=Object.entries(rechargePackagesCache).filter(([k,p])=>p&&p.active===true&&p.approved===true&&(rechargeOperator==='all'||p.operator===rechargeOperator)&&(type==='all'||p.type===type)).sort((a,b)=>(b[1].updatedAt||b[1].createdAt||0)-(a[1].updatedAt||a[1].createdAt||0));
+                if(!rows.length){box.innerHTML='<div class="text-muted small p-3">এই ক্যাটাগরিতে বর্তমানে কোনো সক্রিয় অফার নেই।</div>';return;}
+                box.innerHTML=rows.map(([id,p])=>`<div class="recharge-package"><div class="d-flex justify-content-between gap-2"><strong>${escapeRechargeHtml(p.name)}</strong><span class="badge bg-success">${escapeRechargeHtml(p.typeLabel||p.type||'Offer')}</span></div><div class="recharge-muted mt-1">${escapeRechargeHtml(p.operatorName||p.operator||'')}</div><div class="price my-2">৳${Number(p.priceBdt||0).toFixed(2)}</div><div class="small">${escapeRechargeHtml(p.description||'')}</div><div class="recharge-muted mt-2">${escapeRechargeHtml(p.validity||'মেয়াদ উল্লেখ নেই')} ${p.dataAmount?' · '+escapeRechargeHtml(p.dataAmount):''} ${p.minuteAmount?' · '+escapeRechargeHtml(p.minuteAmount):''}</div><button class="btn btn-success btn-sm w-100 mt-3" onclick="buyRechargePackage('${id}')">প্যাক কিনুন</button></div>`).join('');
+            }catch(e){console.error(e);box.innerHTML='<div class="text-danger small">অফার লোড করা যায়নি। পরে চেষ্টা করুন।</div>';}
+        };
+        window.buyRechargePackage=async function(packageId){
+            if(!currentUser||!currentUserKey){showToast('প্রথমে লগইন করুন');return;}
+            const p=rechargePackagesCache[packageId]; if(!p||!p.active||!p.approved){showToast('এই প্যাকেজটি এখন পাওয়া যাচ্ছে না');return;}
+            const phone=prompt('যে মোবাইল নম্বরে প্যাকটি নিতে চান সেটি লিখুন:'); if(!phone)return;
+            const normalized=phone.replace(/[^\d+]/g,'');
+            if(!/^(?:\+?88)?01[3-9]\d{8}$/.test(normalized)){showToast('সঠিক বাংলাদেশি মোবাইল নম্বর দিন');return;}
+            const payment=confirm(`প্যাকেজ: ${p.name}\nঅপারেটর: ${p.operatorName||p.operator}\nমূল্য: ৳${Number(p.priceBdt||0).toFixed(2)}\n\nআপনি কি অর্ডার রিকোয়েস্ট পাঠাতে চান?`);
+            if(!payment)return;
+            try{
+                const orderRef=push(ref(db,'mobile_recharge_orders'));
+                await set(orderRef,{userId:currentUserKey,userName:currentUser.name||'',phone:normalized,operator:p.operator,operatorName:p.operatorName||p.operator,packageId,packageName:p.name,priceBdt:Number(p.priceBdt||0),paymentSource:'bdt_wallet_requested',status:'awaiting_payment_verification',createdAt:Date.now(),updatedAt:Date.now()});
+                await set(push(ref(db,`notifications`)),{userId:currentUserKey,title:'রিচার্জ অর্ডার গ্রহণ করা হয়েছে',message:`${p.name} প্যাকের অর্ডার নেওয়া হয়েছে। পেমেন্ট যাচাইয়ের পর রিচার্জ প্রক্রিয়া শুরু হবে।`,category:'recharge',link:'recharge',timestamp:Date.now(),read:false});
+                showToast('অর্ডার রিকোয়েস্ট পাঠানো হয়েছে');
+                loadMyRechargeOrders();
+            }catch(e){console.error(e);showToast('অর্ডার পাঠানো যায়নি');}
+        };
+        async function loadMyRechargeOrders(){
+            const box=document.getElementById('myRechargeOrders');if(!box||!currentUserKey)return;
+            try{const s=await get(ref(db,'mobile_recharge_orders'));const rows=Object.entries(s.val()||{}).filter(([k,o])=>o.userId===currentUserKey).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).slice(0,20);
+            box.innerHTML=rows.length?rows.map(([id,o])=>`<div class="border-bottom py-2"><div class="d-flex justify-content-between"><strong>${escapeRechargeHtml(o.packageName)}</strong><span class="badge ${o.status==='completed'?'bg-success':o.status==='failed'?'bg-danger':'bg-warning text-dark'}">${escapeRechargeHtml(o.status)}</span></div><div>${escapeRechargeHtml(o.phone)} · ৳${Number(o.priceBdt||0).toFixed(2)}</div><small class="text-muted">${new Date(o.createdAt||Date.now()).toLocaleString()}</small></div>`).join(''):'এখনো কোনো অর্ডার নেই।';
+            }catch(e){box.textContent='অর্ডার লোড করা যায়নি।';}
+        }
+        const _f24NavigateTo = window.navigateTo;
+        window.navigateTo=function(page){_f24NavigateTo(page);if(page==='recharge'){loadRechargePackages();loadMyRechargeOrders();}};
+        const _f24EnterApp = window.enterApp;
+        if(typeof _f24EnterApp==='function'){window.enterApp=function(){const r=_f24EnterApp.apply(this,arguments);setTimeout(loadMyRechargeOrders,500);return r;};}
+        // Notification item categories are persisted with each notification; existing notifications remain readable.
+        const _f24OpenNotifications=window.openNotifications;
+        window.openNotifications=async function(){
+            if(!currentUser||!currentUserKey){showToast('দয়া করে লগইন করুন');return;}
+            try{
+                const snap=await get(notificationsRef),data=snap.val()||{};
+                const items=Object.entries(data).filter(([k,n])=>n&&n.userId===currentUserKey).sort((a,b)=>(b[1].timestamp||0)-(a[1].timestamp||0)).slice(0,100);
+                if(!items.length){showToast('🔔 কোনো নোটিফিকেশন নেই');return;}
+                const html=items.map(([id,n])=>`<article class="notification-item" style="background:#f8fafc;border-radius:14px;padding:13px;margin-bottom:10px;border-left:4px solid ${n.read?'#d1d5db':'#d6ad55'}"><div class="d-flex align-items-center gap-2 mb-2"><img src="${escapeRechargeHtml(window.F24_LOGO||'./assets/f24-mark.png')}" alt="F24 Boost" style="width:34px;height:34px;border-radius:50%;object-fit:cover;background:#171747"><div class="flex-grow-1"><strong style="display:block;color:#171747">F24 Boost</strong><small class="text-muted">${new Date(n.timestamp||Date.now()).toLocaleString()}</small></div><span class="badge ${n.read?'bg-secondary':'bg-warning text-dark'}">${n.read?'Read':'New'}</span></div><strong>${escapeRechargeHtml(n.title||'Notification')}</strong><div class="small mt-1">${escapeRechargeHtml(n.message||'')}</div>${n.image?`<img src="${escapeRechargeHtml(n.image)}" alt="Notification attachment" loading="lazy" style="display:block;width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin-top:10px;background:#eef0f5">`:''}${n.link?`<a class="btn btn-sm btn-outline-primary mt-2" href="${escapeRechargeHtml(n.link)}" onclick="event.preventDefault();closeModal('notifModal');location.hash=this.getAttribute('href').replace(/^#/,'');">Open</a>`:''}<div class="small text-muted mt-1">${escapeRechargeHtml(n.category||'general')}</div></article>`).join('');
+                items.filter(([id,n])=>!n.read).forEach(([id,n])=>update(ref(db,`notifications/${id}`),{read:true}));
+                document.getElementById('notifModal')?.remove();
+                document.body.insertAdjacentHTML('beforeend',`<div class="modal-overlay active" id="notifModal"><div class="modal-content" style="max-width:480px;max-height:82vh;overflow-y:auto"><button class="modal-close" onclick="closeModal('notifModal')">×</button><h5 class="fw-bold mb-3"><i class="fas fa-bell me-2"></i>Notifications</h5>${html}</div></div>`);
+            }catch(e){console.error(e);if(_f24OpenNotifications)_f24OpenNotifications();}
+        };
+
+
+/* F24 BOOST SYSTEM UPDATE 2026-12: exclusive page navigation + centralized brand asset */
+(function(){
+  const F24_FALLBACK_LOGO='./assets/f24-mark.png';
+  window.F24_LOGO=window.F24_LOGO||F24_FALLBACK_LOGO;
+  let brandLogo=F24_FALLBACK_LOGO;
+  try {
+    onValue(ref(db,'branding/logoUrl'), snap=>{
+      const v=snap.val();
+      brandLogo=(typeof v==='string' && /^https:\/\/|^\.\/|^\//.test(v) && !/image2url\.com/.test(v))?v:F24_FALLBACK_LOGO;
+      window.F24_LOGO=brandLogo;
+      document.querySelectorAll('[data-f24-logo],.f24-brand-logo,img[src*="f24-logo.svg"]').forEach(img=>{img.src=brandLogo;});
+      document.querySelectorAll('link[rel="icon"]').forEach(x=>x.href=brandLogo);
+    });
+  } catch(e){ console.warn('F24 branding listener:',e); }
+
+  // One visible page at a time; preserve each page DOM state in a back stack.
+  const baseNavigate=window.navigateTo;
+  const stack=[];
+  let current=(document.querySelector('.page-section.active')?.id||'homePage').replace(/Page$/,'');
+  let restoring=false;
+  function pageId(name){return name==='settings'?'profilePage':name+'Page';}
+  function hideTransient(){
+    document.querySelectorAll('.modal-overlay.active').forEach(m=>m.classList.remove('active'));
+    
+    document.querySelectorAll('.side-menu.open').forEach(m=>m.classList.remove('open'));
+    document.querySelectorAll('.side-menu-overlay.show').forEach(m=>m.classList.remove('show'));
+  }
+  window.navigateTo=function(page){
+    if(!restoring && current && current!==page) stack.push(current);
+    hideTransient();
+    if(typeof baseNavigate==='function')baseNavigate(page);
+    document.querySelectorAll('.page-section').forEach(p=>p.classList.toggle('active',p.id===pageId(page)));
+    const settings=document.getElementById('settingsPage');
+    if(settings)settings.style.display=page==='settings'?'block':'none';
+    current=page;
+  };
+  window.f24Back=function(){
+    const previous=stack.pop();
+    if(previous){restoring=true;try{window.navigateTo(previous);}finally{restoring=false;}}
+    else if(typeof baseNavigate==='function')baseNavigate('home');
+  };
+  const modalObserver=new MutationObserver(()=>{
+    const active=[...document.querySelectorAll('.modal-overlay.active')];
+    active.slice(0,-1).forEach(m=>m.classList.remove('active'));
+  });
+  document.querySelectorAll('.modal-overlay').forEach(m=>modalObserver.observe(m,{attributes:true,attributeFilter:['class']}));
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'){const modal=document.querySelector('.modal-overlay.active');if(modal){modal.classList.remove('active');modal.style.display='none';}else if(stack.length)window.f24Back();}});
+  window.addEventListener('popstate',()=>{if(stack.length)window.f24Back();});
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-f24-back]');
+    if(b){e.preventDefault();window.f24Back();}
+  });
+})();
+
+
+// ===== FINAL ROUND: notification center, URL routes, mandatory notifications on auth, project fee =====
+(function(){
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ get(ref(db,'settings/projectFeePercent')).then(x=>{if(x.val()!==null)window.F24_FEE_PCT=+x.val();}).catch(()=>{});
+ // 1) Notification centre: logo, brand, title, message, admin picture, date/time, read state, tap -> page
+ window._ncLinks={};
+ window.openNotifications=async function(){
+  if(!currentUser||!currentUserKey){showToast('Please log in');return;}
+  try{
+   const snap=await get(query(notificationsRef,orderByChild('userId'),equalTo(currentUserKey)));
+   const items=Object.entries(snap.val()||{}).sort((a,b)=>(b[1].timestamp||0)-(a[1].timestamp||0)).slice(0,100);
+   const when=t=>{const d=new Date(t||Date.now());return d.toLocaleDateString()+' · '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});};
+   const safeImg=u=>/^https:\/\//i.test(u||'')?u:'';
+   window._ncLinks={};
+   const html=items.length?items.map(([id,n])=>{window._ncLinks[id]=n.link||'';const im=safeImg(n.image);
+     return `<article class="nc-item ${n.read?'':'unread'}" onclick="ncOpen('${id}')"><img class="nc-logo" src="${esc(window.F24_LOGO)}" alt="F24 Boost"><div class="nc-body"><div class="nc-brand">F24 Boost${n.read?'':'<span class="nc-dot"></span>'}</div><b>${esc(n.title||'Notification')}</b><p>${esc(n.message||'')}</p>${im?`<img class="nc-img" src="${esc(im)}" loading="lazy" alt="">`:''}<small>${when(n.timestamp)}</small></div></article>`;}).join(''):'<div class="text-muted text-center py-4">No notifications yet</div>';
+   document.getElementById('notifModal')?.remove();
+   document.body.insertAdjacentHTML('beforeend',`<div class="modal-overlay active" id="notifModal"><div class="modal-content"><button class="modal-close" onclick="closeModal('notifModal')">&times;</button><h5 class="fw-bold mb-3"><img class="brand-logo" src="${esc(window.F24_LOGO)}" alt="">Notifications</h5>${html}</div></div>`);
+   items.filter(([id,n])=>!n.read).forEach(([id])=>update(ref(db,`notifications/${id}`),{read:true}));
+  }catch(e){console.error(e);showToast('Could not load notifications');}
+ };
+ window.ncOpen=function(id){const l=(window._ncLinks[id]||'').replace(/^#/,'');closeModal('notifModal');if(l)setTimeout(()=>{location.hash='';location.hash=l;},60);};
+
+ // 2) every page has its own URL: #/login #/register #/tasks #/wallet ...
+ const baseNav=window.navigateTo,baseBack=window.f24Back,baseAuth=window.goAuth;let internal=false;
+ if(typeof baseNav==='function'){
+  window.navigateTo=function(page){const r=baseNav.apply(this,arguments);try{if(!internal&&location.hash!=='#/'+page)history.pushState({p:page},'','#/'+page);}catch(e){}return r;};
+  if(typeof baseBack==='function')window.f24Back=function(){internal=true;try{return baseBack.apply(this,arguments);}finally{internal=false;}};
+  window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#\/([\w-]+)$/);if(m&&typeof currentUserKey!=='undefined'&&currentUserKey&&!internal){internal=true;try{baseNav.call(window,m[1]);}catch(e){}internal=false;}});
+ }
+ if(typeof baseAuth==='function')window.goAuth=function(mode){try{history.replaceState(null,'','#/'+mode);}catch(e){}return baseAuth.apply(this,arguments);};
+ setTimeout(()=>{const m=location.hash.match(/^#\/(login|register)$/);if(m&&typeof currentUserKey!=='undefined'&&!currentUserKey&&typeof goAuth==='function')goAuth(m[1]);},900);
+
+ // 3) notifications must be allowed before login / registration is submitted
+ document.querySelectorAll('#authPage form').forEach(f=>{
+  if(f.id==='resetForm')return;
+  f.addEventListener('submit',async e=>{
+   if(!('Notification' in window)||location.protocol!=='https:'||Notification.permission==='granted'||f._ok)return;
+   e.preventDefault();e.stopImmediatePropagation();
+   let r='denied';try{r=await Notification.requestPermission();}catch(x){}
+   if(r==='granted'){f._ok=true;f.requestSubmit();f._ok=false;}
+   else showToast('Please allow notifications to continue (browser menu → Site settings → Notifications → Allow).');
+  },true);});
+})();
+
+// ===== logo fallback (works even if /assets is missing, e.g. file opened from phone storage) =====
+(function(){const D='data:image/png;base64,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';window.F24_LOGO_DATA=D;
+ const fix=i=>{if(/f24-(mark|icon|logo)/.test(i.getAttribute('src')||'')&&i.src!==D)i.src=D;};
+ document.addEventListener('error',e=>{if(e.target&&e.target.tagName==='IMG')fix(e.target);},true);
+ const sweep=()=>document.querySelectorAll('img').forEach(i=>{if(i.complete&&i.naturalWidth===0)fix(i);});
+ sweep();setTimeout(sweep,1200);setTimeout(sweep,4000);
+ if(!/^(https?:|\/|\.\/)/.test(window.F24_LOGO||''))window.F24_LOGO=D;})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <!-- F24 Boost Master Plan update: global currency-mode display + account search history debounce. Existing records are not migrated. -->
