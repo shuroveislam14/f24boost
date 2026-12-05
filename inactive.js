@@ -5,7 +5,7 @@ module.exports = async (req, res) => {
   if (!admin.apps.length) admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)), databaseURL: 'https://f24-boost-default-rtdb.firebaseio.com' });
   const db = admin.database(), now = Date.now(), cutoff = now - 10 * 864e5;
   const users = (await db.ref('users').once('value')).val() || {};
-  const logo = (await db.ref('branding/logoUrl').once('value')).val() || '';
+  let logo = (await db.ref('branding/logoUrl').once('value')).val() || ''; if (!/^https:\/\//.test(logo) || /image2url/.test(logo)) logo = (process.env.APP_URL || 'https://f24boostmicrotask.vercel.app/') + 'assets/f24-icon-192.png';
   let sent = 0;
   for (const [uid, u] of Object.entries(users)) {
     if ((u.lastActive || 0) > cutoff || (u.lastReminder || 0) > now - 3 * 864e5) continue;
