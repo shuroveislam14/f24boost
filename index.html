@@ -14,6 +14,7 @@
 <meta property="og:title" content="F24 Boost – Micro Task Marketplace" /><meta property="og:description" content="Complete small tasks, submit proof and get paid in dollars. Or post your own tasks and get them done by thousands." /><meta property="og:type" content="website" /><meta name="twitter:card" content="summary_large_image" /><meta name="robots" content="index,follow" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"F24 Boost","description":"Micro-task marketplace: complete tasks and earn dollars, or post tasks for workers worldwide."}</script>
 <link rel="manifest" href="/manifest.webmanifest">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta name="theme-color" content="#101014" />
     <title>F24 Boost – Micro Task Marketplace | Earn Money Online With Small Tasks</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -1220,7 +1221,73 @@ html{font-size:12.5px!important}
 @media(max-width:600px){.job-row.sg-row{grid-template-columns:1fr auto}.sg-mid{grid-column:1/2;grid-row:2}.sg-price{grid-row:1/3;grid-column:2}}
 #headerCoins::before{content:"$"}
 .coin-badge .fa-dollar-sign{color:#f4d58a!important}
+
+.lp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}.lp-kpis div{background:rgba(255,255,255,.06);border:1px solid rgba(214,173,85,.25);border-radius:14px;padding:12px;text-align:center}.lp-kpis b{display:block;font-size:1.35rem;color:#d6ad55}.lp-kpis span{font-size:.72rem;opacity:.8}
+.lp-charts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.lp-chart{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px}.lp-chart h6{margin:0 0 8px;font-size:.85rem;color:#f4d58a}
+.lp-bars{display:flex;align-items:flex-end;gap:4px;height:110px}.lp-bars i{flex:1;background:linear-gradient(180deg,#f4d58a,#8b692d);border-radius:4px 4px 0 0;min-height:2px;position:relative}.lp-bars i:hover::after{content:attr(data-v);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000;color:#fff;font-size:.65rem;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.lp-axis{display:flex;gap:4px;font-size:.6rem;opacity:.65;margin-top:3px}.lp-axis span{flex:1;text-align:center;overflow:hidden}
+.in-telegram #notifGate,.in-telegram #notifAsk{display:none!important}
+#tgGate{position:fixed;inset:0;z-index:100004;background:linear-gradient(160deg,#0b0b12,#2a2112);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}#tgGate button{border:0;border-radius:40px;padding:12px 26px;font-weight:800;background:linear-gradient(110deg,#f4d58a,#d6ad55);color:#17130a;margin-top:14px}#tgGate img{width:84px;height:84px;border-radius:22px;margin-bottom:12px}
+.net-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f4f9;font-size:.85rem}
 </style>
+
+<style id="f24-premium-landing-polish">
+/* F24 Boost premium marketplace finish */
+:root{
+ --f24-ink:#101014;--f24-panel:#191522;--f24-panel-2:#211a32;
+ --f24-purple:#7040d8;--f24-purple-2:#4c25a8;
+ --f24-gold:#e7bd58;--f24-gold-light:#f6d987;
+}
+#landingPage{background:#101014;color:#f7f3e9}
+#landingPage .lp-wrap{width:min(1180px,calc(100% - 36px))}
+#landingPage .lp-head{background:rgba(16,16,20,.94)!important;border-bottom:1px solid rgba(231,189,88,.2)!important;box-shadow:0 8px 30px rgba(0,0,0,.16)}
+#landingPage .lp-bar{min-height:72px}
+#landingPage .lp-brand{font-weight:850;letter-spacing:-.3px}
+#landingPage .lp-btn.solid{background:linear-gradient(135deg,#f3d47e,#d9a83c)!important;color:#211707!important;border:1px solid rgba(255,255,255,.22);box-shadow:0 9px 24px rgba(218,170,65,.2)}
+#landingPage .lp-btn.ghost{border:1px solid rgba(231,189,88,.38);border-radius:14px}
+#landingPage .lp-hero{background:radial-gradient(ellipse at 12% 8%,rgba(112,64,216,.24),transparent 52%),radial-gradient(ellipse at 90% 60%,rgba(231,189,88,.10),transparent 45%),#101014!important}
+#landingPage .lp-hero-grid{gap:clamp(28px,5vw,64px);padding-top:clamp(48px,7vw,82px)!important;padding-bottom:clamp(48px,7vw,82px)!important}
+#landingPage .lp-hero h1{font-size:clamp(2rem,4.2vw,3.45rem);line-height:1.13;letter-spacing:-1.3px;color:#fff!important}
+#landingPage .lp-hero p{color:#c8c0d5!important;line-height:1.8}
+#landingPage .lp-pill{background:#241b35!important;color:#f0d58e!important;border:1px solid rgba(231,189,88,.24)}
+#landingPage .lp-board{border:1px solid rgba(231,189,88,.22);background:linear-gradient(145deg,#25183f,#17131f)!important;border-radius:28px;box-shadow:0 28px 75px rgba(0,0,0,.42)}
+#landingPage .lp-sec{padding-top:clamp(46px,6vw,76px);padding-bottom:clamp(46px,6vw,76px)}
+#landingPage .lp-h2{font-size:clamp(1.65rem,3vw,2.35rem);letter-spacing:-.6px}
+#landingPage .lp-panel,#landingPage .lp-feat>div,#landingPage .lp-reviews>div,
+#landingPage .lp-about-card,#landingPage .lp-team-card{
+ background:linear-gradient(145deg,#1c1825,#15131b)!important;color:#f7f3e9!important;
+ border:1px solid rgba(231,189,88,.16)!important;border-radius:22px!important;
+ box-shadow:0 16px 40px rgba(0,0,0,.18)
+}
+#landingPage .lp-about{background:#0d0c11!important;padding:56px 0}
+#landingPage .lp-about-card{padding:clamp(18px,3vw,30px)}
+#landingPage .lp-about-card h2,#landingPage .lp-about-card p{color:#f7f3e9!important}
+#landingPage .lp-about-card p{line-height:1.85;color:#c9c1d2!important}
+#f24-live-stats{
+ box-sizing:border-box;width:min(1120px,calc(100% - 36px));margin:54px auto 58px!important;
+ padding:clamp(24px,4vw,42px)!important;color:#fff!important;
+ background:radial-gradient(ellipse at 10% 0%,rgba(125,76,230,.32),transparent 50%),linear-gradient(145deg,#21123e,#171321 72%)!important;
+ border:1px solid rgba(231,189,88,.3)!important;border-radius:28px!important;
+ box-shadow:0 24px 65px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.06)
+}
+#f24-live-stats h2{font-size:clamp(1.45rem,3vw,2.1rem);color:#fff!important;letter-spacing:-.5px}
+#f24-live-stats .f24-sub{color:#cfc5e2!important;opacity:1!important}
+#f24-live-stats .f24-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#f24-live-stats .f24-stat{min-height:116px;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:20px 14px!important;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035))!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:20px!important}
+#f24-live-stats .f24-stat strong{font-size:clamp(1.55rem,3vw,2.25rem);color:#f4c95e!important}
+#f24-live-stats .f24-stat span{font-size:.9rem;color:#f0eaf8!important;line-height:1.5}
+#f24-live-stats #f24s-updated{color:#cfc5e2!important;opacity:1!important}
+#landingPage .lp-foot{background:#0a090d;border-top:1px solid rgba(231,189,88,.16);color:#bdb5c8}
+@media(max-width:700px){
+ #landingPage .lp-wrap{width:calc(100% - 28px)}
+ #f24-live-stats{width:calc(100% - 28px);margin:38px auto 42px!important;border-radius:22px!important}
+ #f24-live-stats .f24-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #f24-live-stats .f24-stat{min-height:100px;padding:15px 9px!important}
+ #f24-live-stats .f24-stat span{font-size:.78rem}
+}
+@media(max-width:380px){#f24-live-stats .f24-stat-grid{gap:8px}#f24-live-stats .f24-stat{padding:12px 7px!important}}
+</style>
+
 </head>
 <body>
 <div id="langBar"><i class="fas fa-language lb-ico"></i><select id="langSelect" aria-label="Language" onchange="setSiteLang(this.value)"><option value="en">🌐 English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="id">Indonesia</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh-CN">中文</option><option value="ne">नेपाली</option><option value="ta">தமிழ்</option><option value="vi">Tiếng Việt</option></select></div><div id="google_translate_element" style="display:none"></div>
@@ -1490,7 +1557,7 @@ html{font-size:12.5px!important}
 
     <!-- ===== LANDING PAGE ===== -->
     <div id="landingPage" style="display:none;">
-        <header class="lp-head"><div class="lp-wrap lp-bar">
+<header class="lp-head"><div class="lp-wrap lp-bar">
             <a class="lp-brand" onclick="goHome()"><span class="lp-mark" style="background:none;padding:0"><img class="brand-logo" style="margin:0;width:34px;height:34px" src="/assets/f24-mark.png" alt="F24 Boost"></span>F24 Boost</a>
             <nav class="lp-links"><a href="#lp-how">How it works</a><a href="#lp-calc">Earnings</a><a href="#lp-cats">Task types</a><a href="#lp-plans">Premium</a><a href="#lp-reviews">Reviews</a><a href="#lp-about">About</a><a href="#lp-faq">FAQ</a></nav>
             <div class="lp-actions"><button class="lp-btn ghost lp-guest" onclick="goAuth('login')">Login</button><button class="lp-btn solid lp-guest" onclick="goAuth('register')">Register</button><button class="lp-btn solid lp-user" onclick="enterDashboard()">Go to Dashboard</button></div>
@@ -1587,10 +1654,27 @@ html{font-size:12.5px!important}
         </div></div></section>
 
         <section class="lp-final"><div class="lp-wrap"><h2>Start today</h2><p>Register, get verified, then start working.</p><button class="lp-btn solid big" onclick="goAuth('register')">Register for free</button></div></section>
+        <section id="f24-live-stats" aria-live="polite">
+  <h2>F24 Boost — লাইভ পরিসংখ্যান</h2>
+  <div class="f24-sub">Firebase থেকে সর্বশেষ প্রকাশিত তথ্য</div>
+  <div class="f24-stat-grid">
+    <div class="f24-stat"><strong id="f24s-users">—</strong><span>মোট নিবন্ধিত ইউজার</span></div>
+    <div class="f24-stat"><strong id="f24s-active">—</strong><span>সক্রিয় ইউজার</span></div>
+    <div class="f24-stat"><strong id="f24s-worked">—</strong><span>আজ কাজ করেছেন</span></div>
+    <div class="f24-stat"><strong id="f24s-completed">—</strong><span>সম্পন্ন কাজ</span></div>
+    <div class="f24-stat"><strong id="f24s-earned">—</strong><span>মোট আয় (৳)</span></div>
+    <div class="f24-stat"><strong id="f24s-withdrawn">—</strong><span>পরিশোধিত উত্তোলন (৳)</span></div>
+  </div>
+  <p id="f24s-updated" style="text-align:center;font-size:.75rem;opacity:.65;margin:16px 0 0">লাইভ ডেটা লোড হচ্ছে…</p>
+</section>
+
+        
         <section class="lp-about" id="lp-about"><div class="lp-wrap"><div class="lp-about-card">
             <img id="landingAboutImage" src="https://placehold.co/480x480/24154f/ffffff?text=F24+Boost" alt="F24 Boost Founder / Team" loading="lazy">
             <div><span class="lp-live-kicker">ABOUT F24 BOOST</span><h2 id="landingAboutTitle">About F24 Boost</h2><p id="landingAboutDescription">F24 Boost is a micro-task marketplace where you can find work, complete tasks and manage your own projects. Our goal is a simple, transparent and friendly work environment.</p><div id="landingAboutTeam" class="text-muted small">Earn · Work · Grow Together</div></div>
         </div></div></section>
+        <section class="lp-sec" id="lp-charts" style="display:none"><div class="lp-wrap"><h2 class="lp-h2">Live platform statistics</h2><p class="lp-sub" style="text-align:center;opacity:.75">Real numbers from F24 Boost — nothing is fake.</p>
+<div class="lp-kpis" id="lpKpis"></div><div class="lp-charts-grid"><div class="lp-chart" id="chViewsD"></div><div class="lp-chart" id="chViewsM"></div><div class="lp-chart" id="chPaidD"></div><div class="lp-chart" id="chPaidM"></div></div></div></section>
         <section class="lp-sec" id="lp-tags"><div class="lp-wrap"><div class="lp-tagcloud"><a>#MicroTasks</a><a>#MicroJobs</a><a>#EarnMoneyOnline</a><a>#WorkFromHome</a><a>#OnlineIncome</a><a>#PaidTasks</a><a>#SocialMediaTasks</a><a>#YouTubeSubscribeTask</a><a>#FacebookLikeTask</a><a>#InstagramFollowTask</a><a>#TelegramTasks</a><a>#FreelanceTasks</a><a>#GetPaidInUSD</a><a>#TaskMarketplace</a><a>#F24Boost</a></div></div></section>
         <section class="lp-sec" id="lp-team"><div class="lp-wrap"><h2 class="lp-h2">Our team</h2><div class="lp-team" id="landingTeamGrid"></div></div></section>
         <footer class="lp-foot"><div class="lp-wrap"><span>© F24 Boost</span><span><a onclick="goAuth('login')">Login</a> · <a onclick="goAuth('register')">Register</a></span></div></footer>
@@ -1634,7 +1718,7 @@ html{font-size:12.5px!important}
                 <h6><i class="fas fa-info-circle me-1"></i> F24 Boost – ব্যবহারের শর্ত ও গাইডলাইন</h6>
                 <ul>
                     <li><strong>নিয়ম মেনে চলুন:</strong> প্রতিটি প্রকল্পের নির্দেশনা যথাযথভাবে অনুসরণ করুন।</li>
-                    <li><strong>ডলার আয়:</strong> কাজ সম্পন্ন করে কয়েন পান, যা পরে উত্তোলন বা প্রিমিয়ামের জন্য ব্যবহার করুন।</li>
+                    <li><strong>ডলার আয়:</strong> কাজ সম্পন্ন করে ডলার পান, যা পরে উত্তোলন বা প্রিমিয়ামের জন্য ব্যবহার করুন।</li>
                     <li><strong>প্রিমিয়াম সুবিধা:</strong> আনলিমিটেড প্রকল্প তৈরি, প্রায়োরিটি অ্যাপ্রুভাল ও সাপোর্ট পেতে প্রিমিয়াম নিন।</li>
                     <li><strong>সুরক্ষা:</strong> আপনার পাসওয়ার্ড কখনো কারও সাথে শেয়ার করবেন না।</li>
                     <li><strong>সাপোর্ট:</strong> যেকোনো সমস্যায় হেল্প সেন্টার বা সরাসরি যোগাযোগ করুন।</li>
@@ -1988,10 +2072,10 @@ html{font-size:12.5px!important}
                     <div class="mt-2" id="premiumNotActive">
                         <div class="d-flex justify-content-between align-items-center">
                             <span>মূল্য: <strong class="premium-price" id="premiumPriceDisplay">1000</strong> USD</span>
-                            <span>আপনার কয়েন: <strong id="premiumUserCoins">0</strong></span>
+                            <span>আপনার ডলার: <strong id="premiumUserCoins">0</strong></span>
                         </div>
                         <button class="btn-premium mt-2" id="premiumPurchaseBtn" onclick="purchasePremium()"><i class="fas fa-crown me-2"></i>প্রিমিয়াম নিন</button>
-                        <div class="coin-warning" id="coinWarning"><i class="fas fa-exclamation-triangle me-1"></i>পর্যাপ্ত কয়েন নেই! <a href="#" onclick="openBuyCoins(); return false;" style="color:#8b692d;font-weight:600;">কয়েন কিনুন</a></div>
+                        <div class="coin-warning" id="coinWarning"><i class="fas fa-exclamation-triangle me-1"></i>পর্যাপ্ত ডলার নেই! <a href="#" onclick="openBuyCoins(); return false;" style="color:#8b692d;font-weight:600;">ডলার কিনুন</a></div>
                     </div>
                     <div id="premiumActive" style="display:none;">
                         <div class="text-success"><i class="fas fa-check-circle me-2"></i><strong>প্রিমিয়াম সক্রিয় আছে!</strong><div class="small text-muted mt-1">মেয়াদ শেষ: <span id="premiumExpiryDisplay">—</span> <span id="premiumCountdown" class="fw-bold ms-1"></span></div></div>
@@ -2036,16 +2120,16 @@ html{font-size:12.5px!important}
                 <div id="helpGeneral" class="help-section">
                     <h6><i class="fas fa-lightbulb me-2 text-warning"></i>সাধারণ সাহায্য</h6>
                     <div class="faq-item"><div class="question" onclick="toggleFaq(this)">কীভাবে প্রকল্পে অংশগ্রহণ করব? <i class="fas fa-chevron-down"></i></div><div class="answer">হোম পেজ থেকে যেকোনো প্রকল্পে ক্লিক করুন, তারপর "অংশগ্রহণ করুন" বাটনে ক্লিক করে কাজ জমা দিন।</div></div>
-                    <div class="faq-item"><div class="question" onclick="toggleFaq(this)">কয়েন কীভাবে অর্জন করব? <i class="fas fa-chevron-down"></i></div><div class="answer">প্রকল্পে কাজ সম্পন্ন করে, ডেইলি চেক-ইন করে, এবং রেফারেলের মাধ্যমে কয়েন পেতে পারেন।</div></div>
-                    <div class="faq-item"><div class="question" onclick="toggleFaq(this)">প্রিমিয়াম কীভাবে নেব? <i class="fas fa-chevron-down"></i></div><div class="answer">প্রোফাইল পেজ থেকে "প্রিমিয়াম নিন" বাটনে ক্লিক করুন। আপনার কয়েন কেটে প্রিমিয়াম সক্রিয় হবে।</div></div>
+                    <div class="faq-item"><div class="question" onclick="toggleFaq(this)">ডলার কীভাবে অর্জন করব? <i class="fas fa-chevron-down"></i></div><div class="answer">প্রকল্পে কাজ সম্পন্ন করে, ডেইলি চেক-ইন করে, এবং রেফারেলের মাধ্যমে ডলার পেতে পারেন।</div></div>
+                    <div class="faq-item"><div class="question" onclick="toggleFaq(this)">প্রিমিয়াম কীভাবে নেব? <i class="fas fa-chevron-down"></i></div><div class="answer">প্রোফাইল পেজ থেকে "প্রিমিয়াম নিন" বাটনে ক্লিক করুন। আপনার ডলার কেটে প্রিমিয়াম সক্রিয় হবে।</div></div>
                     <div class="faq-item"><div class="question" onclick="toggleFaq(this)">কাজ জমা দেওয়ার পর কতক্ষণে approve হয়? <i class="fas fa-chevron-down"></i></div><div class="answer">প্রকল্পের ক্রিয়েটর বা অ্যাডমিন আপনার কাজ পর্যালোচনা করে approve/reject করবেন। সাধারণত ২৪-৪৮ ঘণ্টার মধ্যে হয়।</div></div>
                     <div class="faq-item"><div class="question" onclick="toggleFaq(this)">পাসওয়ার্ড ভুলে গেলে কী করব? <i class="fas fa-chevron-down"></i></div><div class="answer">লগইন পেজের "পাসওয়ার্ড ভুলে গেছেন?" লিংকে ক্লিক করে রিসেট রিকোয়েস্ট জমা দিন।</div></div>
                 </div>
                 <div id="helpPremium" class="help-section" style="display:none;">
                     <h6><i class="fas fa-crown me-2 text-warning"></i>প্রিমিয়াম হেল্প</h6>
                     <div class="faq-item"><div class="question" onclick="toggleFaq(this)">প্রিমিয়াম সুবিধাগুলো কী কী? <i class="fas fa-chevron-down"></i></div><div class="answer">আনলিমিটেড প্রকল্প আপলোড, ভেরিফাইড ব্যাজ, প্রায়োরিটি অ্যাপ্রুভাল, প্রায়োরিটি সাপোর্ট, আরও ভিজিবিলিটি এবং ভবিষ্যতে আরও ফিচার।</div></div>
-                    <div class="faq-item"><div class="question" onclick="toggleFaq(this)">প্রিমিয়ামের জন্য কত কয়েন লাগে? <i class="fas fa-chevron-down"></i></div><div class="answer">প্রিমিয়াম মূল্য অ্যাডমিন সেট করে থাকেন। প্রোফাইল পেজে দেখতে পাবেন। সাধারণত ১০০০-৫০০০ কয়েনের মধ্যে থাকে।</div></div>
-                    <div class="faq-item"><div class="question" onclick="toggleFaq(this)">প্রিমিয়াম রিনিউ না করলে কী হয়? <i class="fas fa-chevron-down"></i></div><div class="answer">প্রিমিয়াম মেয়াদ শেষ হলে আপনার অ্যাকাউন্ট সাধারণ ইউজারে রূপান্তরিত হবে, তবে আপনার অর্জিত কয়েন ও প্রকল্প অক্ষুণ্ন থাকবে।</div></div>
+                    <div class="faq-item"><div class="question" onclick="toggleFaq(this)">প্রিমিয়ামের জন্য কত ডলার লাগে? <i class="fas fa-chevron-down"></i></div><div class="answer">প্রিমিয়াম মূল্য অ্যাডমিন সেট করে থাকেন। প্রোফাইল পেজে দেখতে পাবেন। সাধারণত ১০০০-৫০০০ ডলারের মধ্যে থাকে।</div></div>
+                    <div class="faq-item"><div class="question" onclick="toggleFaq(this)">প্রিমিয়াম রিনিউ না করলে কী হয়? <i class="fas fa-chevron-down"></i></div><div class="answer">প্রিমিয়াম মেয়াদ শেষ হলে আপনার অ্যাকাউন্ট সাধারণ ইউজারে রূপান্তরিত হবে, তবে আপনার অর্জিত ডলার ও প্রকল্প অক্ষুণ্ন থাকবে।</div></div>
                 </div>
                 <div id="helpTickets" class="help-section" style="display:none;">
                     <h6><i class="fas fa-ticket-alt me-2 text-primary"></i>আমার টিকেট</h6>
@@ -2069,7 +2153,7 @@ html{font-size:12.5px!important}
     <!-- ============================================================ -->
     <script type="module">
         import { initializeApp } from "firebase/app";
-        import { getDatabase, ref, set, push, get, update, onValue, remove, increment, query, orderByChild, limitToLast, equalTo, onChildAdded } from "firebase/database";
+        import { getDatabase, ref, set, push, get, update, onValue, remove, increment, query, orderByChild, limitToLast, equalTo, onChildAdded, onChildChanged } from "firebase/database";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBfVxWneQXMWraef0lhN57ntv2Tjei_4FA",
@@ -2372,7 +2456,7 @@ html{font-size:12.5px!important}
                 if (found.password !== password) { msg.innerHTML = '<span class="text-danger">পাসওয়ার্ড ভুল</span>'; return; }
                 if (found.isBlocked) { msg.innerHTML = '<span class="text-danger">অ্যাকাউন্ট ব্লক করা হয়েছে</span>'; return; }
                 currentUser = found; currentUserKey = foundKey;
-                localStorage.setItem('f24_user', JSON.stringify({ key: foundKey, ...found }));
+                localStorage.setItem('f24_user', JSON.stringify({ key: foundKey, ...found })); try { document.cookie = 'f24s=' + encodeURIComponent(foundKey) + ';max-age=' + (30*86400) + ';path=/;SameSite=Lax'; localStorage.setItem('f24_session_ts', String(Date.now())); } catch (e) {}
                 hideAutoLoginTimer();
                 enterApp();
             } catch (error) { msg.innerHTML = '<span class="text-danger">সার্ভার সমস্যা: ' + ((error && (error.code || error.message)) || '') + '</span>'; console.error('Login error:', error); }
@@ -2416,7 +2500,7 @@ html{font-size:12.5px!important}
                     password,
                     referralCode: newReferralCode,
                     profilePic: '',
-                    level: 1, coins: 100, totalEarned: 0, totalUsed: 0, totalPurchased: 0,
+                    level: 1, coins: 0, totalEarned: 0, totalUsed: 0, totalPurchased: 0,
                     isPremium: false, premiumExpiry: null, verified: false,
                     joinDate: new Date().toISOString(), referralCount: 0, referralRewards: 0,
                     dailyStreak: 0, lastCheckin: null, isBlocked: false, pendingCoins: 0,
@@ -2458,7 +2542,8 @@ html{font-size:12.5px!important}
                 platforms: get(platformsRef).then(s => s.val() || {}).catch(() => ({}))
             };
 
-            const stored = localStorage.getItem('f24_user');
+            const _ck=(document.cookie.match(/(?:^|; )f24s=([^;]+)/)||[])[1];
+            const stored = localStorage.getItem('f24_user') || (_ck ? JSON.stringify({ key: decodeURIComponent(_ck) }) : null);
             let userData = null;
             let userKey = null;
             if (stored) {
@@ -2467,7 +2552,7 @@ html{font-size:12.5px!important}
                     const userSnap = await get(ref(db, `users/${data.key}`));
                     if (userSnap.exists()) {
                         const uData = userSnap.val();
-                        if (!uData.isBlocked) { userData = uData; userKey = data.key; }
+                        if (!uData.isBlocked) { userData = uData; userKey = data.key; try { document.cookie = 'f24s=' + encodeURIComponent(data.key) + ';max-age=' + (30*86400) + ';path=/;SameSite=Lax'; localStorage.setItem('f24_user', JSON.stringify({ key: data.key, ...uData })); localStorage.setItem('f24_session_ts', String(Date.now())); } catch (e) {} }
                     }
                 } catch (e) { console.error('Auto login error:', e); }
             }
@@ -2553,7 +2638,7 @@ html{font-size:12.5px!important}
         const slides = [
             { icon: 'fa-users', title: 'ক্রিয়েটর কমিউনিটি', desc: 'অন্যান্য ক্রিয়েটরদের সাথে সংযোগ স্থাপন করুন এবং প্রকল্পে অংশগ্রহণ করুন।' },
             { icon: 'fa-upload', title: 'প্রোজেক্ট আপলোড', desc: 'আপনার নিজস্ব প্রকল্প তৈরি করুন এবং অংশগ্রহণকারীদের কাছ থেকে কাজ পান।' },
-            { icon: 'fa-pencil-alt', title: 'কাজ সাবমিট', desc: 'প্রকল্পে অংশগ্রহণ করে কাজ Complete এবং কয়েন উপার্জন করুন।' },
+            { icon: 'fa-pencil-alt', title: 'কাজ সাবমিট', desc: 'প্রকল্পে অংশগ্রহণ করে কাজ Complete এবং ডলার উপার্জন করুন।' },
             { icon: 'fa-dollar-sign', title: 'ডলার আয়', desc: 'প্রতিটি কাজের জন্য ডলার পান এবং তা দিয়ে প্রিমিয়াম সুবিধা নিন।' }
         ];
         let currentSlide = 0;
@@ -2651,7 +2736,7 @@ html{font-size:12.5px!important}
         // ==========================================================
         window.logoutUser = function() {
             if (confirm('আপনি কি লগআউট করতে চান?')) {
-                localStorage.removeItem('f24_user');
+                localStorage.removeItem('f24_user'); try { document.cookie = 'f24s=;max-age=0;path=/'; } catch (e) {}
                 currentUser = null; currentUserKey = null;
                 if (submissionsUnsubscribe) { submissionsUnsubscribe(); submissionsUnsubscribe = null; }
                 if (projectsUnsubscribe) { projectsUnsubscribe(); projectsUnsubscribe = null; }
@@ -2886,12 +2971,12 @@ html{font-size:12.5px!important}
                 }
                 
                 if ((currentUser.coins || 0) < premiumPrice) {
-                    showToast(`❌ পর্যাপ্ত কয়েন নেই!\n\nপ্রয়োজন: $${premiumPrice}\nআপনার আছে: $${currentUser.coins || 0}\n\n💰 দয়া করে কয়েন রিচার্জ করুন।`);
+                    showToast(`❌ পর্যাপ্ত ডলার নেই!\n\nপ্রয়োজন: $${premiumPrice}\nআপনার আছে: $${currentUser.coins || 0}\n\n💰 দয়া করে ডলার রিচার্জ করুন।`);
                     document.getElementById('coinWarning').style.display = 'block';
                     return;
                 }
                 
-                if (!confirm(`আপনি কি $${premiumPrice} দিয়ে প্রিমিয়াম নিতে চান?\n\nবর্তমান কয়েন: ${currentUser.coins || 0}\nকাটা হবে: $${premiumPrice}\nঅবশিষ্ট থাকবে: ${(currentUser.coins || 0) - premiumPrice}`)) {
+                if (!confirm(`আপনি কি $${premiumPrice} দিয়ে প্রিমিয়াম নিতে চান?\n\nবর্তমান ডলার: ${currentUser.coins || 0}\nকাটা হবে: $${premiumPrice}\nঅবশিষ্ট থাকবে: ${(currentUser.coins || 0) - premiumPrice}`)) {
                     return;
                 }
                 
@@ -3233,7 +3318,7 @@ html{font-size:12.5px!important}
             let projects = Object.entries(data)
                 .filter(([key, val]) => {
                     if (val.status !== 'live') return false;
-                    if (val.hidden) return false;
+                    if (val.hidden) return false; if (val.status === 'completed' || (val.participants && Number(val.remaining) <= 0)) return false;
                     if (val.remaining <= 0) {
                         update(ref(db, `projects/${key}`), { status: 'completed', hidden: true });
                         return false;
@@ -3304,7 +3389,7 @@ html{font-size:12.5px!important}
             const projectData = getCached('projects') || {};
             let filtered = Object.entries(projectData).filter(([key, val]) => {
                 if (val.status !== 'live') return false;
-                if (val.hidden) return false;
+                if (val.hidden) return false; if (val.status === 'completed' || (val.participants && Number(val.remaining) <= 0)) return false;
                 if (val.remaining <= 0) return false;
                 
                 if (currentCategory === 'trending') return val.isTrending || false;
@@ -5982,9 +6067,7 @@ window.setSiteLang=function(l){try{localStorage.setItem('f24_lang',l);}catch(e){
   onChildAdded(query(notificationsRef,orderByChild('userId'),equalTo(currentUserKey)),snap=>{
    const n=snap.val()||{};const t=n.timestamp||0;if(t<=getSeen())return;setSeen(t);
    f24Notify(String(n.title||'F24 Boost').replace(/[<>]/g,''),String(n.message||'').replace(/[<>]/g,''),'n'+t,n.image,n.link);});
-  let first=true;
-  onChildAdded(query(projectsRef,limitToLast(1)),snap=>{if(first){first=false;return;}const p=snap.val()||{};
-   f24Notify('🆕 New task available',(p.title||p.name||'A new task')+(f24EffReward(p)?' · '+f24Fmt(f24EffReward(p)):''),'proj-'+snap.key);});
+  const t0=Date.now();onChildChanged(query(projectsRef,limitToLast(15)),snap=>{const p=snap.val()||{};if(p.status!=='live'||p.hidden||!p.approvedAt||p.approvedAt<t0-120000)return;const k='f24_pn_'+snap.key;if(localStorage.getItem(k))return;try{localStorage.setItem(k,'1');}catch(e){}f24Notify('🆕 New task available',(p.title||p.name||'A new task')+(f24EffReward(p)?' · '+f24Fmt(f24EffReward(p)):''),'proj-'+snap.key,'', '#task/'+snap.key);});
  }
  setInterval(start,2000);
  // password reset: tell the user even before they log in (page open)
@@ -6055,7 +6138,7 @@ try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',
 
 // deep links: #task/ID  #wallet  #submissions  #projects  #referral  #level  #tasks
 (function(){let pending=null;
- function take(){let h=location.hash.replace('#','');const pm=location.pathname.match(/^\/(task\/.+|wallet|submissions|projects|referral|level)$/);if(!h&&pm)h=pm[1];if(/^(task\/.+|wallet|submissions|projects|referral|level)$/.test(h))pending=h;}
+ function take(){let h=location.hash.replace('#','');const qg=new URLSearchParams(location.search).get('go');if(!h&&qg)h=qg;const pm=location.pathname.match(/^\/(task\/.+|wallet|submissions|projects|referral|level)$/);if(!h&&pm)h=pm[1];if(/^(task\/.+|wallet|submissions|projects|referral|level)$/.test(h))pending=h;}
  function run(){if(!pending||typeof currentUserKey==='undefined'||!currentUserKey)return;const h=pending;pending=null;
   const call=(n,...a)=>typeof window[n]==='function'&&window[n](...a);
   if(h.startsWith('task/'))call('openProjectDetails',h.slice(5));else if(h==='wallet')call('openTransactionHistory');
@@ -6286,7 +6369,7 @@ window.submitConvert=async function(){
    if(typeof currentUserKey!=='undefined'&&currentUserKey){clearInterval(iv);follow();return;}
    if(tries>=7){clearInterval(iv);try{if(typeof goAuth==='function')goAuth('register');showToast('Please register or log in to continue');}catch(e){}}},500);
  }
- if(typeof baseAuth==='function')window.goAuth=function(mode){try{if(cur()!==mode)history.replaceState(null,'',urlFor(mode));}catch(e){}return baseAuth.apply(this,arguments);};
+ if(typeof baseAuth==='function')window.goAuth=function(mode){if(mode==='login'&&typeof currentUserKey!=='undefined'&&currentUserKey&&currentUser){try{enterApp();return;}catch(e){}}try{if(cur()!==mode)history.replaceState(null,'',urlFor(mode));}catch(e){}return baseAuth.apply(this,arguments);};
  setTimeout(()=>{const sg=cur().split('/')[0];if((sg==='login'||sg==='register')&&typeof currentUserKey!=='undefined'&&!currentUserKey&&typeof goAuth==='function')goAuth(sg);},900);
 
  // 3) notifications must be allowed before login / registration is submitted
@@ -6321,8 +6404,146 @@ window.submitConvert=async function(){
  window.f24Fmt=function(n){n=Number(n||0);if(n>=1)return '$'+n.toFixed(2);let t=n.toFixed(4);while(t.length>5&&t.endsWith('0'))t=t.slice(0,-1);return '$'+t;};
  try{const _rp=renderProjects;renderProjects=function(l){window._lastProjects=l;return _rp(l);};}catch(e){console.warn('wrap renderProjects',e);}
 })();
+
+// ===== Real statistics: tracking + landing charts =====
+(function(){
+ const day=()=>new Date().toISOString().slice(0,10);
+ try{if(localStorage.getItem('f24_vd')!==day()){localStorage.setItem('f24_vd',day());update(ref(db,'stats/views'),{[day()]:increment(1)}).catch(()=>{});
+   if(!localStorage.getItem('f24_v1')){localStorage.setItem('f24_v1','1');update(ref(db,'stats/totals'),{visitors:increment(1)}).catch(()=>{});}}}catch(e){}
+ setInterval(()=>{try{if(typeof currentUserKey!=='undefined'&&currentUserKey&&localStorage.getItem('f24_wd')!==day()){localStorage.setItem('f24_wd',day());update(ref(db,'stats/active'),{[day()]:increment(1)}).catch(()=>{});}}catch(e){}},4000);
+ const fmt=v=>v>=100?Math.round(v):Number(v.toFixed(2));
+ const bars=(id,title,labels,vals,money)=>{const el=document.getElementById(id);if(!el)return;const mx=Math.max(...vals,0.0001);
+  el.innerHTML=`<h6>${title}</h6><div class="lp-bars">${vals.map((v,k)=>`<i style="height:${Math.max(2,v/mx*100)}%" data-v="${(money?'$':'')+fmt(v)}"></i>`).join('')}</div><div class="lp-axis">${labels.map(l=>`<span>${l}</span>`).join('')}</div>`;};
+ const monthSum=(obj,n)=>{const out=[],lab=[],now=new Date();for(let k=n-1;k>=0;k--){const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-k,1)),ym=d.toISOString().slice(0,7);let t=0;Object.entries(obj).forEach(([dd,v])=>{if(dd.startsWith(ym))t+=Number(v)||0;});out.push(t);lab.push(d.toLocaleString('en',{month:'short'}));}return [lab,out];};
+ const lastDays=(obj,n)=>{const out=[],lab=[],now=Date.now();for(let k=n-1;k>=0;k--){const d=new Date(now-k*864e5).toISOString().slice(0,10);out.push(Number(obj[d])||0);lab.push(d.slice(8));}return [lab,out];};
+ async function render(){try{
+  const [cfgS,vS,pS,tS,aS,totS]=await Promise.all([get(ref(db,'settings/landingStats')),get(query(ref(db,'stats/views'),limitToLast(200))),get(query(ref(db,'stats/paid'),limitToLast(200))),get(query(ref(db,'stats/tasks'),limitToLast(200))),get(query(ref(db,'stats/active'),limitToLast(5))),get(ref(db,'stats/totals'))]);
+  const cfg=cfgS.val()||{};if(cfg.show===false)return;
+  const V=vS.val()||{},P=pS.val()||{},T=tS.val()||{},A=aS.val()||{},TOT=totS.val()||{},d0=day();
+  const sum=o=>Object.values(o).reduce((a,b)=>a+(Number(b)||0),0),ym=d0.slice(0,7);
+  const mSum=o=>Object.entries(o).filter(([k])=>k.startsWith(ym)).reduce((a,[,b])=>a+(Number(b)||0),0);
+  document.getElementById('lpKpis').innerHTML=[['Visitors today',V[d0]||0],['Visitors this month',mSum(V)],['Total visitors',TOT.visitors||sum(V)],['Workers active today',A[d0]||0],['Tasks done today',T[d0]||0],['Tasks done (all)',TOT.tasks||sum(T)],['Paid today','$'+fmt(Number(P[d0])||0)],['Paid this month','$'+fmt(mSum(P))],['Paid in total','$'+fmt(Number(TOT.paid)||sum(P))],['Registered users',TOT.users||0],['Workers (earned)',TOT.workers||0],['Tasks pending review',TOT.pending||0],['Total withdrawn','$'+fmt(Number(TOT.withdrawn)||0)]].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  let [l1,v1]=lastDays(V,14);bars('chViewsD','Daily visitors (14 days)',l1,v1,false);
+  let [l2,v2]=monthSum(V,6);bars('chViewsM','Monthly visitors (6 months)',l2,v2,false);
+  let [l3,v3]=lastDays(P,14);bars('chPaidD','Daily income paid to workers (14 days)',l3,v3,true);
+  let [l4,v4]=monthSum(P,6);bars('chPaidM','Monthly income paid to workers (6 months)',l4,v4,true);
+  if(cfg.showViews===false){['chViewsD','chViewsM'].forEach(i=>document.getElementById(i).style.display='none');}
+  if(cfg.showIncome===false){['chPaidD','chPaidM'].forEach(i=>document.getElementById(i).style.display='none');}
+  document.getElementById('lp-charts').style.display='';
+ }catch(e){console.warn('stats',e);}}
+ setTimeout(render,1500);
+})();
+
+// ===== Telegram Mini App support (+ mandatory bot-message permission) =====
+(function(){
+ const TG=window.Telegram&&Telegram.WebApp;if(!TG||!TG.initData)return;
+ const TG_BOT='YOUR_BOT_USERNAME';
+ document.documentElement.classList.add('in-telegram');
+ try{TG.ready();TG.expand();TG.setHeaderColor&&TG.setHeaderColor('#17130a');TG.setBackgroundColor&&TG.setBackgroundColor('#0b0b12');}catch(e){}
+ const tu=(TG.initDataUnsafe||{}).user||{};
+ setTimeout(()=>{try{if(currentUserKey)enterApp();else goAuth('register');}catch(e){}},1200);
+ let saved=false;
+ const gate=()=>{
+  if(typeof currentUserKey==='undefined'||!currentUserKey)return;
+  const ok=localStorage.getItem('f24_tg_ok_'+currentUserKey)==='1'||(currentUser&&currentUser.tgAllowed);
+  const g=document.getElementById('tgGate');
+  if(ok){g&&g.remove();if(!saved&&tu.id){saved=true;update(ref(db,`users/${currentUserKey}`),{telegramId:tu.id,tgName:tu.username||'',tgAllowed:true}).catch(()=>{});}return;}
+  if(g)return;
+  document.body.insertAdjacentHTML('beforeend',`<div id="tgGate"><div style="max-width:380px"><img src="${window.F24_LOGO}" alt=""><h4>Turn on notifications</h4><p>Allow F24 Boost to message you in Telegram. You will get new tasks, approvals, payments and password-reset updates here. This is required to use the app.</p><button onclick="tgAllow()">Allow notifications</button><small id="tgHelp" style="display:block;margin-top:10px;opacity:.8"></small></div></div>`);
+ };
+ window.tgAllow=function(){
+  const done=()=>{try{localStorage.setItem('f24_tg_ok_'+currentUserKey,'1');}catch(e){}update(ref(db,`users/${currentUserKey}`),{telegramId:tu.id||null,tgName:tu.username||'',tgAllowed:true}).catch(()=>{});document.getElementById('tgGate')?.remove();try{showToast('Notifications enabled ✅');}catch(e){}};
+  if(TG.requestWriteAccess){TG.requestWriteAccess(a=>{if(a)done();else document.getElementById('tgHelp').textContent='Please tap Allow. If it does not appear, open the bot chat, press Start, then try again.';});}
+  else{document.getElementById('tgHelp').innerHTML='Open <a href="https://t.me/'+TG_BOT+'" style="color:#f4d58a">@'+TG_BOT+'</a>, press Start, then come back and tap Allow.';TG.openTelegramLink&&TG.openTelegramLink('https://t.me/'+TG_BOT);setTimeout(done,2500);}
+ };
+ setInterval(gate,1500);
+})();
+
+// ===== 10-level referral network on the Level page =====
+window.f24Network=async function(){
+  const box=document.getElementById('netBox');if(!box)return;box.innerHTML='<div class="small text-muted">Loading your network…</div>';
+  try{let layer=[currentUserKey],rows=[],total=0;
+   for(let lv=1;lv<=10&&layer.length;lv++){const next=[];
+    for(let i=0;i<layer.length&&next.length<400;i++){const sn=await get(query(ref(db,'users'),orderByChild('referrerId'),equalTo(layer[i])));sn.forEach(c=>{if(next.length<400)next.push(c.key);});}
+    rows.push([lv,next.length]);total+=next.length;layer=next;}
+   box.innerHTML=rows.map(([l,n])=>`<div class="net-row"><span>Level ${l}</span><b>${n} people</b></div>`).join('')+`<div class="net-row"><span><b>Total network</b></span><b>${total}</b></div>`;
+  }catch(e){box.innerHTML='<div class="text-danger small">Could not load</div>';}
+};
+(function(){const _o=window.openLevelUp;if(typeof _o!=='function')return;
+ window.openLevelUp=async function(){const r=await _o.apply(this,arguments);const c=document.getElementById('levelContent');
+  if(c&&!document.getElementById('netBox'))c.insertAdjacentHTML('beforeend','<div class="lvl-card"><b>Referral network (10 levels)</b><p class="small text-muted mb-2">You earn a share of the work done by people you invited (level 1), and by the people they invited (level 2) … up to 10 levels. Percentages are set by admin.</p><div id="netBox"><button class="btn btn-sm btn-primary rounded-pill" onclick="f24Network()">Show my network</button></div></div>');return r;};})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <!-- F24 Boost Master Plan update: global currency-mode display + account search history debounce. Existing records are not migrated. -->
+
+<style id="f24-onboarding-live-styles">
+#f24-live-stats{padding:34px 18px;margin:24px auto;max-width:1180px;color:var(--bs-body-color,#fff);background:linear-gradient(135deg,#160d38,#32106c);border:1px solid #5530a2;border-radius:24px}
+#f24-live-stats h2{font-weight:800;text-align:center;margin:0 0 8px}
+#f24-live-stats .f24-sub{text-align:center;opacity:.8;margin-bottom:22px}
+.f24-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f24-stat{padding:17px 12px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff20;text-align:center}
+.f24-stat strong{display:block;font-size:clamp(1.35rem,5vw,2rem);color:#ffc52e;font-weight:900}
+.f24-stat span{font-size:.88rem}
+#f24-tutorial-modal{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:16px;background:#08051bd9}
+#f24-tutorial-modal.open{display:flex}
+#f24-tutorial-modal .f24-tut-card{width:min(100%,520px);max-height:90vh;overflow:auto;background:#1c1040;color:#fff;border:1px solid #7540c5;border-radius:22px;padding:22px;box-shadow:0 20px 70px #0008}
+#f24-tutorial-modal h2{font-size:1.45rem;font-weight:800}
+.f24-tut-choice{display:block;width:100%;padding:15px;margin:12px 0;border:1px solid #8154c8;border-radius:14px;background:#3b1b79;color:#fff;font-weight:700;text-align:left}
+.f24-tut-choice:hover{background:#5727a5}
+#f24-tut-content{margin-top:15px;padding:14px;background:#ffffff10;border-radius:14px;white-space:normal}
+#f24-tut-content iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+@media(min-width:650px){.f24-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+
+<div id="f24-tutorial-modal" role="dialog" aria-modal="true" aria-labelledby="f24-tut-title">
+ <div class="f24-tut-card">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+   <h2 id="f24-tut-title">F24 Boost-এ স্বাগতম</h2>
+   <button type="button" id="f24-tut-close" aria-label="বন্ধ করুন" style="background:transparent;color:#fff;border:0;font-size:28px">×</button>
+  </div>
+  <p>আপনি কোনভাবে প্ল্যাটফর্মটি ব্যবহার করতে চান?</p>
+  <button class="f24-tut-choice" data-f24-role="worker">👷 আমি কাজ করতে চাই <small style="display:block;font-weight:400">Worker / Freelancer</small></button>
+  <button class="f24-tut-choice" data-f24-role="buyer">📋 আমি কাজ দিতে চাই <small style="display:block;font-weight:400">Buyer / Client</small></button>
+  <div id="f24-tut-content" hidden></div>
+  <button id="f24-tut-back" type="button" hidden style="margin-top:12px;background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:9px 16px">পেছনে যান</button>
+  <button id="f24-tut-continue" type="button" style="margin-top:12px;background:#ffbd22;color:#24133f;border:0;border-radius:12px;padding:12px 20px;font-weight:800">চালিয়ে যান</button>
+ </div>
+</div>
+<script type="module" id="f24-onboarding-live-script">
+import { getApps, initializeApp } from "firebase/app";
+import { getDatabase, ref, onValue } from "firebase/database";
+const cfg={apiKey:"AIzaSyBfVxWneQXMWraef0lhN57ntv2Tjei_4FA",authDomain:"f24-boost.firebaseapp.com",databaseURL:"https://f24-boost-default-rtdb.firebaseio.com",projectId:"f24-boost",storageBucket:"f24-boost.firebasestorage.app",messagingSenderId:"479826125653",appId:"1:479826125653:web:9e595b4a1bbdafa69c05dc"};
+const app=getApps().length?getApps()[0]:initializeApp(cfg); const db=getDatabase(app);
+const fmt=v=>Number(v||0).toLocaleString("bn-BD",{maximumFractionDigits:2});
+onValue(ref(db,"publicStats"),snap=>{
+ const s=snap.val(); if(!s)return;
+ const map={ "f24s-users":s.totalUsers,"f24s-active":s.activeUsers,"f24s-worked":s.workingToday,"f24s-completed":s.completedTasks,"f24s-earned":s.totalEarnedBDT,"f24s-withdrawn":s.totalWithdrawnBDT};
+ Object.entries(map).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=v==null?"—":fmt(v)});
+ const u=document.getElementById("f24s-updated");if(u)u.textContent=s.updatedAt?"সর্বশেষ আপডেট: "+new Date(s.updatedAt).toLocaleString("bn-BD"):"পরিসংখ্যান আপডেট করা হয়েছে";
+});
+const updateWelcomeCta=()=>{let logged=false;try{logged=!!JSON.parse(localStorage.getItem("f24_user")||"null")?.key}catch(e){};if(logged){document.querySelectorAll("a,button").forEach(el=>{if(el.textContent.trim()==="আয় শুরু করুন"||el.textContent.trim()==="শুরু করুন")el.textContent="চালিয়ে যান"})}};
+updateWelcomeCta();window.addEventListener("storage",updateWelcomeCta);setInterval(updateWelcomeCta,2500);
+const modal=document.getElementById("f24-tutorial-modal"),content=document.getElementById("f24-tut-content"),back=document.getElementById("f24-tut-back");
+let chosen=null, tutorials={};
+onValue(ref(db,"settings/tutorials"),snap=>{tutorials=snap.val()||{};});
+function showTut(role){
+ chosen=role;const d=tutorials[role]||{};const title=role==="worker"?"আমি কাজ করতে চাই — Worker":"আমি কাজ দিতে চাই — Buyer";
+ document.getElementById("f24-tut-title").textContent=title;
+ let html=d.description?`<p>${String(d.description).replace(/[<>]/g,"")}</p>`:"<p>এই বিভাগের টিউটোরিয়াল অ্যাডমিন এখনো প্রকাশ করেননি।</p>";
+ if(d.videoUrl && /^https:\/\/(www.youtube.com\/embed\/|www.youtube-nocookie.com\/embed\/|player.vimeo.com\/video\/)/.test(d.videoUrl)) html+=`<iframe src="${d.videoUrl}" title="F24 Boost tutorial" allowfullscreen loading="lazy"></iframe>`;
+ if(Array.isArray(d.steps))html+="<ol>"+d.steps.map(x=>"<li>"+String(x).replace(/[<>]/g,"")+"</li>").join("")+"</ol>";
+ content.innerHTML=html;content.hidden=false;back.hidden=false;
+}
+document.querySelectorAll("[data-f24-role]").forEach(b=>b.addEventListener("click",()=>showTut(b.dataset.f24Role)));
+back.addEventListener("click",()=>{chosen=null;content.hidden=true;back.hidden=true;document.getElementById("f24-tut-title").textContent="F24 Boost-এ স্বাগতম";});
+document.getElementById("f24-tut-close").addEventListener("click",()=>modal.classList.remove("open"));
+document.getElementById("f24-tut-continue").addEventListener("click",()=>{modal.classList.remove("open");try{if(chosen)localStorage.setItem("f24_onboarding_role",chosen);localStorage.setItem("f24_onboarded","true")}catch(e){}});
+try{
+ const saved=JSON.parse(localStorage.getItem("f24_user")||"null");
+ if(saved?.key && localStorage.getItem("f24_onboarded")!=="true") setTimeout(()=>modal.classList.add("open"),900);
+}catch(e){}
+window.F24BoostTutorial={open:()=>modal.classList.add("open")};
+</script>
+
 </body>
 </html>
