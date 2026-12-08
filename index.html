@@ -22,6 +22,7 @@ window.F24_CONFIG={
   telegramBot:'YOUR_BOT_USERNAME'              /* @ ছাড়া, যেমন F24BoostBot */
 };
 window.F24_IN_TG=!!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData);
+window.f24r=function(n){return Math.round((Number(n)||0)*100)/100;};
 </script>
 <meta name="theme-color" content="#101014" />
     <title>F24 Boost – Micro Task Marketplace | Earn Money Online With Small Tasks</title>
@@ -1296,6 +1297,43 @@ html{font-size:12.5px!important}
 @media(max-width:380px){#f24-live-stats .f24-stat-grid{gap:8px}#f24-live-stats .f24-stat{padding:12px 7px!important}}
 </style>
 
+<style id="f24-v4-fixes">
+/* --- v4: লেআউট (দুই পাশ সমান), পড়ার মতো রঙ, Google Translate টুলটিপ বন্ধ --- */
+html,body{max-width:100%;overflow-x:hidden}
+#userApp{max-width:100%;overflow-x:clip}
+#userApp .app-bar{box-sizing:border-box;width:100%;max-width:100%;display:flex;align-items:center;gap:8px;overflow:hidden}
+#userApp .app-bar .coin-badge{min-width:0;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#userApp .page-section{box-sizing:border-box;width:100%;max-width:1120px;margin-left:auto!important;margin-right:auto!important}
+#userApp .container,#userApp .container-fluid,#userApp .main-content,#userApp .content-wrap{box-sizing:border-box;max-width:100%}
+#goog-gt-tt,.goog-tooltip,.goog-tooltip:hover,.goog-te-balloon-frame,.skiptranslate>iframe{display:none!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+body{top:0!important}
+#createPage #createSummary{background:#fff!important;border:1px solid #e3d9bf}
+#createPage #createSummary,#createPage #createSummary *{color:#1b2440!important}
+#createPage .screenshot-count-selector .count-btn{background:#fff!important;color:#1b2440!important;border-color:#d9c9a0!important;min-width:48px;text-align:center}
+#createPage .screenshot-count-selector .count-btn.active{background:#fff1c9!important;color:#6b4a14!important;border-color:#c99a2e!important}
+#createPage .thumbnail-upload-wrap{background:#fffdf6!important;border:2px dashed #c99a2e!important;border-radius:16px;padding:22px 12px;text-align:center}
+#createPage .thumbnail-upload-wrap,#createPage .thumbnail-upload-wrap *:not(i){color:#4b3a16!important}
+#createPage .input-type-toggle .type-btn{color:#1b2440!important}
+#createPage .form-control-custom,#createPage .form-control{background:#fff!important;color:#1b2440!important}
+#createPage .form-control-custom::placeholder,#createPage .form-control::placeholder{color:#6b7280!important;opacity:1}
+body.dark-mode #createPage #createSummary{background:#1d1810!important;border-color:#3a2f1a}
+body.dark-mode #createPage #createSummary,body.dark-mode #createPage #createSummary *{color:#f3ead2!important}
+body.dark-mode #createPage .screenshot-count-selector .count-btn{background:#1d1810!important;color:#f3ead2!important}
+body.dark-mode #createPage .screenshot-count-selector .count-btn.active{background:#3a2c0e!important;color:#ffd978!important}
+body.dark-mode #createPage .thumbnail-upload-wrap{background:#1d1810!important}
+body.dark-mode #createPage .thumbnail-upload-wrap,body.dark-mode #createPage .thumbnail-upload-wrap *:not(i){color:#e9dcb8!important}
+body.dark-mode #createPage .form-control-custom,body.dark-mode #createPage .form-control{background:#1d1810!important;color:#f3ead2!important}
+#userApp [style*="background:#f8fafc"]:not([style*="color"]),#userApp [style*="background:white"]:not([style*="color"]),#userApp [style*="background:#fff;"]:not([style*="color"]){color:#1b2440}
+#notifGate{background:rgba(8,8,20,.62)!important;backdrop-filter:blur(3px)}
+#notifGate .ng-card{background:#fff;color:#1b2440;border-radius:24px;padding:26px 22px;width:100%;max-width:340px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#notifGate .ng-card h4{color:#1b2440;font-weight:800}
+#notifGate .ng-card p{color:#4b5563;font-size:.92rem}
+#notifGate small{color:#6b7280;opacity:1}
+#welcomePopup .wp-chips a.f24-follow{display:inline-flex;align-items:center;gap:6px;background:#eef4ff;border:1px solid #cfe0ff;color:#0b5cc4!important;font-weight:600}
+#welcomePopup .wp-chips a.f24-follow .rw{background:#16a34a;color:#fff;border-radius:20px;padding:1px 8px;font-size:.72rem}
+#welcomePopup .wp-chips a.f24-follow.done{background:#e8f8ee;border-color:#b7e4c7;color:#15803d!important}
+</style>
 </head>
 <body>
 <div id="langBar"><i class="fas fa-language lb-ico"></i><select id="langSelect" aria-label="Language" onchange="setSiteLang(this.value)"><option value="en">🌐 English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="id">Indonesia</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh-CN">中文</option><option value="ne">नेपाली</option><option value="ta">தமிழ்</option><option value="vi">Tiếng Việt</option></select></div><div id="google_translate_element" style="display:none"></div>
@@ -2451,8 +2489,8 @@ html{font-size:12.5px!important}
             try { await loginSubmitInner(); } finally { restoreBtn(); this.dataset.busy = '0'; }
         });
         async function loginSubmitInner() {
-            if (!window.F24_IN_TG && !('Notification' in window)) { const x=document.getElementById('loginMessage')||document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">এই ব্রাউজারে Notification সমর্থিত নয়। HTTPS-এ সমর্থিত ব্রাউজার ব্যবহার করুন।</span>'; return; }
-            if (!window.F24_IN_TG && Notification.permission !== 'granted') { const x=document.getElementById('loginMessage')||document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">প্রথমে এই সাইটের Notification Allow করুন। Browser Site Settings → Notifications → Allow করে আবার চেষ্টা করুন।</span>'; try{if(Notification.permission==='default')await Notification.requestPermission();}catch(e){} return; }
+            if (false) { const x=document.getElementById('loginMessage')||document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">এই ব্রাউজারে Notification সমর্থিত নয়। HTTPS-এ সমর্থিত ব্রাউজার ব্যবহার করুন।</span>'; return; }
+            if (false) { const x=document.getElementById('loginMessage')||document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">প্রথমে এই সাইটের Notification Allow করুন। Browser Site Settings → Notifications → Allow করে আবার চেষ্টা করুন।</span>'; try{if(Notification.permission==='default')await Notification.requestPermission();}catch(e){} return; }
             const email = document.getElementById('loginEmail').value.trim();
             const password = document.getElementById('loginPassword').value.trim();
             const msg = document.getElementById('loginMessage');
@@ -2478,8 +2516,8 @@ html{font-size:12.5px!important}
             try { await registerUserInner(); } finally { rb(); window.__regBusy = false; }
         };
         async function registerUserInner() {
-            if (!window.F24_IN_TG && !('Notification' in window)) { const x=document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">এই ব্রাউজারে Notification সমর্থিত নয়। HTTPS-এ সমর্থিত ব্রাউজার ব্যবহার করুন।</span>'; return; }
-            if (!window.F24_IN_TG && Notification.permission !== 'granted') { const x=document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">প্রথমে এই সাইটের Notification Allow করুন। Browser Site Settings → Notifications → Allow করে আবার চেষ্টা করুন।</span>'; try{if(Notification.permission==='default')await Notification.requestPermission();}catch(e){} return; }
+            if (false) { const x=document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">এই ব্রাউজারে Notification সমর্থিত নয়। HTTPS-এ সমর্থিত ব্রাউজার ব্যবহার করুন।</span>'; return; }
+            if (false) { const x=document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">প্রথমে এই সাইটের Notification Allow করুন। Browser Site Settings → Notifications → Allow করে আবার চেষ্টা করুন।</span>'; try{if(Notification.permission==='default')await Notification.requestPermission();}catch(e){} return; }
             const fullName = document.getElementById('regFullName').value.trim();
             const username = document.getElementById('regUsername').value.trim();
             const phone = document.getElementById('regPhone').value.trim();
@@ -2774,7 +2812,7 @@ html{font-size:12.5px!important}
             if (!currentUser) return;
             document.getElementById('sideName').textContent = currentUser.name || 'User';
             document.getElementById('sideUsername').textContent = '@' + (currentUser.username || 'username');
-            document.getElementById('sideCoins').textContent = currentUser.coins || 0;
+            document.getElementById('sideCoins').textContent = f24r(currentUser.coins);
             document.getElementById('sideProjectCount').textContent = currentUser.totalProjects || 0;
             if (currentUser.profilePic) {
                 document.getElementById('sideAvatar').innerHTML = `<img src="${currentUser.profilePic}" loading="lazy" />`;
@@ -2857,22 +2895,22 @@ html{font-size:12.5px!important}
 
         function updateUI() {
             renderDashboardSummary();
-            document.getElementById('headerCoins').textContent = currentUser.coins || 0;
-            document.getElementById('walletCoins').innerHTML = (currentUser.coins || 0) + ' <small>USD</small>';
+            document.getElementById('headerCoins').textContent = f24r(currentUser.coins);
+            document.getElementById('walletCoins').innerHTML = f24r(currentUser.coins) + ' <small>USD</small>';
             const bdt = Number(currentUser.bdtBalance || currentUser.bdt || 0);
             const usd = Number(currentUser.usdBalance || currentUser.usd || 0);
             const bdtEl = document.getElementById('walletBdt'), usdEl = document.getElementById('walletUsd'), coinMini = document.getElementById('walletCoinMini');
             if (bdtEl) bdtEl.textContent = '৳' + bdt.toFixed(2);
             if (usdEl) usdEl.textContent = '$' + usd.toFixed(2);
-            if (coinMini) coinMini.textContent = Number(currentUser.coins || 0).toLocaleString();
-            document.getElementById('pendingCoins').textContent = currentUser.pendingCoins || 0;
+            if (coinMini) coinMini.textContent = f24r(currentUser.coins).toLocaleString();
+            document.getElementById('pendingCoins').textContent = f24r(currentUser.pendingCoins);
             document.getElementById('totalEarned').textContent = currentUser.totalEarned || 0;
             document.getElementById('totalUsed').textContent = currentUser.totalUsed || 0;
             document.getElementById('totalPurchased').textContent = currentUser.totalPurchased || 0;
             document.getElementById('headerLevel').textContent = 'L' + (currentUser.level || 1);
             document.getElementById('profileName').textContent = currentUser.name || '—';
             document.getElementById('profileUsername').textContent = currentUser.username || '—';
-            document.getElementById('profileCoins').textContent = currentUser.coins || 0;
+            document.getElementById('profileCoins').textContent = f24r(currentUser.coins);
             document.getElementById('profileLevel').textContent = 'L' + (currentUser.level || 1);
             document.getElementById('profileProjects').textContent = currentUser.totalProjects || 0;
             if (currentUser.profilePic) {
@@ -2926,7 +2964,7 @@ html{font-size:12.5px!important}
                 const settings = snap.val() || {};
                 const premiumPrice = settings.premiumPrice || 1000;
                 document.getElementById('premiumPriceDisplay').textContent = premiumPrice;
-                document.getElementById('premiumUserCoins').textContent = currentUser.coins || 0;
+                document.getElementById('premiumUserCoins').textContent = f24r(currentUser.coins);
             });
             
             const isPremium = currentUser.isPremium;
@@ -5965,6 +6003,19 @@ window.openLevelUp=async function(){
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const href=u=>{u=String(u).replace(/[.,;)]+$/,'');return /^https?:\/\//i.test(u)?u:'https://'+u;};
  const linkify=t=>esc(t).replace(/((?:https?:\/\/)?(?:[\w-]+\.)+(?:com|me|bd|net|org|io|be|html|app|co)(?:\/[^\s<]*)?)/gi,m=>`<a href="${href(m)}" target="_blank" rel="noopener noreferrer">${m}</a>`).replace(/\n/g,'<br>');
+ window.f24Follow=function(el){
+  const rw=Number(el.dataset.rw)||0,id=el.dataset.fid;
+  if(!rw||!id||el.dataset.busy||el.classList.contains('done')||typeof currentUserKey==='undefined'||!currentUserKey)return;
+  el.dataset.busy='1';try{showToast('লিংকটি ফলো করে ফিরে আসুন — কিছুক্ষণের মধ্যে রিওয়ার্ড যোগ হবে');}catch(e){}
+  setTimeout(async()=>{try{
+   const cs=ref(db,`users/${currentUserKey}/followClaims/${id}`);
+   if(!(await get(cs)).exists()){
+    await update(ref(db,`users/${currentUserKey}`),{[`followClaims/${id}`]:{at:Date.now(),reward:rw},coins:increment(rw),followRewards:increment(rw)});
+    try{currentUser.coins=(Number(currentUser.coins)||0)+rw;showToast('🎉 ফলো রিওয়ার্ড +$'+rw);}catch(e){}
+   }
+   el.classList.add('done');el.querySelector('.rw')?.remove();if(!el.textContent.startsWith('✓'))el.insertAdjacentText('afterbegin','✓ ');
+  }catch(e){console.warn('follow reward',e);}delete el.dataset.busy;},12000);
+ };
  window.closeWelcomePopup=function(skip){const e=document.getElementById('welcomePopup');if(e)e.remove();if(skip){try{localStorage.setItem('f24_welcome_skip',new Date().toDateString());}catch(x){}}};
  window.showWelcomePopup=async function(){
   if(Date.now()-last<4000||document.getElementById('welcomePopup'))return;last=Date.now();
@@ -5973,7 +6024,10 @@ window.openLevelUp=async function(){
    if(!c||c.enabled===false)return;
    if(c.showSkip!==false&&localStorage.getItem('f24_welcome_skip')===new Date().toDateString())return;
    const links=Array.isArray(c.links)?c.links:Object.values(c.links||{});
-   const chips=links.filter(l=>l&&l.url).map(l=>`<a href="${href(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label||l.url)}</a>`).join('');
+   let claims={};try{if(typeof currentUserKey!=='undefined'&&currentUserKey)claims=(await get(ref(db,`users/${currentUserKey}/followClaims`))).val()||{};}catch(e){}
+    const fid=(l,i)=>(String(l.label||'link').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,28)||'l')+'_'+i;
+    const chips=links.filter(l=>l&&l.url).map((l,i)=>{const id=fid(l,i),rw=Number(l.reward)||0,done=!!claims[id];
+     return `<a class="f24-follow${done?' done':''}" href="${href(l.url)}" target="_blank" rel="noopener noreferrer" data-fid="${id}" data-rw="${rw}" onclick="f24Follow(this)">${done?'✓ ':''}${esc(l.label||l.url)}${rw>0&&!done?`<span class="rw">+$${rw}</span>`:''}</a>`;}).join('');
    const img=c.imageUrl&&/^(https:\/\/|data:image\/)/i.test(c.imageUrl)?`<img src="${esc(c.imageUrl)}" alt="" loading="lazy">`:'';
    document.body.insertAdjacentHTML('beforeend',`<div id="welcomePopup" onclick="if(event.target===this)closeWelcomePopup()"><div class="wp-card"><div class="wp-head"><b>${esc(c.title||'স্বাগতম!')}</b><button class="wp-x" onclick="closeWelcomePopup()" aria-label="close">&times;</button></div>
     <div class="wp-body">${img}<div>${linkify(c.body||'')}</div>${chips?`<div class="wp-chips">${chips}</div>`:''}</div>
@@ -6108,14 +6162,14 @@ window.F24_LOGO='/assets/f24-mark.png';
   const g=document.getElementById('notifGate');
   if(Notification.permission==='granted'){g&&g.remove();return;}
   if(g)return;
-  document.body.insertAdjacentHTML('beforeend',`<div id="notifGate"><div class="ng-card"><img src="${window.F24_LOGO}" alt="F24 Boost"><h4>Turn on notifications</h4><p>Notifications are required to use F24 Boost. You will get new tasks, approvals, payments and important updates, even when the app is closed.</p><button onclick="notifGateAllow()">Allow notifications</button><small id="ngHelp"></small></div></div>`);
+  document.body.insertAdjacentHTML('beforeend',`<div id="notifGate"><div class="ng-card"><img src="${window.F24_LOGO}" alt="F24 Boost"><h4>Turn on notifications</h4><p>Allow notifications to get new tasks, approvals and payment alerts — even when the app is closed. You will not be asked again.</p><button onclick="notifGateAllow()">Allow notifications</button><small id="ngHelp"></small></div></div>`);
  }
  window.notifGateAllow=async function(){
   try{const r=await Notification.requestPermission();
    if(r==='granted'){document.getElementById('notifGate')?.remove();window._pushReg=false;f24Notify('Notifications on 🎉','You will now get task, approval and payment alerts.');}
    else if(r==='denied'){document.getElementById('ngHelp').innerHTML='Notifications are blocked. Open your browser menu → Site settings → Notifications → Allow for this site, then come back and tap Allow again.';}
   }catch(e){}};
- setInterval(gate,1500);
+ setInterval(gate,600);
  // 2) verification required for tasks and withdrawals
  function vGate(n){const o=window[n];if(typeof o!=='function')return;window[n]=function(){
   if(currentUser&&needVerify()){showToast(verifyData&&verifyData.status==='pending'?'⏳ Verification is under review — you can work after approval':'🔒 Verify your identity first to do tasks or withdraw');if(!(verifyData&&verifyData.status==='pending'))openVerify();return;}
@@ -6204,7 +6258,7 @@ window.submitConvert=async function(){
   const tk=await getToken(getMessaging(getApps()[0]),{vapidKey:VAPID,serviceWorkerRegistration:reg});
   if(tk)await update(ref(db,`fcmTokens/${key}`),{[tk.slice(-24).replace(/[^\w-]/g,'_')]:{token:tk,ts:Date.now()}});}catch(e){}};
  // soft permission ask before login (landing / auth pages)
- setTimeout(()=>{if(typeof currentUserKey!=='undefined'&&currentUserKey)return;if(!('Notification' in window)||Notification.permission!=='default'||location.protocol!=='https:')return;
+ setTimeout(()=>{return;if(typeof currentUserKey!=='undefined'&&currentUserKey)return;if(!('Notification' in window)||Notification.permission!=='default'||location.protocol!=='https:')return;
   if(document.getElementById('notifAsk')||localStorage.getItem('f24_notif_later')===new Date().toDateString())return;
   document.body.insertAdjacentHTML('beforeend','<div id="notifAsk"><img class="brand-logo" src="'+window.F24_LOGO+'" style="width:38px;height:38px;margin:0"><div class="na-t"><b>Stay updated</b><small>Allow notifications for tasks, approvals and password reset.</small></div><button class="no" onclick="notifLater()">Later</button><button class="ok" onclick="notifAllow()">Allow</button></div>');},3500);
 })();
@@ -6387,7 +6441,7 @@ window.submitConvert=async function(){
  document.querySelectorAll('#authPage form').forEach(f=>{
   if(f.id==='resetForm')return;
   f.addEventListener('submit',async e=>{
-   if(!('Notification' in window)||location.protocol!=='https:'||Notification.permission==='granted'||f._ok)return;
+   return;
    e.preventDefault();e.stopImmediatePropagation();
    let r='denied';try{r=await Notification.requestPermission();}catch(x){}
    if(r==='granted'){f._ok=true;f.requestSubmit();f._ok=false;}
@@ -6441,8 +6495,8 @@ window.submitConvert=async function(){
   if(cfg.showViews===false){['chViewsD','chViewsM'].forEach(i=>document.getElementById(i).style.display='none');}
   if(cfg.showIncome===false){['chPaidD','chPaidM'].forEach(i=>document.getElementById(i).style.display='none');}
   document.getElementById('lp-charts').style.display='';
- }catch(e){console.warn('stats',e);}}
- setTimeout(render,1500);
+  }catch(e){console.warn('stats',e);const c=document.getElementById('lp-charts');if(c)c.style.display='';const k=document.getElementById('lpKpis');if(k&&!k.innerHTML)k.innerHTML='<div><b>—</b><span>Loading statistics…</span></div>';}}
+ setTimeout(render,1200);setInterval(render,30000);window.f24RenderStats=render;
 })();
 
 // ===== Telegram Mini App support (+ mandatory bot-message permission) =====
@@ -6526,12 +6580,14 @@ import { getDatabase, ref, onValue } from "firebase/database";
 const cfg={apiKey:"AIzaSyBfVxWneQXMWraef0lhN57ntv2Tjei_4FA",authDomain:"f24-boost.firebaseapp.com",databaseURL:"https://f24-boost-default-rtdb.firebaseio.com",projectId:"f24-boost",storageBucket:"f24-boost.firebasestorage.app",messagingSenderId:"479826125653",appId:"1:479826125653:web:9e595b4a1bbdafa69c05dc"};
 const app=getApps().length?getApps()[0]:initializeApp(cfg); const db=getDatabase(app);
 const fmt=v=>Number(v||0).toLocaleString("bn-BD",{maximumFractionDigits:2});
-onValue(ref(db,"publicStats"),snap=>{
- const s=snap.val(); if(!s)return;
+const _paintPS=(s)=>{ if(!s)return;
  const map={ "f24s-users":s.totalUsers,"f24s-active":s.activeUsers,"f24s-worked":s.workingToday,"f24s-completed":s.completedTasks,"f24s-earned":s.totalEarnedBDT,"f24s-withdrawn":s.totalWithdrawnBDT};
  Object.entries(map).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=v==null?"—":fmt(v)});
  const u=document.getElementById("f24s-updated");if(u)u.textContent=s.updatedAt?"সর্বশেষ আপডেট: "+new Date(s.updatedAt).toLocaleString("bn-BD"):"পরিসংখ্যান আপডেট করা হয়েছে";
-});
+};
+let _ps=null,_tot=null;const _merge=()=>{const t=_tot||{};_paintPS(Object.assign({totalUsers:t.users,completedTasks:t.tasks,totalEarnedBDT:t.paid,totalWithdrawnBDT:t.withdrawn,activeUsers:t.workers,updatedAt:Date.now()},_ps||{}));};
+onValue(ref(db,"publicStats"),snap=>{_ps=snap.val();_merge();});
+onValue(ref(db,"stats/totals"),snap=>{_tot=snap.val();_merge();});
 const updateWelcomeCta=()=>{let logged=false;try{logged=!!JSON.parse(localStorage.getItem("f24_user")||"null")?.key}catch(e){};if(logged){document.querySelectorAll("a,button").forEach(el=>{if(el.textContent.trim()==="আয় শুরু করুন"||el.textContent.trim()==="শুরু করুন")el.textContent="চালিয়ে যান"})}};
 updateWelcomeCta();window.addEventListener("storage",updateWelcomeCta);setInterval(updateWelcomeCta,2500);
 const modal=document.getElementById("f24-tutorial-modal"),content=document.getElementById("f24-tut-content"),back=document.getElementById("f24-tut-back");
