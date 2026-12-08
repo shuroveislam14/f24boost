@@ -15,6 +15,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"F24 Boost","description":"Micro-task marketplace: complete tasks and earn dollars, or post tasks for workers worldwide."}</script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+/* ===== F24 CONFIG — শুধু এখানে একবার বসান ===== */
+window.F24_CONFIG={
+  vapidKey:'PASTE_YOUR_VAPID_PUBLIC_KEY_HERE', /* Firebase Console → Project settings → Cloud Messaging → Web Push certificates */
+  telegramBot:'YOUR_BOT_USERNAME'              /* @ ছাড়া, যেমন F24BoostBot */
+};
+window.F24_IN_TG=!!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData);
+</script>
 <meta name="theme-color" content="#101014" />
     <title>F24 Boost – Micro Task Marketplace | Earn Money Online With Small Tasks</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -2443,8 +2451,8 @@ html{font-size:12.5px!important}
             try { await loginSubmitInner(); } finally { restoreBtn(); this.dataset.busy = '0'; }
         });
         async function loginSubmitInner() {
-            if (!('Notification' in window)) { const x=document.getElementById('loginMessage')||document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">এই ব্রাউজারে Notification সমর্থিত নয়। HTTPS-এ সমর্থিত ব্রাউজার ব্যবহার করুন।</span>'; return; }
-            if (Notification.permission !== 'granted') { const x=document.getElementById('loginMessage')||document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">প্রথমে এই সাইটের Notification Allow করুন। Browser Site Settings → Notifications → Allow করে আবার চেষ্টা করুন।</span>'; try{if(Notification.permission==='default')await Notification.requestPermission();}catch(e){} return; }
+            if (!window.F24_IN_TG && !('Notification' in window)) { const x=document.getElementById('loginMessage')||document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">এই ব্রাউজারে Notification সমর্থিত নয়। HTTPS-এ সমর্থিত ব্রাউজার ব্যবহার করুন।</span>'; return; }
+            if (!window.F24_IN_TG && Notification.permission !== 'granted') { const x=document.getElementById('loginMessage')||document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">প্রথমে এই সাইটের Notification Allow করুন। Browser Site Settings → Notifications → Allow করে আবার চেষ্টা করুন।</span>'; try{if(Notification.permission==='default')await Notification.requestPermission();}catch(e){} return; }
             const email = document.getElementById('loginEmail').value.trim();
             const password = document.getElementById('loginPassword').value.trim();
             const msg = document.getElementById('loginMessage');
@@ -2470,8 +2478,8 @@ html{font-size:12.5px!important}
             try { await registerUserInner(); } finally { rb(); window.__regBusy = false; }
         };
         async function registerUserInner() {
-            if (!('Notification' in window)) { const x=document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">এই ব্রাউজারে Notification সমর্থিত নয়। HTTPS-এ সমর্থিত ব্রাউজার ব্যবহার করুন।</span>'; return; }
-            if (Notification.permission !== 'granted') { const x=document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">প্রথমে এই সাইটের Notification Allow করুন। Browser Site Settings → Notifications → Allow করে আবার চেষ্টা করুন।</span>'; try{if(Notification.permission==='default')await Notification.requestPermission();}catch(e){} return; }
+            if (!window.F24_IN_TG && !('Notification' in window)) { const x=document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">এই ব্রাউজারে Notification সমর্থিত নয়। HTTPS-এ সমর্থিত ব্রাউজার ব্যবহার করুন।</span>'; return; }
+            if (!window.F24_IN_TG && Notification.permission !== 'granted') { const x=document.getElementById('registerMessage'); if(x)x.innerHTML='<span class="text-danger">প্রথমে এই সাইটের Notification Allow করুন। Browser Site Settings → Notifications → Allow করে আবার চেষ্টা করুন।</span>'; try{if(Notification.permission==='default')await Notification.requestPermission();}catch(e){} return; }
             const fullName = document.getElementById('regFullName').value.trim();
             const username = document.getElementById('regUsername').value.trim();
             const phone = document.getElementById('regPhone').value.trim();
@@ -2542,7 +2550,10 @@ html{font-size:12.5px!important}
                 platforms: get(platformsRef).then(s => s.val() || {}).catch(() => ({}))
             };
 
-            const _ck=(document.cookie.match(/(?:^|; )f24s=([^;]+)/)||[])[1];
+            let _ck=(document.cookie.match(/(?:^|; )f24s=([^;]+)/)||[])[1];
+            if (!_ck && !localStorage.getItem('f24_user') && window.F24_IN_TG && Telegram.WebApp.CloudStorage) {
+                try { const _tgk = await new Promise(res => { const t = setTimeout(() => res(''), 1800); try { Telegram.WebApp.CloudStorage.getItem('f24s', (e, v) => { clearTimeout(t); res(e ? '' : (v || '')); }); } catch (x) { clearTimeout(t); res(''); } }); if (_tgk) _ck = encodeURIComponent(_tgk); } catch (e) {}
+            }
             const stored = localStorage.getItem('f24_user') || (_ck ? JSON.stringify({ key: decodeURIComponent(_ck) }) : null);
             let userData = null;
             let userKey = null;
@@ -2736,7 +2747,7 @@ html{font-size:12.5px!important}
         // ==========================================================
         window.logoutUser = function() {
             if (confirm('আপনি কি লগআউট করতে চান?')) {
-                localStorage.removeItem('f24_user'); try { document.cookie = 'f24s=;max-age=0;path=/'; } catch (e) {}
+                localStorage.removeItem('f24_user'); try { document.cookie = 'f24s=;max-age=0;path=/'; } catch (e) {} try { if (window.F24_IN_TG && Telegram.WebApp.CloudStorage) { window._tgLoggedOut = true; Telegram.WebApp.CloudStorage.removeItem('f24s'); } } catch (e) {}
                 currentUser = null; currentUserKey = null;
                 if (submissionsUnsubscribe) { submissionsUnsubscribe(); submissionsUnsubscribe = null; }
                 if (projectsUnsubscribe) { projectsUnsubscribe(); projectsUnsubscribe = null; }
@@ -6111,7 +6122,7 @@ window.F24_LOGO='/assets/f24-mark.png';
   return o.apply(this,arguments);};}
  ['openProjectDetails','openWithdraw','submitWithdrawRequest'].forEach(vGate);
  // 3) background push token (works on https hosting such as Vercel)
- const VAPID_KEY='PASTE_YOUR_VAPID_PUBLIC_KEY_HERE';window.F24_VAPID=VAPID_KEY;
+ const VAPID_KEY=(window.F24_CONFIG&&F24_CONFIG.vapidKey)||'PASTE_YOUR_VAPID_PUBLIC_KEY_HERE';window.F24_VAPID=VAPID_KEY;
  async function regPush(){try{
   if(!currentUserKey||Notification.permission!=='granted'||location.protocol!=='https:'||!('serviceWorker' in navigator))return;
   update(ref(db,`users/${currentUserKey}`),{lastActive:Date.now()});
@@ -6437,7 +6448,7 @@ window.submitConvert=async function(){
 // ===== Telegram Mini App support (+ mandatory bot-message permission) =====
 (function(){
  const TG=window.Telegram&&Telegram.WebApp;if(!TG||!TG.initData)return;
- const TG_BOT='YOUR_BOT_USERNAME';
+ const TG_BOT=(window.F24_CONFIG&&F24_CONFIG.telegramBot)||'YOUR_BOT_USERNAME';
  document.documentElement.classList.add('in-telegram');
  try{TG.ready();TG.expand();TG.setHeaderColor&&TG.setHeaderColor('#17130a');TG.setBackgroundColor&&TG.setBackgroundColor('#0b0b12');}catch(e){}
  const tu=(TG.initDataUnsafe||{}).user||{};
@@ -6456,7 +6467,7 @@ window.submitConvert=async function(){
   if(TG.requestWriteAccess){TG.requestWriteAccess(a=>{if(a)done();else document.getElementById('tgHelp').textContent='Please tap Allow. If it does not appear, open the bot chat, press Start, then try again.';});}
   else{document.getElementById('tgHelp').innerHTML='Open <a href="https://t.me/'+TG_BOT+'" style="color:#f4d58a">@'+TG_BOT+'</a>, press Start, then come back and tap Allow.';TG.openTelegramLink&&TG.openTelegramLink('https://t.me/'+TG_BOT);setTimeout(done,2500);}
  };
- setInterval(gate,1500);
+ setInterval(()=>{gate();try{if(currentUserKey&&!window._tgLoggedOut&&TG.CloudStorage&&window._tgSavedKey!==currentUserKey){window._tgSavedKey=currentUserKey;TG.CloudStorage.setItem('f24s',currentUserKey);}}catch(e){}},1500);
 })();
 
 // ===== 10-level referral network on the Level page =====
