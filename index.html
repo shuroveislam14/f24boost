@@ -1334,6 +1334,52 @@ body.dark-mode #createPage .form-control-custom,body.dark-mode #createPage .form
 #welcomePopup .wp-chips a.f24-follow .rw{background:#16a34a;color:#fff;border-radius:20px;padding:1px 8px;font-size:.72rem}
 #welcomePopup .wp-chips a.f24-follow.done{background:#e8f8ee;border-color:#b7e4c7;color:#15803d!important}
 </style>
+<style id="f24-v5-fixes">
+/* Welcome popup: গাঢ় থিম, পরিষ্কার লেখা, শুধু উপরে × */
+#welcomePopup .wp-card{position:relative;background:linear-gradient(165deg,#15110a,#2a1f0c 62%,#3b2a0f)!important;color:#f6edd6!important;border:1px solid #6b4f1c;max-width:420px}
+#welcomePopup .wp-head{padding:18px 54px 6px 18px}
+#welcomePopup .wp-head b{color:#ffd978!important;text-align:left;font-size:1.08rem}
+#welcomePopup .wp-x{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;background:#e91e63;color:#fff}
+#welcomePopup .wp-body{color:#efe4c6!important;padding:4px 16px 18px}
+#welcomePopup .wp-body *{color:inherit}
+#welcomePopup .wp-body a:not(.f24-row){color:#8ec5ff!important}
+#welcomePopup .wp-text{margin:2px 0 10px;font-size:.9rem}
+.f24-offer{background:rgba(255,255,255,.06);border:1px solid rgba(255,217,120,.28);border-radius:18px;padding:12px}
+.f24-offer .of-h{font-weight:800;color:#ffd978!important;margin-bottom:8px}
+.f24-prog .pt{display:flex;justify-content:space-between;font-size:.76rem;opacity:.9;margin-bottom:5px}
+.f24-prog .pb{height:8px;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden}
+.f24-prog .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,#facc15);transition:width .5s}
+.f24-rows{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+a.f24-row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:9px 10px;text-decoration:none;color:#fff!important}
+a.f24-row .ic{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}
+a.f24-row .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+a.f24-row .tx b{font-size:.88rem;color:#fff!important}
+a.f24-row .tx small{font-size:.72rem;color:#d9ccaa!important}
+a.f24-row .go{background:#16a34a;color:#fff!important;border-radius:30px;padding:5px 12px;font-size:.78rem;font-weight:700;white-space:nowrap}
+a.f24-row.wait .go{background:#b7791f}
+a.f24-row.done{background:rgba(22,163,74,.18);border-color:rgba(74,222,128,.5)}
+a.f24-row.done .go{background:transparent;color:#86efac!important}
+.f24-offer .of-n{font-size:.72rem;opacity:.75;margin-top:8px;text-align:center}
+/* সাইড-মেনুর মডাল → আলাদা পূর্ণ পেজ */
+body.f24-sub{overflow:hidden}
+.modal-overlay.f24-pagelike{position:fixed!important;inset:0;z-index:3000;background:#f3f5fb;display:block!important;overflow-y:auto;padding:0!important;align-items:initial}
+body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
+.modal-overlay.f24-pagelike:not(.active){display:none!important}
+.modal-overlay.f24-pagelike>.modal-content,.modal-overlay.f24-pagelike>div:not(.f24-pbar){max-width:760px!important;width:100%!important;margin:0 auto!important;border-radius:0!important;box-shadow:none!important;max-height:none!important;min-height:calc(100% - 52px);animation:none!important;transform:none!important;box-sizing:border-box}
+.f24-pbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;background:linear-gradient(120deg,#17130a,#3a2285 70%,#80602a);color:#fff;font-weight:800}
+.f24-pbar button{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:1.1rem}
+.modal-overlay.f24-pagelike .modal-close{display:none!important}
+</style>
+<style id="f24-tut-v5">
+.f24-tut-choice.active{background:#6a2fd0!important;border-color:#ffc329!important;box-shadow:0 0 0 2px #ffc32955}
+#f24-tutorial-modal .f24-tut-video{position:relative;margin:2px 0 12px}
+#f24-tutorial-modal .f24-tut-video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
+#f24-tutorial-modal #f24-tut-content{background:transparent;padding:0}
+#f24-tutorial-modal .f24-tut-h{font-size:1.1rem;font-weight:800;margin:6px 0}
+#f24-tutorial-modal .f24-tut-d{opacity:.92;line-height:1.7}
+#f24-tutorial-modal .f24-tut-steps{padding-left:1.2rem;line-height:1.8}
+#f24-tutorial-modal .f24-tut-choice{margin:8px 0}
+</style>
 </head>
 <body>
 <div id="langBar"><i class="fas fa-language lb-ico"></i><select id="langSelect" aria-label="Language" onchange="setSiteLang(this.value)"><option value="en">🌐 English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="id">Indonesia</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh-CN">中文</option><option value="ne">नेपाली</option><option value="ta">தமிழ்</option><option value="vi">Tiếng Việt</option></select></div><div id="google_translate_element" style="display:none"></div>
@@ -6004,17 +6050,21 @@ window.openLevelUp=async function(){
  const href=u=>{u=String(u).replace(/[.,;)]+$/,'');return /^https?:\/\//i.test(u)?u:'https://'+u;};
  const linkify=t=>esc(t).replace(/((?:https?:\/\/)?(?:[\w-]+\.)+(?:com|me|bd|net|org|io|be|html|app|co)(?:\/[^\s<]*)?)/gi,m=>`<a href="${href(m)}" target="_blank" rel="noopener noreferrer">${m}</a>`).replace(/\n/g,'<br>');
  window.f24Follow=function(el){
-  const rw=Number(el.dataset.rw)||0,id=el.dataset.fid;
-  if(!rw||!id||el.dataset.busy||el.classList.contains('done')||typeof currentUserKey==='undefined'||!currentUserKey)return;
-  el.dataset.busy='1';try{showToast('লিংকটি ফলো করে ফিরে আসুন — কিছুক্ষণের মধ্যে রিওয়ার্ড যোগ হবে');}catch(e){}
+  const rw=Number(el.dataset.rw)||0,id=el.dataset.fid,go=el.querySelector('.go');
+  const refresh=()=>{const rows=[...document.querySelectorAll('#welcomePopup a.f24-row')];const d=rows.filter(r=>r.classList.contains('done'));
+   const e=d.reduce((a,r)=>a+(Number(r.dataset.rw)||0),0);const n=(x)=>document.getElementById(x);
+   if(n('fpDone'))n('fpDone').textContent=d.length;if(n('fpEarn'))n('fpEarn').textContent=Math.round(e*100)/100;if(n('fpBar'))n('fpBar').style.width=(rows.length?Math.round(d.length/rows.length*100):0)+'%';};
+  if(!id||el.dataset.busy||el.classList.contains('done')||typeof currentUserKey==='undefined'||!currentUserKey)return;
+  el.dataset.busy='1';el.classList.add('wait');let left=12;
+  const tick=setInterval(()=>{left--;if(go)go.textContent='⏳ '+left+'s';if(left<=0)clearInterval(tick);},1000);if(go)go.textContent='⏳ 12s';
   setTimeout(async()=>{try{
-   const cs=ref(db,`users/${currentUserKey}/followClaims/${id}`);
-   if(!(await get(cs)).exists()){
-    await update(ref(db,`users/${currentUserKey}`),{[`followClaims/${id}`]:{at:Date.now(),reward:rw},coins:increment(rw),followRewards:increment(rw)});
-    try{currentUser.coins=(Number(currentUser.coins)||0)+rw;showToast('🎉 ফলো রিওয়ার্ড +$'+rw);}catch(e){}
-   }
-   el.classList.add('done');el.querySelector('.rw')?.remove();if(!el.textContent.startsWith('✓'))el.insertAdjacentText('afterbegin','✓ ');
-  }catch(e){console.warn('follow reward',e);}delete el.dataset.busy;},12000);
+   if(rw>0){const cs=ref(db,`users/${currentUserKey}/followClaims/${id}`);
+    if(!(await get(cs)).exists()){
+     await update(ref(db,`users/${currentUserKey}`),{[`followClaims/${id}`]:{at:Date.now(),reward:rw},coins:increment(rw),followRewards:increment(rw)});
+     try{currentUser.coins=(Number(currentUser.coins)||0)+rw;showToast('🎉 ফলো রিওয়ার্ড +$'+rw);}catch(e){}
+    }}
+   el.classList.remove('wait');el.classList.add('done');if(go)go.textContent='✓ Done';refresh();
+  }catch(e){console.warn('follow reward',e);el.classList.remove('wait');if(go)go.textContent='Retry';}delete el.dataset.busy;},12000);
  };
  window.closeWelcomePopup=function(skip){const e=document.getElementById('welcomePopup');if(e)e.remove();if(skip){try{localStorage.setItem('f24_welcome_skip',new Date().toDateString());}catch(x){}}};
  window.showWelcomePopup=async function(){
@@ -6026,12 +6076,17 @@ window.openLevelUp=async function(){
    const links=Array.isArray(c.links)?c.links:Object.values(c.links||{});
    let claims={};try{if(typeof currentUserKey!=='undefined'&&currentUserKey)claims=(await get(ref(db,`users/${currentUserKey}/followClaims`))).val()||{};}catch(e){}
     const fid=(l,i)=>(String(l.label||'link').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,28)||'l')+'_'+i;
-    const chips=links.filter(l=>l&&l.url).map((l,i)=>{const id=fid(l,i),rw=Number(l.reward)||0,done=!!claims[id];
-     return `<a class="f24-follow${done?' done':''}" href="${href(l.url)}" target="_blank" rel="noopener noreferrer" data-fid="${id}" data-rw="${rw}" onclick="f24Follow(this)">${done?'✓ ':''}${esc(l.label||l.url)}${rw>0&&!done?`<span class="rw">+$${rw}</span>`:''}</a>`;}).join('');
+    const IC={instagram:['fa-brands fa-instagram','#e1306c'],facebook:['fa-brands fa-facebook','#1877f2'],telegram:['fa-brands fa-telegram','#229ed9'],'t.me':['fa-brands fa-telegram','#229ed9'],youtube:['fa-brands fa-youtube','#ff0000'],tiktok:['fa-brands fa-tiktok','#111'],whatsapp:['fa-brands fa-whatsapp','#25d366'],twitter:['fa-brands fa-x-twitter','#111'],'x.com':['fa-brands fa-x-twitter','#111'],linkedin:['fa-brands fa-linkedin','#0a66c2']};
+    const pick=l=>{const k=((l.label||'')+' '+(l.url||'')).toLowerCase();for(const n in IC)if(k.includes(n))return IC[n];return ['fa-solid fa-globe','#0b7bd8'];};
+    const valid=links.filter(l=>l&&l.url);
+    const fmtm=v=>String(Math.round(v*100)/100);
+    let doneN=0,earned=0,pot=0;
+    const chips=valid.map((l,i)=>{const id=fid(l,i),rw=Number(l.reward)||0,done=!!claims[id],ic=pick(l);pot+=rw;if(done){doneN++;earned+=Number((claims[id]||{}).reward)||rw;}
+     return `<a class="f24-row${done?' done':''}" href="${href(l.url)}" target="_blank" rel="noopener noreferrer" data-fid="${id}" data-rw="${rw}" onclick="f24Follow(this)"><span class="ic" style="color:${ic[1]}"><i class="${ic[0]}"></i></span><span class="tx"><b>Follow ${esc(l.label||l.url)}</b><small>${rw>0?'Earn $'+fmtm(rw)+' instantly':'Stay connected with F24 Boost'}</small></span><span class="go">${done?'✓ Done':(rw>0?'+$'+fmtm(rw):'Follow')}</span></a>`;}).join('');
+    const prog=valid.length?`<div class="f24-prog"><div class="pt"><span><b id="fpDone">${doneN}</b>/${valid.length} completed</span><span>Earned $<b id="fpEarn">${fmtm(earned)}</b> / $${fmtm(pot)}</span></div><div class="pb"><i id="fpBar" style="width:${valid.length?Math.round(doneN/valid.length*100):0}%"></i></div></div>`:'';
    const img=c.imageUrl&&/^(https:\/\/|data:image\/)/i.test(c.imageUrl)?`<img src="${esc(c.imageUrl)}" alt="" loading="lazy">`:'';
-   document.body.insertAdjacentHTML('beforeend',`<div id="welcomePopup" onclick="if(event.target===this)closeWelcomePopup()"><div class="wp-card"><div class="wp-head"><b>${esc(c.title||'স্বাগতম!')}</b><button class="wp-x" onclick="closeWelcomePopup()" aria-label="close">&times;</button></div>
-    <div class="wp-body">${img}<div>${linkify(c.body||'')}</div>${chips?`<div class="wp-chips">${chips}</div>`:''}</div>
-    <div class="wp-foot">${c.showSkip!==false?'<button class="wp-skip" onclick="closeWelcomePopup(true)">Skip for today</button>':''}<button class="wp-close" onclick="closeWelcomePopup()">close</button></div></div></div>`);
+   document.body.insertAdjacentHTML('beforeend',`<div id="welcomePopup" onclick="if(event.target===this)closeWelcomePopup(true)"><div class="wp-card"><button class="wp-x" onclick="closeWelcomePopup(true)" aria-label="close">&times;</button><div class="wp-head"><b>${esc(c.title||'স্বাগতম!')}</b></div>
+    <div class="wp-body">${img}<div class="wp-text">${linkify(c.body||'')}</div>${chips?`<div class="f24-offer"><div class="of-h">🎁 Follow &amp; Earn</div>${prog}<div class="f24-rows">${chips}</div><div class="of-n">লিংকে গিয়ে ফলো করে ফিরে আসুন — রিওয়ার্ড অটো যোগ হবে</div></div>`:''}</div></div></div>`);
   }catch(e){console.warn('welcome popup',e);}
  };
 })();
@@ -6427,7 +6482,7 @@ window.submitConvert=async function(){
   if(typeof baseBack==='function')window.f24Back=function(){internal=true;try{return baseBack.apply(this,arguments);}finally{internal=false;}};
   const follow=()=>{const sg=cur().split('/')[0];if(!sg||internal||typeof currentUserKey==='undefined')return;
    if((sg==='login'||sg==='register')&&!currentUserKey&&typeof goAuth==='function'){goAuth(sg);return;}
-   if(currentUserKey&&!/^(login|register|task|wallet|submissions|projects|referral|level)$/.test(sg)){internal=true;try{baseNav.call(window,pageOf(sg));}catch(e){}internal=false;}};
+   if(currentUserKey&&!/^(login|register|task|wallet|submissions|projects|referral|level|deposit|withdraw|convert|statement|faq|verify|leaderboard|premium)$/.test(sg)){internal=true;try{baseNav.call(window,pageOf(sg));}catch(e){}internal=false;}};
   window.addEventListener('hashchange',follow);
   let tries=0;const iv=setInterval(()=>{tries++;const sg=cur().split('/')[0];
    if(!sg||/^(login|register)$/.test(sg)){if(tries>2)clearInterval(iv);return;}
@@ -6447,6 +6502,72 @@ window.submitConvert=async function(){
    if(r==='granted'){f._ok=true;f.requestSubmit();f._ok=false;}
    else showToast('Please allow notifications to continue (browser menu → Site settings → Notifications → Allow).');
   },true);});
+})();
+
+// ===== v5: সাইড-মেনুর ডিপোজিট/উইথড্র ইত্যাদি এখন আলাদা পূর্ণ পেজ + আলাদা URL =====
+(function(){
+ const P=/^https?:$/.test(location.protocol);
+ const TITLE={deposit:'Deposit',withdraw:'Withdraw',convert:'Convert to Local Currency',wallet:'Wallet Statement',faq:'FAQ and Safety Tips',verify:'Verify ID',level:'Level Up',referral:'Refer & Earn',leaderboard:'Leaderboard',premium:'Premium',projects:'My Projects',submissions:'My Submissions'};
+ const FN={deposit:'openBuyCoins',withdraw:'openWithdraw',convert:'openConvertCoins',wallet:'openTransactionHistory',faq:'openInfo',verify:'openVerify',level:'openLevelUp',referral:'openReferral',leaderboard:'openLeaderboard',premium:'openPremiumPurchase',projects:'openMyProjects',submissions:'openMySubmissions'};
+ const ALIAS={statement:'wallet'};
+ const NEWONLY=['deposit','withdraw','convert','faq','verify','leaderboard','premium'];
+ const cur=()=>(P?location.pathname.replace(/^\/|\/$/g,''):location.hash.replace(/^#\/?/,'')).split('/')[0];
+ const urlOf=sg=>P?('/'+sg):('#/'+sg);
+ let fromUrl=false,watchUntil=0,prevSlug='dashboard';
+ const decorate=(el,sg)=>{if(el.dataset.f24p)return;el.dataset.f24p=sg;el.classList.add('f24-pagelike');document.body.classList.add('f24-sub');
+  const bar=document.createElement('div');bar.className='f24-pbar';bar.innerHTML='<button type="button" aria-label="back">&#8592;</button><span></span>';bar.lastChild.textContent=TITLE[sg]||'';
+  bar.firstChild.onclick=()=>window.f24PageBack();el.insertBefore(bar,el.firstChild);el.scrollTop=0;};
+ const obs=new MutationObserver(()=>{if(Date.now()>watchUntil)return;const sg=window._f24Slug;if(!sg)return;
+  document.querySelectorAll('.modal-overlay.active:not([data-f24p])').forEach(el=>{if(el.id==='notifModal'||el.closest('#welcomePopup'))return;decorate(el,sg);});});
+ obs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ const closePages=()=>{document.querySelectorAll('.f24-pagelike').forEach(e=>{const x=e.querySelector('.modal-close');try{if(x)x.click();else e.classList.remove('active');}catch(_){}e.remove();});document.body.classList.remove('f24-sub');window._f24Slug=null;};
+ window.f24PageBack=function(){if(history.state&&history.state.f24p){history.back();}else{closePages();try{history.replaceState(null,'',urlOf(prevSlug));}catch(e){}}};
+ function wrap(sg){const name=FN[sg],fn=window[name];if(typeof fn!=='function'||fn.__f24)return;
+  const w=function(){document.querySelectorAll('.f24-pagelike').forEach(e=>e.remove());
+   if(cur()!==sg){prevSlug=FN[cur()]?prevSlug:(cur()||'dashboard');try{history.pushState({f24p:sg},'',urlOf(sg));}catch(e){}}
+   window._f24Slug=sg;watchUntil=Date.now()+5000;
+   const r=fn.apply(this,arguments);setTimeout(()=>{document.querySelectorAll('.modal-overlay.active:not([data-f24p])').forEach(el=>{if(el.id!=='notifModal')decorate(el,sg);});},60);return r;};
+  w.__f24=1;window[name]=w;}
+ const install=()=>Object.keys(FN).forEach(wrap);
+ setTimeout(install,2500);setTimeout(install,6000);setTimeout(install,12000);
+ // বন্ধ হলে URL ঠিক করা
+ setInterval(()=>{if(!document.body.classList.contains('f24-sub'))return;
+  if(!document.querySelector('.f24-pagelike.active')){document.body.classList.remove('f24-sub');window._f24Slug=null;document.querySelectorAll('.f24-pagelike').forEach(e=>e.remove());
+   if(FN[cur()]){if(history.state&&history.state.f24p){try{history.back();}catch(e){}}else{try{history.replaceState(null,'',urlOf(prevSlug));}catch(e){}}}}},350);
+ // ব্রাউজার Back/Forward
+ const onNav=()=>{let sg=cur();sg=ALIAS[sg]||sg;
+  if(!FN[sg]){closePages();return;}
+  const shown=document.querySelector('.f24-pagelike.active');if(shown&&shown.dataset.f24p===sg)return;if(shown)closePages();
+  if(typeof currentUserKey!=='undefined'&&currentUserKey){fromUrl=true;try{window[FN[sg]]();}catch(e){}fromUrl=false;}};
+ window.addEventListener('popstate',onNav);window.addEventListener('hashchange',onNav);
+ // সরাসরি লিংক খুললে (লগইন থাকলে সেই পেজ, না থাকলে লগইন/রেজিস্টার)
+ let tries=0;const iv=setInterval(()=>{tries++;let sg=cur();sg=ALIAS[sg]||sg;if(!NEWONLY.includes(sg)){if(tries>4)clearInterval(iv);return;}
+  if(typeof currentUserKey!=='undefined'&&currentUserKey&&typeof window[FN[sg]]==='function'&&window[FN[sg]].__f24){clearInterval(iv);setTimeout(()=>{if(!document.querySelector('.f24-pagelike.active'))window[FN[sg]]();},400);return;}
+  if(tries>=24){clearInterval(iv);}},500);
+})();
+
+
+// ===== v5: অ্যাডমিনের "ফিচার অন/অফ" সাইটে কার্যকর =====
+(function(){
+ let F={};
+ const OPEN={deposit:'openBuyCoins',convert:'openConvertCoins',verify:'openVerify',leaderboard:'openLeaderboard',premium:'openPremiumPurchase'};
+ const NAV={create:'createProject',community:'community',recharge:'recharge',learning:'learning'};
+ const off=(k)=>F[k]===false;
+ const say=()=>{try{showToast('এই ফিচারটি এখন বন্ধ আছে');}catch(e){}};
+ function menu(){document.querySelectorAll('.menu-item,.quick-actions a,.quick-actions button,[data-feat]').forEach(el=>{const oc=el.getAttribute('onclick')||'';let hide=false;
+   for(const k in OPEN)if(off(k)&&oc.includes(OPEN[k]+'('))hide=true;
+   for(const p in NAV)if(off(NAV[p])&&oc.includes("navigateTo('"+p+"')"))hide=true;
+   if(el.classList.contains('menu-item')||el.hasAttribute('data-feat'))el.style.display=hide?'none':'';});}
+ function overlay(){let o=document.getElementById('f24Maint');
+  if(F.maintenance===true){if(!o){document.body.insertAdjacentHTML('beforeend','<div id="f24Maint" style="position:fixed;inset:0;z-index:2147483000;background:#0b0b12;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px"><div><div style="font-size:3rem">🛠️</div><h3 style="font-weight:800">রক্ষণাবেক্ষণ চলছে</h3><p style="opacity:.8">কিছুক্ষণ পর আবার চেষ্টা করুন। ধন্যবাদ!</p></div></div>');}}
+  else if(o)o.remove();}
+ onValue(ref(db,'settings/features'),s=>{F=s.val()||{};menu();overlay();});
+ setInterval(menu,2500);
+ function wrapAll(){
+  for(const k in OPEN){const n=OPEN[k],fn=window[n];if(typeof fn!=='function'||fn.__f24b)continue;const w=function(){if(off(k)){say();return;}return fn.apply(this,arguments);};w.__f24b=1;Object.keys(fn).forEach(x=>{w[x]=fn[x];});w.__f24=fn.__f24;window[n]=w;}
+  const nv=window.navigateTo;if(typeof nv==='function'&&!nv.__f24b){const w=function(pg){if(NAV[pg]&&off(NAV[pg])){say();return;}return nv.apply(this,arguments);};w.__f24b=1;window.navigateTo=w;}
+  const ga=window.goAuth;if(typeof ga==='function'&&!ga.__f24b){const w=function(m){if(m==='register'&&off('registrations')){say();return;}return ga.apply(this,arguments);};w.__f24b=1;window.goAuth=w;}}
+ setTimeout(wrapAll,3500);setTimeout(wrapAll,8000);setTimeout(wrapAll,15000);
 })();
 
 // ===== logo fallback (works even if /assets is missing, e.g. file opened from phone storage) =====
@@ -6570,9 +6691,7 @@ window.f24Network=async function(){
   <button class="f24-tut-choice" data-f24-role="worker">👷 আমি কাজ করতে চাই <small style="display:block;font-weight:400">Worker / Freelancer</small></button>
   <button class="f24-tut-choice" data-f24-role="buyer">📋 আমি কাজ দিতে চাই <small style="display:block;font-weight:400">Buyer / Client</small></button>
   <div id="f24-tut-content" hidden></div>
-  <button id="f24-tut-back" type="button" hidden style="margin-top:12px;background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:9px 16px">পেছনে যান</button>
-  <button id="f24-tut-continue" type="button" style="margin-top:12px;background:#ffbd22;color:#24133f;border:0;border-radius:12px;padding:12px 20px;font-weight:800">চালিয়ে যান</button>
- </div>
+  </div>
 </div>
 <script type="module" id="f24-onboarding-live-script">
 import { getApps, initializeApp } from "firebase/app";
@@ -6590,21 +6709,33 @@ onValue(ref(db,"publicStats"),snap=>{_ps=snap.val();_merge();});
 onValue(ref(db,"stats/totals"),snap=>{_tot=snap.val();_merge();});
 const updateWelcomeCta=()=>{let logged=false;try{logged=!!JSON.parse(localStorage.getItem("f24_user")||"null")?.key}catch(e){};if(logged){document.querySelectorAll("a,button").forEach(el=>{if(el.textContent.trim()==="আয় শুরু করুন"||el.textContent.trim()==="শুরু করুন")el.textContent="চালিয়ে যান"})}};
 updateWelcomeCta();window.addEventListener("storage",updateWelcomeCta);setInterval(updateWelcomeCta,2500);
-const modal=document.getElementById("f24-tutorial-modal"),content=document.getElementById("f24-tut-content"),back=document.getElementById("f24-tut-back");
+const modal=document.getElementById("f24-tutorial-modal"),content=document.getElementById("f24-tut-content");
 let chosen=null, tutorials={};
-onValue(ref(db,"settings/tutorials"),snap=>{tutorials=snap.val()||{};});
+const escH=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function embedOf(x){x=String(x||"").trim();if(!x)return "";let m;
+ if(/^https:\/\/(www\.youtube\.com\/embed\/|www\.youtube-nocookie\.com\/embed\/|player\.vimeo\.com\/video\/)[\w\-\/?=&%.]+$/.test(x))return x;
+ if(m=x.match(/^https?:\/\/(?:www\.|m\.)?youtube\.com\/watch\?(?:[^#]*&)?v=([\w-]{6,20})/))return "https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0";
+ if(m=x.match(/^https?:\/\/youtu\.be\/([\w-]{6,20})/))return "https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0";
+ if(m=x.match(/^https?:\/\/(?:www\.)?youtube\.com\/(?:shorts|live)\/([\w-]{6,20})/))return "https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0";
+ if(m=x.match(/^https?:\/\/(?:www\.)?vimeo\.com\/(\d+)/))return "https://player.vimeo.com/video/"+m[1];
+ return "";}
 function showTut(role){
- chosen=role;const d=tutorials[role]||{};const title=role==="worker"?"আমি কাজ করতে চাই — Worker":"আমি কাজ দিতে চাই — Buyer";
- document.getElementById("f24-tut-title").textContent=title;
- let html=d.description?`<p>${String(d.description).replace(/[<>]/g,"")}</p>`:"<p>এই বিভাগের টিউটোরিয়াল অ্যাডমিন এখনো প্রকাশ করেননি।</p>";
- if(d.videoUrl && /^https:\/\/(www.youtube.com\/embed\/|www.youtube-nocookie.com\/embed\/|player.vimeo.com\/video\/)/.test(d.videoUrl)) html+=`<iframe src="${d.videoUrl}" title="F24 Boost tutorial" allowfullscreen loading="lazy"></iframe>`;
- if(Array.isArray(d.steps))html+="<ol>"+d.steps.map(x=>"<li>"+String(x).replace(/[<>]/g,"")+"</li>").join("")+"</ol>";
- content.innerHTML=html;content.hidden=false;back.hidden=false;
+ chosen=role;const d=tutorials[role]||{};
+ document.querySelectorAll("[data-f24-role]").forEach(b=>b.classList.toggle("active",b.dataset.f24Role===role));
+ document.getElementById("f24-tut-title").textContent=role==="worker"?"আমি কাজ করতে চাই — Worker":"আমি কাজ দিতে চাই — Buyer";
+ const vid=embedOf(d.videoUrl);let html="";
+ if(vid)html+='<div class="f24-tut-video"><iframe src="'+vid+'" title="F24 Boost tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+ if(d.title)html+='<h3 class="f24-tut-h">'+escH(d.title)+'</h3>';
+ if(d.description)html+='<p class="f24-tut-d">'+escH(d.description).replace(/\n/g,"<br>")+'</p>';
+ if(Array.isArray(d.steps)&&d.steps.length)html+='<ol class="f24-tut-steps">'+d.steps.map(x=>"<li>"+escH(x)+"</li>").join("")+"</ol>";
+ if(!html)html="<p>এই বিভাগের টিউটোরিয়াল অ্যাডমিন এখনো প্রকাশ করেননি।</p>";
+ content.innerHTML=html;content.hidden=false;
 }
+onValue(ref(db,"settings/tutorials"),snap=>{tutorials=snap.val()||{};if(chosen&&modal.classList.contains("open"))showTut(chosen);},e=>{console.warn("tutorials read denied",e);});
 document.querySelectorAll("[data-f24-role]").forEach(b=>b.addEventListener("click",()=>showTut(b.dataset.f24Role)));
-back.addEventListener("click",()=>{chosen=null;content.hidden=true;back.hidden=true;document.getElementById("f24-tut-title").textContent="F24 Boost-এ স্বাগতম";});
-document.getElementById("f24-tut-close").addEventListener("click",()=>modal.classList.remove("open"));
-document.getElementById("f24-tut-continue").addEventListener("click",()=>{modal.classList.remove("open");try{if(chosen)localStorage.setItem("f24_onboarding_role",chosen);localStorage.setItem("f24_onboarded","true")}catch(e){}});
+const closeTut=()=>{modal.classList.remove("open");const v=content.querySelector("iframe");if(v)v.src=v.src.replace(/autoplay=1/,"");content.innerHTML="";content.hidden=true;try{if(chosen)localStorage.setItem("f24_onboarding_role",chosen);localStorage.setItem("f24_onboarded","true")}catch(e){}};
+document.getElementById("f24-tut-close").addEventListener("click",closeTut);
+modal.addEventListener("click",e=>{if(e.target===modal)closeTut();});
 try{
  const saved=JSON.parse(localStorage.getItem("f24_user")||"null");
  if(saved?.key && localStorage.getItem("f24_onboarded")!=="true") setTimeout(()=>modal.classList.add("open"),900);
