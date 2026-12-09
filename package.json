@@ -1,8 +1,7 @@
 {
   "name": "f24boost",
   "private": true,
-  "engines": { "node": "20.x" },
+  "engines": { "node": "26.x" },
   "dependencies": {
     "firebase-admin": "^12.7.0"
   }
-}
