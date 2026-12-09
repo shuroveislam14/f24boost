@@ -6231,10 +6231,16 @@ window.F24_LOGO='/assets/f24-mark.png';
   return o.apply(this,arguments);};}
  ['openProjectDetails','openWithdraw','submitWithdrawRequest'].forEach(vGate);
  // 3) background push token (works on https hosting such as Vercel)
- const VAPID_KEY=(window.F24_CONFIG&&F24_CONFIG.vapidKey)||'PASTE_YOUR_VAPID_PUBLIC_KEY_HERE';window.F24_VAPID=VAPID_KEY;
+ let VAPID_KEY=(window.F24_CONFIG&&F24_CONFIG.vapidKey)||'PASTE_YOUR_VAPID_PUBLIC_KEY_HERE';window.F24_VAPID=VAPID_KEY;
+ // admin panel -> "ফিচার অন/অফ" -> Push কনফিগ saves these two public values in settings/pushConfig
+ window.f24LoadPushCfg=async function(){try{const c=(await get(ref(db,'settings/pushConfig'))).val()||{};
+  if(c.vapidKey&&String(c.vapidKey).trim().length>40){VAPID_KEY=String(c.vapidKey).trim();window.F24_VAPID=VAPID_KEY;}
+  if(c.telegramBot){window.F24_CONFIG=window.F24_CONFIG||{};window.F24_CONFIG.telegramBot=String(c.telegramBot).replace(/^@/,'').trim();}}catch(e){}};
+ window._pushCfgP=window.f24LoadPushCfg();
  async function regPush(){try{
   if(!currentUserKey||Notification.permission!=='granted'||location.protocol!=='https:'||!('serviceWorker' in navigator))return;
   update(ref(db,`users/${currentUserKey}`),{lastActive:Date.now(),lastActiveAt:Date.now()});
+  await window._pushCfgP;
   if(VAPID_KEY.startsWith('PASTE'))return;
   const reg=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;
   const {getApps}=await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js');
@@ -6254,7 +6260,10 @@ window.f24Notify=async function(title,body,tag,image,link){
   try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.showNotification(title,o);return;}}catch(e){}
   try{const x=new Notification(title,o);x.onclick=()=>{window.focus();if(link)location.hash=link.replace(/^#/,'');x.close();};}catch(e){}
 };
-try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.go){const h=String(e.data.go).split('#')[1];if(h){location.hash='';setTimeout(()=>{location.hash=h;},30);}}});}catch(e){}
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(!(e.data&&e.data.go))return;try{const u=new URL(String(e.data.go),location.origin);
+  if(u.origin!==location.origin)return;
+  if(u.hash&&u.hash.length>1){const h=u.hash.slice(1);location.hash='';setTimeout(()=>{location.hash=h;},30);}
+  else if(u.pathname.replace(/\/$/,'')!==location.pathname.replace(/\/$/,'')){location.href=u.href;}}catch(x){}});}catch(e){}
 
 // deep links: #task/ID  #wallet  #submissions  #projects  #referral  #level  #tasks
 (function(){let pending=null;
@@ -6307,6 +6316,7 @@ window.submitConvert=async function(){
  },true);
  window.f24SaveTokenFor=async function(key){try{
   if(!key||Notification.permission!=='granted'||location.protocol!=='https:'||!('serviceWorker' in navigator))return;
+  try{await window._pushCfgP;}catch(e){}
   const VAPID=window.F24_VAPID||'';if(!VAPID||VAPID.startsWith('PASTE'))return;
   const reg=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;
   const {getApps}=await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js');const {getMessaging,getToken}=await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging.js');
@@ -6623,7 +6633,7 @@ window.submitConvert=async function(){
 // ===== Telegram Mini App support (+ mandatory bot-message permission) =====
 (function(){
  const TG=window.Telegram&&Telegram.WebApp;if(!TG||!TG.initData)return;
- const TG_BOT=(window.F24_CONFIG&&F24_CONFIG.telegramBot)||'YOUR_BOT_USERNAME';
+ const tgBot=()=>{const b=window.F24_CONFIG&&F24_CONFIG.telegramBot;return(b&&!/^YOUR_/.test(b))?b:'YOUR_BOT_USERNAME';};
  document.documentElement.classList.add('in-telegram');
  try{TG.ready();TG.expand();TG.setHeaderColor&&TG.setHeaderColor('#17130a');TG.setBackgroundColor&&TG.setBackgroundColor('#0b0b12');}catch(e){}
  const tu=(TG.initDataUnsafe||{}).user||{};
@@ -6640,7 +6650,7 @@ window.submitConvert=async function(){
  window.tgAllow=function(){
   const done=()=>{try{localStorage.setItem('f24_tg_ok_'+currentUserKey,'1');}catch(e){}update(ref(db,`users/${currentUserKey}`),{telegramId:tu.id||null,tgName:tu.username||'',tgAllowed:true}).catch(()=>{});document.getElementById('tgGate')?.remove();try{showToast('Notifications enabled ✅');}catch(e){}};
   if(TG.requestWriteAccess){TG.requestWriteAccess(a=>{if(a)done();else document.getElementById('tgHelp').textContent='Please tap Allow. If it does not appear, open the bot chat, press Start, then try again.';});}
-  else{document.getElementById('tgHelp').innerHTML='Open <a href="https://t.me/'+TG_BOT+'" style="color:#f4d58a">@'+TG_BOT+'</a>, press Start, then come back and tap Allow.';TG.openTelegramLink&&TG.openTelegramLink('https://t.me/'+TG_BOT);setTimeout(done,2500);}
+  else{document.getElementById('tgHelp').innerHTML='Open <a href="https://t.me/'+tgBot()+'" style="color:#f4d58a">@'+tgBot()+'</a>, press Start, then come back and tap Allow.';TG.openTelegramLink&&TG.openTelegramLink('https://t.me/'+tgBot());setTimeout(done,2500);}
  };
  setInterval(()=>{gate();try{if(currentUserKey&&!window._tgLoggedOut&&TG.CloudStorage&&window._tgSavedKey!==currentUserKey){window._tgSavedKey=currentUserKey;TG.CloudStorage.setItem('f24s',currentUserKey);}}catch(e){}},1500);
 })();
