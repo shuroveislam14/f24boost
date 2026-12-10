@@ -1568,15 +1568,6 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
         </div>
     </div>
 
-    <!-- Participants Modal -->
-    <div class="modal-overlay" id="participantsModal">
-        <div class="modal-content" style="max-width:550px;max-height:90vh;overflow-y:auto;">
-            <button class="modal-close" onclick="closeModal('participantsModal')">&#215;</button>
-            <h5 class="fw-bold mb-3"><i class="fas fa-users me-2 text-primary"></i>Participants</h5>
-            <div id="participantsContent"><p class="text-muted">Loading...</p></div>
-        </div>
-    </div>
-
     <!-- Ticket Modal -->
     <div class="modal-overlay" id="ticketModal">
         <div class="modal-content" style="max-width:500px;max-height:90vh;overflow-y:auto;">
@@ -4107,7 +4098,8 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
                     [`participantsList/${currentUserKey}`]: 'pending'
                 });
                 await update(ref(db, `users/${currentUserKey}`), {
-                    pendingCoins: (currentUser.pendingCoins || 0) + totalReward
+                    pendingCoins: (currentUser.pendingCoins || 0) + totalReward,
+                    [`doneProjects/${selectedProjectId}`]: Date.now()
                 });
                 const notifPromises = [];
                 if (project.creatorId) {
@@ -4192,7 +4184,7 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
                 container.innerHTML = `<div class="empty-state py-4"><div class="empty-state-icon"><i class="fas fa-folder-open"></i></div><div class="empty-state-title">No Project Found</div><div class="empty-state-sub">আপনি এখনো কোনো প্রকল্প তৈরি করেননি</div><button class="btn btn-primary btn-sm rounded-pill mt-3" onclick="navigateTo('create')">+ Create Project</button></div>`;
                 return;
             }
-            get(submissionsRef).then(snap => {
+            Promise.resolve({ val: () => ({}) }).then(snap => {
                 const allSubmissions = snap.val() || {};
                 let html = `<div class="project-stat-grid"><div class="project-stat-card"><div class="num">${projects.length}</div><div class="label">Total Projects</div></div><div class="project-stat-card"><div class="num">${projects.filter(p => p.status === 'live').length}</div><div class="label">Live</div></div><div class="project-stat-card"><div class="num">${projects.filter(p => p.status === 'pending').length}</div><div class="label">Pending</div></div><div class="project-stat-card"><div class="num">${projects.filter(p => p.status === 'completed').length}</div><div class="label">Completed</div></div></div>`;
                 projects.forEach(p => {
@@ -4203,7 +4195,7 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
                     const rejectedCount = projectSubmissions.filter(([k, s]) => s.status === 'rejected').length;
                     const totalSubmissions = projectSubmissions.length;
                     const progress = p.participants > 0 ? Math.round((p.completed || 0) / p.participants * 100) : 0;
-                    html += `<div class="my-project-card" onclick="openProjectDetails('${p.id}')"><div class="d-flex gap-2"><div class="project-mini-thumb">${p.thumbnail ? `<img src="${p.thumbnail}" loading="lazy" />` : `<i class="fas fa-image" style="display:flex;align-items:center;justify-content:center;height:100%;width:100%;color:#8a9aa8;"></i>`}</div><div class="flex-1" style="min-width:0;"><div class="d-flex justify-content-between align-items-start"><strong style="font-size:0.9rem;">${p.title || 'Project'}</strong><span class="badge ${statusColor}" style="font-size:.72rem;">${p.status || '—'}</span></div><div class="small text-muted">${p.platform || '—'} · ${p.taskNames || '—'}</div><div class="d-flex gap-2 small flex-wrap"><span>👥 ${p.completed || 0}/${p.participants || 0}</span><span>${f24Fmt(f24EffReward(p))}</span><span>📸 ${p.screenshotRequired || 1}টি</span></div><div class="d-flex gap-2 small flex-wrap mt-1"><span class="badge bg-success">✅ ${approvedCount}</span><span class="badge bg-warning text-dark">⏳ ${pendingCount}</span><span class="badge bg-danger">❌ ${rejectedCount}</span><span class="badge bg-secondary">📥 ${totalSubmissions}</span></div><div class="progress-bar mt-1"><div class="fill" style="width:${progress}%"></div></div><div class="d-flex justify-content-between align-items-center mt-1"><span class="small text-muted">${progress}% Complete</span><button class="view-participants-btn" onclick="event.stopPropagation(); viewParticipants('${p.id}')"><i class="fas fa-users me-1"></i>View Participants</button></div></div></div></div>`;
+                    html += `<div class="my-project-card" onclick="openProjectDetails('${p.id}')"><div class="d-flex gap-2"><div class="project-mini-thumb">${p.thumbnail ? `<img src="${p.thumbnail}" loading="lazy" />` : `<i class="fas fa-image" style="display:flex;align-items:center;justify-content:center;height:100%;width:100%;color:#8a9aa8;"></i>`}</div><div class="flex-1" style="min-width:0;"><div class="d-flex justify-content-between align-items-start"><strong style="font-size:0.9rem;">${p.title || 'Project'}</strong><span class="badge ${statusColor}" style="font-size:.72rem;">${p.status || '—'}</span></div><div class="small text-muted">${p.platform || '—'} · ${p.taskNames || '—'}</div><div class="d-flex gap-2 small flex-wrap"><span>👥 ${p.completed || 0}/${p.participants || 0}</span><span>${f24Fmt(f24EffReward(p))}</span><span>📸 ${p.screenshotRequired || 1}টি</span></div><div class="progress-bar mt-1"><div class="fill" style="width:${progress}%"></div></div><div class="d-flex justify-content-between align-items-center mt-1"><span class="small text-muted">${progress}% Complete</span></div></div></div></div>`;
                 });
                 container.innerHTML = html;
             }).catch(error => {
@@ -4212,7 +4204,7 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
                 projects.forEach(p => {
                     const statusColor = p.status === 'live' ? 'bg-success' : p.status === 'pending' ? 'bg-warning text-dark' : 'bg-danger';
                     const progress = p.participants > 0 ? Math.round((p.completed || 0) / p.participants * 100) : 0;
-                    html += `<div class="my-project-card" onclick="openProjectDetails('${p.id}')"><div class="d-flex gap-2"><div class="project-mini-thumb">${p.thumbnail ? `<img src="${p.thumbnail}" loading="lazy" />` : `<i class="fas fa-image" style="display:flex;align-items:center;justify-content:center;height:100%;width:100%;color:#8a9aa8;"></i>`}</div><div class="flex-1" style="min-width:0;"><div class="d-flex justify-content-between align-items-start"><strong style="font-size:0.9rem;">${p.title || 'Project'}</strong><span class="badge ${statusColor}" style="font-size:.72rem;">${p.status || '—'}</span></div><div class="small text-muted">${p.platform || '—'} · ${p.taskNames || '—'}</div><div class="d-flex gap-2 small flex-wrap"><span>👥 ${p.completed || 0}/${p.participants || 0}</span><span>${f24Fmt(f24EffReward(p))}</span><span>📸 ${p.screenshotRequired || 1}টি</span></div><div class="progress-bar mt-1"><div class="fill" style="width:${progress}%"></div></div><div class="d-flex justify-content-between align-items-center mt-1"><span class="small text-muted">${progress}% Complete</span><button class="view-participants-btn" onclick="event.stopPropagation(); viewParticipants('${p.id}')"><i class="fas fa-users me-1"></i>View Participants</button></div></div></div></div>`;
+                    html += `<div class="my-project-card" onclick="openProjectDetails('${p.id}')"><div class="d-flex gap-2"><div class="project-mini-thumb">${p.thumbnail ? `<img src="${p.thumbnail}" loading="lazy" />` : `<i class="fas fa-image" style="display:flex;align-items:center;justify-content:center;height:100%;width:100%;color:#8a9aa8;"></i>`}</div><div class="flex-1" style="min-width:0;"><div class="d-flex justify-content-between align-items-start"><strong style="font-size:0.9rem;">${p.title || 'Project'}</strong><span class="badge ${statusColor}" style="font-size:.72rem;">${p.status || '—'}</span></div><div class="small text-muted">${p.platform || '—'} · ${p.taskNames || '—'}</div><div class="d-flex gap-2 small flex-wrap"><span>👥 ${p.completed || 0}/${p.participants || 0}</span><span>${f24Fmt(f24EffReward(p))}</span><span>📸 ${p.screenshotRequired || 1}টি</span></div><div class="progress-bar mt-1"><div class="fill" style="width:${progress}%"></div></div><div class="d-flex justify-content-between align-items-center mt-1"><span class="small text-muted">${progress}% Complete</span></div></div></div></div>`;
                 });
                 container.innerHTML = html;
             });
@@ -4272,7 +4264,7 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
                 projectSubmissions.forEach(s => {
                     const isCreator = s.projectCreatorId === currentUserKey;
                     const canApprove = isCreator && s.status === 'pending';
-                    html += `<div class="submission-participant-card" id="participant_${s.id}"><div class="submission-header" onclick="toggleSubmissionDetails('${s.id}')"><div class="user-info"><div class="submission-user-avatar">${s.userAvatar ? `<img src="${s.userAvatar}" loading="lazy" />` : `<i class="fas fa-user-circle"></i>`}</div><div><div class="name">${s.userName || '—'}</div><div class="username">@${s.userUsername || ''} · ${new Date(s.submittedAt).toLocaleString()}</div></div></div><div><span class="submission-status-badge ${s.status}">${s.status}</span><span class="submission-details-toggle ms-2"><i class="fas fa-chevron-down"></i></span></div></div><div class="submission-details" id="details_${s.id}"><div class="submission-meta">${f24Fmt(s.totalReward)} · 📸 ${s.screenshotCount || 0} Screenshots${s.adminNote ? `<div class="text-danger mt-1">📝 ${s.adminNote}</div>` : ''}</div>${s.tasks ? Object.entries(s.tasks).map(([taskName, taskData]) => `<div class="task-detail"><div class="d-flex justify-content-between"><strong><i class="fas fa-check-circle text-primary me-1"></i>${taskName}</strong><span class="submission-status-badge ${taskData.status || 'pending'}">${taskData.status || 'pending'}</span></div><div class="small text-muted">Input: ${taskData.input || '—'}<span class="input-type-badge">${taskData.inputType === 'title' ? '📝 টাইটেল' : '🔗 লিংক'}</span></div>${taskData.screenshots && taskData.screenshots.length > 0 ? `<div class="screenshot-grid">${taskData.screenshots.map(src => `<img src="${src}" alt="Screenshot" loading="lazy" />`).join('')}</div>` : ''}</div>`).join('') : '<p class="text-muted small">কোনো Task ডেটা নেই</p>'}${canApprove ? `<div class="action-btns-inline"><button class="approve-btn" onclick="approveSubmissionFromParticipants('${s.id}')"><i class="fas fa-check me-1"></i> Approve</button><input type="text" class="reject-input" id="rejectReason_${s.id}" placeholder="Reject reason..." /><button class="reject-btn" onclick="rejectSubmissionFromParticipants('${s.id}')"><i class="fas fa-times me-1"></i> Reject</button></div>` : s.status === 'pending' && !isCreator ? `<div class="text-muted small mt-2">⏳ পেন্ডিং - শুধুমাত্র ক্রিয়েটর অ্যাপ্রুভ করতে পারবেন</div>` : ''}</div></div>`;
+                    html += `<div class="submission-participant-card" id="participant_${s.id}"><div class="submission-header" onclick="toggleSubmissionDetails('${s.id}')"><div class="user-info"><div class="submission-user-avatar">${s.userAvatar ? `<img src="${s.userAvatar}" loading="lazy" />` : `<i class="fas fa-user-circle"></i>`}</div><div><div class="name">${s.userName || '—'}</div><div class="username">@${s.userUsername || ''} · ${new Date(s.submittedAt).toLocaleString()}</div></div></div><div><span class="submission-status-badge ${s.status}">${s.status}</span><span class="submission-details-toggle ms-2"><i class="fas fa-chevron-down"></i></span></div></div><div class="submission-details" id="details_${s.id}"><div class="submission-meta">${f24Fmt(s.totalReward)} · 📸 ${s.screenshotCount || 0} Screenshots${s.adminNote ? `<div class="text-danger mt-1">📝 ${s.adminNote}</div>` : ''}</div>${s.tasks ? Object.entries(s.tasks).map(([taskName, taskData]) => `<div class="task-detail"><div class="d-flex justify-content-between"><strong><i class="fas fa-check-circle text-primary me-1"></i>${taskName}</strong><span class="submission-status-badge ${taskData.status || 'pending'}">${taskData.status || 'pending'}</span></div><div class="small text-muted">Input: ${taskData.input || '—'}<span class="input-type-badge">${taskData.inputType === 'title' ? '📝 টাইটেল' : '🔗 লিংক'}</span></div>${taskData.screenshots && taskData.screenshots.length > 0 ? `<div class="screenshot-grid">${taskData.screenshots.map(src => `<img src="${src}" alt="Screenshot" loading="lazy" />`).join('')}</div>` : ''}</div>`).join('') : '<p class="text-muted small">কোনো Task ডেটা নেই</p>'}${canApprove ? `<div class="action-btns-inline"><button class="approve-btn" onclick="approveSubmissionFromParticipants('${s.id}')"><i class="fas fa-check me-1"></i> Approve</button><input type="text" class="reject-input" id="rejectReason_${s.id}" placeholder="Reject reason..." /><button class="reject-btn" onclick="rejectSubmissionFromParticipants('${s.id}')"><i class="fas fa-times me-1"></i> Reject</button></div>` : s.status === 'pending' && !isCreator ? `<div class="text-muted small mt-2">⏳ পেন্ডিং - অ্যাডমিন রিভিউ করবেন</div>` : ''}</div></div>`;
                 });
                 content.innerHTML = html;
                 modal.classList.add('active');
@@ -4362,10 +4354,10 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
                     });
                 }
                 let actionButtons = '';
-                if (canApprove) {
+                if (false) {
                     actionButtons = `<div class="action-btns"><button class="approve-btn" onclick="approveSubmissionFromDetail('${submissionId}')"><i class="fas fa-check me-1"></i> Approve</button><input type="text" class="reject-input" id="rejectReasonDetail_${submissionId}" placeholder="Reject reason..." /><button class="reject-btn" onclick="rejectSubmissionFromDetail('${submissionId}')"><i class="fas fa-times me-1"></i> Reject</button></div>`;
                 } else if (submission.status === 'pending' && !isCreator) {
-                    actionButtons = `<div class="text-muted small mt-2">⏳ পেন্ডিং - শুধুমাত্র ক্রিয়েটর অ্যাপ্রুভ করতে পারবেন</div>`;
+                    actionButtons = `<div class="text-muted small mt-2">⏳ পেন্ডিং - অ্যাডমিন রিভিউ করবেন</div>`;
                 } else if (submission.status === 'approved') {
                     actionButtons = `<div class="text-success mt-2"><i class="fas fa-check-circle me-1"></i> Approved</div>`;
                 } else if (submission.status === 'rejected') {
@@ -6129,8 +6121,9 @@ window.setSiteLang=function(l){try{localStorage.setItem('f24_lang',l);}catch(e){
 (function(){
  let done=new Set(),lastAds=[],busy=false;
  async function loadDone(){try{if(typeof currentUserKey==='undefined'||!currentUserKey)return;
-   const s=await get(query(submissionsRef,orderByChild('userId'),equalTo(currentUserKey)));
-   done=new Set(Object.values(s.val()||{}).filter(x=>x&&x.status!=='rejected').map(x=>x.projectId));window._doneProjects=done;sweep();}catch(e){}}
+   const [s,dp]=await Promise.all([get(query(submissionsRef,orderByChild('userId'),equalTo(currentUserKey))),get(ref(db,`users/${currentUserKey}/doneProjects`))]);
+   // finished tasks stay hidden even after the admin auto-deletes the old submission record
+   done=new Set(Object.values(s.val()||{}).filter(x=>x&&x.status!=='rejected').map(x=>x.projectId).concat(Object.keys(dp.val()||{})));window._doneProjects=done;sweep();}catch(e){}}
  function sweep(){const g=document.getElementById('projectGrid');if(!g)return;
   g.querySelectorAll(':scope > *').forEach(c=>{if(c.classList.contains('ad-card'))return;const ids=c.outerHTML.match(/-[A-Za-z0-9_]{19}/g)||[];if(ids.some(i=>done.has(i)))c.remove();});
   // ads -> one strip, 2 visible, right-to-left
@@ -6591,6 +6584,23 @@ window.submitConvert=async function(){
  }catch(e){}};
  setInterval(beat,30000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){last=0;beat();}});
+})();
+
+// ===== v6: project owners no longer review work — the admin does everything =====
+(function(){
+ const adminOnly=()=>{try{showToast('কাজের রিভিউ ও অ্যাপ্রুভ শুধু অ্যাডমিন করেন');}catch(e){}};
+ ['viewParticipants','viewSubmissionsList','approveSubmissionFromParticipants','rejectSubmissionFromParticipants','approveSubmissionFromDetail','rejectSubmissionFromDetail'].forEach(n=>{window[n]=adminOnly;});
+ window.viewProjectProgress=async function(pid){try{
+  const p=(await get(ref(db,`projects/${pid}`))).val();if(!p){showToast('প্রকল্প পাওয়া যায়নি');return;}
+  const tot=Number(p.totalTasks||p.participants||0),dn=Number(p.completed||0),pct=tot>0?Math.min(100,Math.round(dn/tot*100)):0;
+  document.getElementById('progressModal')?.remove();
+  document.body.insertAdjacentHTML('beforeend',`<div class="modal-overlay active" id="progressModal"><div class="modal-content" style="max-width:420px"><button class="modal-close" onclick="closeModal('progressModal')">&#215;</button><h5 class="fw-bold"><i class="fas fa-chart-bar me-2"></i>Project Progress</h5><div class="progress-bar mt-3" style="height:10px"><div class="fill" style="width:${pct}%;background:#d6ad55"></div></div><div class="d-flex justify-content-between small mt-2"><span>${dn}/${tot} completed</span><span>${pct}%</span></div><p class="text-muted small mt-3">কাজগুলো অ্যাডমিন রিভিউ করেন। কে কাজ করেছে তা এখানে দেখানো হয় না।</p></div></div>`);
+ }catch(e){showToast('❌ প্রগ্রেস লোড করতে সমস্যা');}};
+ // a user may open only HIS OWN submission
+ const _vsd=window.viewSubmissionDetail;
+ if(typeof _vsd==='function')window.viewSubmissionDetail=async function(id){
+  try{const u=(await get(ref(db,`submissions/${id}/userId`))).val();if(u!==currentUserKey){adminOnly();return;}}catch(e){return;}
+  return _vsd.apply(this,arguments);};
 })();
 
 // ===== logo fallback (works even if /assets is missing, e.g. file opened from phone storage) =====
