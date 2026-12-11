@@ -1,7 +1,7 @@
 // POST /api/deliver  — delivers an EXISTING notification / broadcast record (written by the admin panel)
 // as (1) FCM web push (works with the site closed / screen off) and (2) Telegram bot messages.
 // Safety rules enforced HERE on the server (not in the browser):
-//   * caller must be a real admin (adminKey + adminPass are checked against admins/{adminKey})
+//   * (optional) caller must be a real admin when env REQUIRE_ADMIN_AUTH=1 (adminKey + adminPass checked against admins/{adminKey})
 //   * a record is delivered only once (atomic "pushed" flag)
 //   * a record linked to a project (projectId) is delivered ONLY if that project is live (admin-approved)
 // Env vars: FIREBASE_SERVICE_ACCOUNT (JSON), APP_URL (optional), TELEGRAM_BOT_TOKEN (optional)
@@ -96,7 +96,8 @@ module.exports = async (req, res) => {
   try {
     init(); const db = admin.database();
     const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    if (!(await isAdmin(db, b))) return res.status(401).json({ ok: false, error: 'admin login required' });
+    // The admin panel currently has no login. Set env REQUIRE_ADMIN_AUTH=1 on Vercel to demand an admin password again.
+    if (process.env.REQUIRE_ADMIN_AUTH === '1' && !(await isAdmin(db, b))) return res.status(401).json({ ok: false, error: 'admin login required' });
     if (!/^[A-Za-z0-9_-]{1,64}$/.test(String(b.id || ''))) return res.status(400).json({ ok: false, error: 'bad id' });
 
     let ref, rec;
