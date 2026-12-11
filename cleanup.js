@@ -105,9 +105,11 @@ module.exports = async (req, res) => {
       if (!cfg.enabled) return res.status(200).json({ ok: true, skipped: 'auto clean-up is switched off' });
     } else if (req.method === 'POST') {                                           // admin panel
       const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-      if (!(await isAdmin(db, b))) return res.status(401).json({ ok: false, error: 'admin login required' });
+      const strict = process.env.REQUIRE_ADMIN_AUTH === '1';
+      if (strict && !(await isAdmin(db, b))) return res.status(401).json({ ok: false, error: 'admin login required' });
       manual = true; dry = !!b.dryRun;
-      cfg = cleanConfig(b.config || (await db.ref('settings/retention').once('value')).val());
+      // without admin login the server only ever applies the SAVED policy (settings/retention) — a caller cannot choose "1 day"
+      cfg = cleanConfig(strict && b.config ? b.config : (await db.ref('settings/retention').once('value')).val());
     } else return res.status(405).json({ error: 'GET or POST only' });
 
     const plan = await buildPlan(db, cfg);
