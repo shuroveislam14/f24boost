@@ -1774,7 +1774,7 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
             <div class="sub" style="text-align:center;color:#5d6f80;font-size:0.9rem;margin-bottom:24px;">Creator community</div>
             <div id="autoLoginTimer" class="auto-login-timer text-center" style="display:none;"><i class="fas fa-clock me-1"></i> Auto login in <span id="countdownDisplay">10</span> seconds...</div>
             <form id="loginForm">
-                <div class="mb-3"><label class="form-label"><i class="fas fa-envelope me-2"></i>Phone / Email</label><input type="text" class="form-control" id="loginEmail" placeholder="ফোন নম্বর বা ইমেইল" required style="border-radius:60px !important;padding:12px 18px;border:1px solid #e2e8f0;background:#fafcff;" /></div>
+                <div class="mb-3"><label class="form-label"><i class="fab fa-whatsapp me-2"></i>WhatsApp নম্বর / Email</label><input type="text" class="form-control" id="loginEmail" placeholder="রেজিস্ট্রেশনের WhatsApp নম্বর বা ইমেইল" required style="border-radius:60px !important;padding:12px 18px;border:1px solid #e2e8f0;background:#fafcff;" /></div>
                 <div class="mb-3 position-relative"><label class="form-label"><i class="fas fa-lock me-2"></i>Password</label><input type="password" class="form-control" id="loginPassword" placeholder="পাসওয়ার্ড লিখুন" required style="border-radius:60px !important;padding:12px 18px;border:1px solid #e2e8f0;background:#fafcff;" /><button type="button" class="toggle-password" onclick="togglePass('loginPassword', this)" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:#8a9aa8;cursor:pointer;"><i class="fas fa-eye"></i></button></div>
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="form-check"><input class="form-check-input" type="checkbox" id="rememberMe" checked /><label class="form-check-label small" for="rememberMe">Remember me</label></div>
@@ -1789,7 +1789,7 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
                 <h6 class="text-center mb-3"><i class="fas fa-user-plus me-2"></i>নতুন অ্যাকাউন্ট</h6>
                 <div class="mb-2"><input type="text" class="form-control form-control-custom" id="regFullName" placeholder="পূর্ণ নাম" /></div>
                 <div class="mb-2"><input type="text" class="form-control form-control-custom" id="regUsername" placeholder="ইউজারনেম" /></div>
-                <div class="mb-2"><input type="text" class="form-control form-control-custom" id="regPhone" placeholder="ফোন নম্বর" /></div>
+                <div class="mb-2"><input type="tel" inputmode="tel" class="form-control form-control-custom" id="regPhone" placeholder="WhatsApp নম্বর (দেশের কোড সহ, যেমন 8801XXXXXXXXX)" /><div class="small mt-1" style="color:#8b692d"><i class="fab fa-whatsapp me-1"></i>অবশ্যই আপনার চালু <b>WhatsApp নম্বর</b> দিন — ডিপোজিট/উইথড্রের যোগাযোগ ও পেমেন্টের প্রমাণ এই নম্বরে আসবে।</div></div>
                 <div class="mb-2"><input type="email" class="form-control form-control-custom" id="regEmail" placeholder="ইমেইল (ঐচ্ছিক)" /></div>
                 <div class="mb-2"><input type="password" class="form-control form-control-custom" id="regPassword" placeholder="পাসওয়ার্ড (৬+ অক্ষর)" /></div>
                 <div class="mb-2"><input type="password" class="form-control form-control-custom" id="regConfirmPassword" placeholder="পাসওয়ার্ড নিশ্চিত করুন" /></div>
@@ -2565,14 +2565,15 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
             const referralCode = document.getElementById('regReferral').value.trim().toUpperCase();
             const msg = document.getElementById('registerMessage');
             if (!fullName || !username || !phone || !password || !confirmPass) {
-                msg.innerHTML = '<span class="text-danger">সব আবশ্যক ঘর পূরণ করুন</span>'; return;
+                msg.innerHTML = '<span class="text-danger">সব আবশ্যক ঘর পূরণ করুন (WhatsApp নম্বরসহ)</span>'; return;
             }
+            { const _d = phone.replace(/[^\d]/g, ''); if (!/^\+?[\d\s-]{8,18}$/.test(phone) || _d.length < 8 || _d.length > 15) { msg.innerHTML = '<span class="text-danger">সঠিক WhatsApp নম্বর দিন (দেশের কোডসহ, যেমন 8801XXXXXXXXX)</span>'; return; } }
             if (password.length < 6) { msg.innerHTML = '<span class="text-danger">পাসওয়ার্ড কমপক্ষে ৬ অক্ষর</span>'; return; }
             if (password !== confirmPass) { msg.innerHTML = '<span class="text-danger">পাসওয়ার্ড মিলছে না</span>'; return; }
             try {
                 const [dU, dP, dE] = await withTimeout(Promise.all([findUserBy('username', username), findUserBy('phone', phone), email ? findUserBy('email', email) : null]), 15000);
                 if (dU) { msg.innerHTML = '<span class="text-danger">ইউজারনেম নেওয়া হয়েছে</span>'; return; }
-                if (dP) { msg.innerHTML = '<span class="text-danger">ফোন নম্বর রেজিস্টার করা</span>'; return; }
+                if (dP) { msg.innerHTML = '<span class="text-danger">এই WhatsApp নম্বর আগেই রেজিস্টার করা</span>'; return; }
                 if (dE) { msg.innerHTML = '<span class="text-danger">ইমেইল রেজিস্টার করা</span>'; return; }
                 let referrerId = null;
                 if (referralCode) { const rr = await findUserBy('referralCode', referralCode); if (rr) referrerId = rr.key; }
@@ -2580,7 +2581,7 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
                 for (let attempt=0; attempt<8; attempt++) { newReferralCode = 'F24' + Math.random().toString(36).slice(2,8).toUpperCase(); if (!(await findUserBy('referralCode', newReferralCode))) break; newReferralCode=''; }
                 if (!newReferralCode) throw new Error('Unique referral code তৈরি করা যায়নি, আবার চেষ্টা করুন।');
                 const newUser = {
-                    name: fullName, username, phone, email: email || '',
+                    name: fullName, username, phone, whatsapp: phone.replace(/[^\d]/g, ''), email: email || '',
                     password,
                     referralCode: newReferralCode,
                     profilePic: '',
@@ -3938,7 +3939,7 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
                 .map(([id, p]) => ({ id, ...p }))
                 .filter(p => p.id !== excludeId && p.status === 'live' && (p.remaining || 0) > 0
                     && p.creatorId !== currentUserKey
-                    && !(p.participantsList && p.participantsList[currentUserKey])
+                    && !(p.participantsList && p.participantsList[currentUserKey] && p.participantsList[currentUserKey] !== 'rejected')
                     && (workPlatformFilter === 'all' || (p.platform || '').toLowerCase() === workPlatformFilter.toLowerCase()))
                 .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         }
@@ -4093,22 +4094,22 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
                 await set(newRef, submission);
                 update(statsRef, { totalSubmissions: increment(1), pendingSubmissions: increment(1) });
                 await update(ref(db, `projects/${selectedProjectId}`), {
-                    completed: (project.completed || 0) + 1,
-                    remaining: (project.remaining || 0) - 1,
+                    completed: increment(1),
+                    remaining: increment(-1),
                     [`participantsList/${currentUserKey}`]: 'pending'
                 });
                 await update(ref(db, `users/${currentUserKey}`), {
-                    pendingCoins: (currentUser.pendingCoins || 0) + totalReward,
+                    pendingCoins: increment(totalReward),
                     [`doneProjects/${selectedProjectId}`]: Date.now()
                 });
                 const notifPromises = [];
-                if (project.creatorId) {
+                if (true) {
                     const notifRef = push(notificationsRef);
                     notifPromises.push(set(notifRef, {
-                        userId: project.creatorId,
-                        title: '📥 New Submission Received!',
-                        message: `${currentUser.name} আপনার "${project.title}" প্রকল্পে কাজ জমা দিয়েছে। $${totalReward} pending.`,
-                        type: 'submission_received',
+                        userId: currentUserKey,
+                        title: '📤 কাজ জমা হয়েছে',
+                        message: `\"${project.title}\" প্রকল্পের কাজ জমা হয়েছে। অ্যাডমিন রিভিউ করছেন — অ্যাপ্রুভ হলে $${totalReward} যোগ হবে।`,
+                        type: 'submission_submitted',
                         read: false,
                         timestamp: Date.now(),
                         submissionId: newRef.key,
@@ -6601,6 +6602,142 @@ window.submitConvert=async function(){
  if(typeof _vsd==='function')window.viewSubmissionDetail=async function(id){
   try{const u=(await get(ref(db,`submissions/${id}/userId`))).val();if(u!==currentUserKey){adminOnly();return;}}catch(e){return;}
   return _vsd.apply(this,arguments);};
+})();
+
+// ===== v7: Deposit / Withdraw — choose a method first, then everything inside =====
+(function(){
+ const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const cur=m=>String((m&&m.currency)||'BDT').toUpperCase();
+ const dec=c=>(c==='TON'||c==='USDT'||c==='USDC')?4:2;
+ const fmt=(n,c)=>(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:dec(c)});
+ const usdFmt=n=>'$'+(Math.round((Number(n)||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const logo=m=>m.logo?`<img src="${esc(m.logo)}" alt="" style="width:100%;height:100%;object-fit:contain;padding:5px">`:`<i class="fas fa-${m.kind==='crypto'?'coins':'mobile-screen'}" style="color:#8a9aa8"></i>`;
+ const embed=u=>{u=String(u||'').trim();let m;if(!u)return '';if(/^https:\/\/(www\.youtube(-nocookie)?\.com\/embed\/|player\.vimeo\.com\/video\/)[\w\-\/?=&%.]+$/.test(u))return u;
+  if(m=u.match(/^https?:\/\/(?:www\.|m\.)?youtube\.com\/watch\?(?:[^#]*&)?v=([\w-]{6,20})/))return 'https://www.youtube-nocookie.com/embed/'+m[1];if(m=u.match(/^https?:\/\/youtu\.be\/([\w-]{6,20})/))return 'https://www.youtube-nocookie.com/embed/'+m[1];return '';};
+ const compress=f=>new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.72));};im.src=fr.result;};fr.readAsDataURL(f);});
+ const waOf=()=>String((currentUser&&(currentUser.whatsapp||currentUser.phone))||'').replace(/[^\d]/g,'');
+ const css='<style id="f24-wallet-css">.f24w .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.f24w .mcard{border:1.5px solid #e2e8f0;border-radius:16px;padding:14px 8px;text-align:center;cursor:pointer;background:#fff;color:#1b2440}.f24w .mcard:active{transform:scale(.98)}.f24w .mcard .lg{width:54px;height:54px;border-radius:14px;margin:0 auto 8px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:1.4rem}.f24w .mcard b{display:block;font-size:.92rem}.f24w .mcard small{color:#64748b}.f24w .box{background:#f6f8ff;border:1px solid #dfe5ff;border-radius:14px;padding:12px;color:#1b2440}.f24w .chips button{border:1.5px solid #d9c9a0;background:#fff;color:#1b2440;border-radius:30px;padding:5px 14px;margin:3px;font-weight:600}.f24w .chips button.on{background:#fff1c9;border-color:#c99a2e}.f24w .calc{background:linear-gradient(135deg,#17130a,#3a2285);color:#fff;border-radius:16px;padding:14px}.f24w .calc b{color:#ffd978}.f24w input.form-control{background:#fff;color:#1b2440}body.dark-mode .f24w .mcard,body.dark-mode .f24w .chips button,body.dark-mode .f24w input.form-control{background:#1d1810;color:#f3ead2;border-color:#3a2f1a}body.dark-mode .f24w .box{background:#1d1810;color:#f3ead2;border-color:#3a2f1a}</style>';
+ function shell(id,title,icon){document.getElementById('f24-wallet-css')||document.head.insertAdjacentHTML('beforeend',css);document.getElementById(id)?.remove();
+  document.body.insertAdjacentHTML('beforeend',`<div class="modal-overlay active" id="${id}"><div class="modal-content f24w" style="max-width:480px;max-height:92vh;overflow-y:auto"><button class="modal-close" onclick="closeModal('${id}')">&#215;</button><h5 class="fw-bold mb-3"><i class="fas fa-${icon} me-2 text-primary"></i>${title}</h5><div id="${id}Body"></div></div></div>`);return document.getElementById(id+'Body');}
+ const methods=type=>{try{return getPaymentMethods(type);}catch(e){return [];}};
+
+ // ---------- DEPOSIT ----------
+ window.openBuyCoins=function(){
+  if(!currentUser||!currentUserKey){showToast('দয়া করে লগইন করুন');return;}
+  const body=shell('buyModal','Deposit','arrow-down');
+  const list=methods('deposit');
+  const home=()=>{ body.innerHTML=list.length?`<div class="small text-muted mb-2">কোন মাধ্যমে ডিপোজিট করবেন?</div><div class="mgrid">${list.map(m=>`<div class="mcard" data-id="${esc(m.id)}"><div class="lg">${logo(m)}</div><b>${esc(m.name)}</b><small>${esc(cur(m))}${m.network?' · '+esc(m.network):''}</small></div>`).join('')}</div>`:'<p class="text-muted">এই মুহূর্তে কোনো ডিপোজিট মাধ্যম চালু নেই। অ্যাডমিনের সাথে যোগাযোগ করুন।</p>';
+   body.querySelectorAll('.mcard').forEach(c=>c.onclick=()=>form(list.find(x=>x.id===c.dataset.id)));};
+  const form=m=>{ const c=cur(m),rate=Number(m.depositRate)||0,mn=Number(m.minDeposit)||1,mx=Number(m.maxDeposit)||0;
+   const vid=embed(m.videoUrl);
+   body.innerHTML=`<button class="btn btn-sm btn-light rounded-pill mb-2" id="dpBack"><i class="fas fa-arrow-left me-1"></i>মাধ্যম বদলান</button>
+   <div class="d-flex align-items-center gap-2 mb-2"><div class="mcard lg" style="width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden">${logo(m)}</div><div><b>${esc(m.name)}</b><div class="small text-muted">${esc(c)}${m.network?' · '+esc(m.network):''}</div></div></div>
+   ${rate>0?`<div class="box mb-2"><b>রেট:</b> ১ USD = ${fmt(rate,c)} ${esc(c)}</div>`:'<div class="alert alert-warning small">এই মাধ্যমের রেট এখনো সেট করা হয়নি — অ্যাডমিনের সাথে যোগাযোগ করুন।</div>'}
+   <label class="form-label small mb-1">কত ডলার ডিপোজিট করবেন? (ন্যূনতম $${mn}${mx?', সর্বোচ্চ $'+mx:''})</label>
+   <div class="chips mb-1">${[1,5,10,25,50,100].filter(v=>v>=mn&&(!mx||v<=mx)).map(v=>`<button type="button" data-v="${v}">$${v}</button>`).join('')}</div>
+   <input type="number" inputmode="decimal" step="any" min="0" class="form-control mb-2" id="dpAmt" placeholder="ডলার লিখুন">
+   <div class="calc mb-3"><div>আপনাকে পাঠাতে হবে: <b id="dpPay">—</b></div><div class="small">ওয়ালেটে যোগ হবে: <b id="dpGet">—</b></div></div>
+   <div class="box mb-2"><div class="small text-muted">${m.kind==='crypto'?'এই ঠিকানায় পাঠান':'এই নম্বরে পাঠান'}${m.network?' ('+esc(m.network)+')':''}</div>
+    <div class="d-flex align-items-center gap-2"><b style="word-break:break-all;user-select:all" id="dpTo">${esc(m.depositAccount||'— (অ্যাডমিন এখনো সেট করেনি)')}</b>${m.depositAccount?'<button type="button" class="btn btn-sm btn-outline-primary rounded-pill" id="dpCopy">Copy</button>':''}</div></div>
+   ${m.instructions?`<div class="p-2 mb-2 rounded-3" style="background:#fff3cd;color:#5b4a00;white-space:pre-wrap;font-size:.85rem">${esc(m.instructions)}</div>`:''}
+   ${vid?`<div class="mb-2" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px"><iframe src="${vid}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>`:''}
+   <input class="form-control mb-2" id="dpFrom" placeholder="${m.kind==='crypto'?'আপনার ওয়ালেট অ্যাড্রেস (যেখান থেকে পাঠালেন)':'যে নম্বর থেকে টাকা পাঠালেন'}">
+   <input class="form-control mb-2" id="dpTx" placeholder="${m.kind==='crypto'?'Transaction Hash / TxID':'Transaction ID (TrxID)'}">
+   <input type="tel" class="form-control mb-2" id="dpWa" placeholder="আপনার WhatsApp নম্বর" value="${esc(waOf())}">
+   <label class="form-label small mb-1">পেমেন্টের স্ক্রিনশট (ঐচ্ছিক)</label><input type="file" accept="image/*" class="form-control mb-3" id="dpShot">
+   <button class="btn w-100 rounded-pill fw-bold" id="dpGo" style="background:linear-gradient(110deg,#f4d58a,#d6ad55);color:#17130a"><i class="fas fa-paper-plane me-1"></i>ডিপোজিট রিকোয়েস্ট পাঠান</button><div id="dpSt" class="small mt-2"></div>`;
+   const amt=()=>parseFloat(document.getElementById('dpAmt').value)||0;
+   const calc=()=>{const a=amt();document.getElementById('dpPay').textContent=a>0&&rate>0?fmt(a*rate,c)+' '+c:'—';document.getElementById('dpGet').textContent=a>0?usdFmt(a):'—';};
+   document.getElementById('dpAmt').oninput=()=>{body.querySelectorAll('.chips button').forEach(b=>b.classList.remove('on'));calc();};
+   body.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{document.getElementById('dpAmt').value=b.dataset.v;body.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));calc();});
+   document.getElementById('dpBack').onclick=home;
+   const cp=document.getElementById('dpCopy');if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(m.depositAccount);showToast('কপি হয়েছে');}catch(e){}};
+   document.getElementById('dpGo').onclick=async()=>{
+    const st=document.getElementById('dpSt'),btn=document.getElementById('dpGo'),a=Math.round(amt()*100)/100;
+    const err=t=>{st.innerHTML='<span class="text-danger">'+t+'</span>';};
+    if(!(rate>0))return err('এই মাধ্যমের রেট সেট করা নেই');if(!(a>0))return err('ডলারের পরিমাণ দিন');if(a<mn)return err('ন্যূনতম $'+mn);if(mx&&a>mx)return err('সর্বোচ্চ $'+mx);
+    const from=document.getElementById('dpFrom').value.trim(),tx=document.getElementById('dpTx').value.trim(),wa=document.getElementById('dpWa').value.replace(/[^\d]/g,'');
+    if(!from)return err('যে নম্বর/অ্যাড্রেস থেকে পাঠিয়েছেন তা দিন');if(!tx)return err('Transaction ID দিন');if(wa.length<8)return err('সঠিক WhatsApp নম্বর দিন');
+    btn.disabled=true;st.textContent='পাঠানো হচ্ছে…';
+    try{
+     let shot='';const f=document.getElementById('dpShot').files[0];if(f)shot=await compress(f);
+     const pay=Math.round(a*rate*10000)/10000,now=new Date().toISOString();
+     const rec={userId:currentUserKey,userName:currentUser.name||'Unknown',userUsername:currentUser.username||'unknown',userWhatsApp:wa,whatsapp:wa,coinAmount:a,totalPayable:pay,payAmount:pay,payCurrency:c,rate,network:m.network||'',payTo:m.depositAccount||'',paymentMethod:m.name,paymentMethodId:m.id,senderNumber:from,transactionId:tx,screenshot:shot,status:'pending',adminNote:'',dateTime:now,type:'buy'};
+     await set(push(transactionsRef),rec);
+     const up={pendingCoins:increment(a)};if(!currentUser.whatsapp)up.whatsapp=wa;await update(ref(db,`users/${currentUserKey}`),up);
+     try{await set(push(notificationsRef),{userId:currentUserKey,title:'⏳ ডিপোজিট রিকোয়েস্ট জমা হয়েছে',message:`${usdFmt(a)} (${fmt(pay,c)} ${c}) ডিপোজিট রিকোয়েস্ট অ্যাডমিন যাচাই করছেন।`,type:'wallet',link:'#wallet',read:false,timestamp:Date.now()});
+      await set(push(notificationsRef),{userId:'admin',title:'💳 নতুন ডিপোজিট',message:`${currentUser.name||''} ${usdFmt(a)} (${fmt(pay,c)} ${c}) — ${m.name}`,type:'admin_deposit',read:false,timestamp:Date.now()});}catch(e){}
+     showToast('✅ ডিপোজিট রিকোয়েস্ট জমা হয়েছে — অ্যাডমিন যাচাই করবেন');closeModal('buyModal');
+    }catch(e){console.error(e);err('জমা দেওয়া যায়নি, আবার চেষ্টা করুন');btn.disabled=false;}
+   };};
+  home();
+ };
+
+ // ---------- WITHDRAW ----------
+ window.openWithdraw=async function(){
+  if(!currentUser||!currentUserKey){showToast('দয়া করে লগইন করুন');return;}
+  let st0={};try{st0=(await get(settingsRef)).val()||{};}catch(e){}
+  if(st0.withdrawEnabled===false){showToast('⚠️ Withdraw বর্তমানে বন্ধ আছে');return;}
+  const body=shell('withdrawModal','Withdraw','arrow-up');
+  const list=methods('withdraw');
+  const bal=()=>Math.round((Number(currentUser.coins)||0)*100)/100;
+  const home=()=>{ body.innerHTML=`<div class="box mb-3 d-flex justify-content-between align-items-center"><span>আপনার ব্যালেন্স</span><b class="fs-5">${usdFmt(bal())}</b></div>`+(list.length?`<div class="small text-muted mb-2">কোন মাধ্যমে টাকা নিবেন?</div><div class="mgrid">${list.map(m=>`<div class="mcard" data-id="${esc(m.id)}"><div class="lg">${logo(m)}</div><b>${esc(m.name)}</b><small>${esc(cur(m))}${m.network?' · '+esc(m.network):''}</small></div>`).join('')}</div>`:'<p class="text-muted">এই মুহূর্তে কোনো উইথড্র মাধ্যম চালু নেই।</p>');
+   body.querySelectorAll('.mcard').forEach(c=>c.onclick=()=>form(list.find(x=>x.id===c.dataset.id)));};
+  const form=m=>{ const c=cur(m),rate=Number(m.withdrawRate)||0,fee=Number(m.feePercent)||0,mn=Number(m.minWithdraw)||Number(st0.minWithdraw)||1,mx=Number(m.maxWithdraw)||Number(st0.maxWithdraw)||0;
+   const vid=embed(m.videoUrl),label=m.accountLabel||(m.kind==='crypto'?'Wallet Address':'অ্যাকাউন্ট নম্বর');
+   body.innerHTML=`<button class="btn btn-sm btn-light rounded-pill mb-2" id="wdBack"><i class="fas fa-arrow-left me-1"></i>মাধ্যম বদলান</button>
+   <div class="d-flex align-items-center gap-2 mb-2"><div class="mcard lg" style="width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden">${logo(m)}</div><div><b>${esc(m.name)}</b><div class="small text-muted">${esc(c)}${m.network?' · '+esc(m.network):''}</div></div></div>
+   ${rate>0?`<div class="box mb-2"><b>রেট:</b> ১ USD = ${fmt(rate,c)} ${esc(c)}${fee?` &nbsp;·&nbsp; ফি ${fee}%`:''}<div class="small text-muted">আপনার ব্যালেন্স: ${usdFmt(bal())}</div></div>`:'<div class="alert alert-warning small">এই মাধ্যমের রেট এখনো সেট করা হয়নি।</div>'}
+   <label class="form-label small mb-1">কত ডলার তুলবেন? (ন্যূনতম $${mn}${mx?', সর্বোচ্চ $'+mx:''})</label>
+   <input type="number" inputmode="decimal" step="any" min="0" class="form-control mb-2" id="wdAmt" placeholder="ডলার লিখুন">
+   <div class="calc mb-3"><div>আপনি পাবেন: <b id="wdGet">—</b></div><div class="small" id="wdFee">&nbsp;</div></div>
+   <input class="form-control mb-2" id="wdAcc" placeholder="${esc(label)}">
+   <input class="form-control mb-2" id="wdName" placeholder="অ্যাকাউন্ট / ওয়ালেটের নাম" value="${esc(currentUser.name||'')}">
+   <input type="tel" class="form-control mb-2" id="wdWa" placeholder="আপনার WhatsApp নম্বর" value="${esc(waOf())}">
+   <div class="small text-muted mb-2"><i class="fab fa-whatsapp text-success me-1"></i>টাকা পাঠানোর পর অ্যাডমিন পেমেন্টের স্ক্রিনশট এখানে (ওয়ালেট স্টেটমেন্টে) এবং আপনার WhatsApp-এ দেবে।</div>
+   ${m.instructions?`<div class="p-2 mb-2 rounded-3" style="background:#fff3cd;color:#5b4a00;white-space:pre-wrap;font-size:.85rem">${esc(m.instructions)}</div>`:''}
+   ${vid?`<div class="mb-2" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px"><iframe src="${vid}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>`:''}
+   <button class="btn w-100 rounded-pill fw-bold" id="wdGo" style="background:linear-gradient(110deg,#f4d58a,#d6ad55);color:#17130a"><i class="fas fa-paper-plane me-1"></i>উইথড্র রিকোয়েস্ট পাঠান</button><div id="wdSt" class="small mt-2"></div>`;
+   const amt=()=>parseFloat(document.getElementById('wdAmt').value)||0;
+   document.getElementById('wdAmt').oninput=()=>{const a=amt(),f=a*fee/100,net=a-f;document.getElementById('wdGet').textContent=a>0&&rate>0?fmt(net*rate,c)+' '+c:'—';document.getElementById('wdFee').textContent=a>0&&fee?`ফি: ${usdFmt(f)} · নেট: ${usdFmt(net)}`:'\u00a0';};
+   document.getElementById('wdBack').onclick=home;
+   document.getElementById('wdGo').onclick=async()=>{
+    const stt=document.getElementById('wdSt'),btn=document.getElementById('wdGo'),a=Math.round(amt()*100)/100;const err=t=>{stt.innerHTML='<span class="text-danger">'+t+'</span>';};
+    if(!(rate>0))return err('এই মাধ্যমের রেট সেট করা নেই');if(!(a>0))return err('ডলারের পরিমাণ দিন');if(a<mn)return err('ন্যূনতম $'+mn);if(mx&&a>mx)return err('সর্বোচ্চ $'+mx);
+    const acc=document.getElementById('wdAcc').value.trim(),nm=document.getElementById('wdName').value.trim(),wa=document.getElementById('wdWa').value.replace(/[^\d]/g,'');
+    if(!acc)return err(label+' দিন');if(!nm)return err('অ্যাকাউন্টের নাম দিন');if(wa.length<8)return err('সঠিক WhatsApp নম্বর দিন');
+    btn.disabled=true;stt.textContent='পাঠানো হচ্ছে…';
+    try{
+     const fresh=Number((await get(ref(db,`users/${currentUserKey}/coins`))).val())||0;
+     if(a>fresh+1e-9){err('ব্যালেন্স যথেষ্ট নয় (আছে '+usdFmt(fresh)+')');btn.disabled=false;return;}
+     const feeAmt=Math.round(a*fee)/100,net=a-feeAmt,pay=Math.round(net*rate*10000)/10000;
+     const rec={userId:currentUserKey,userName:currentUser.name||'Unknown',userUsername:currentUser.username||'unknown',userWhatsApp:wa,whatsapp:wa,amount:a,feePercent:fee,feeAmount:feeAmt,payableAmount:pay,payCurrency:c,rate,network:m.network||'',paymentMethod:m.name,paymentMethodId:m.id,accountNumber:acc,accountName:nm,status:'pending',adminNote:'',dateTime:new Date().toISOString(),type:'withdraw'};
+     await set(push(transactionsRef),rec);
+     const up={coins:increment(-a),pendingCoins:increment(a)};if(!currentUser.whatsapp)up.whatsapp=wa;await update(ref(db,`users/${currentUserKey}`),up);
+     try{await set(push(notificationsRef),{userId:currentUserKey,title:'⏳ উইথড্র রিকোয়েস্ট জমা হয়েছে',message:`${usdFmt(a)} → ${fmt(pay,c)} ${c} (${m.name}) — অ্যাডমিন পাঠিয়ে দিলে আপনি নোটিফিকেশন ও স্ক্রিনশট পাবেন।`,type:'wallet',link:'#wallet',read:false,timestamp:Date.now()});
+      await set(push(notificationsRef),{userId:'admin',title:'💸 নতুন উইথড্র',message:`${currentUser.name||''} ${usdFmt(a)} → ${fmt(pay,c)} ${c} — ${m.name}`,type:'admin_withdraw',read:false,timestamp:Date.now()});}catch(e){}
+     showToast('✅ উইথড্র রিকোয়েস্ট জমা হয়েছে');closeModal('withdrawModal');
+    }catch(e){console.error(e);err('জমা দেওয়া যায়নি, আবার চেষ্টা করুন');btn.disabled=false;}
+   };};
+  home();
+ };
+
+ // ---------- WALLET STATEMENT (with admin's payment proof) ----------
+ window.openTransactionHistory=async function(){
+  if(!currentUser||!currentUserKey){showToast('দয়া করে লগইন করুন');return;}
+  let rows=[];try{const v=(await get(query(transactionsRef,orderByChild('userId'),equalTo(currentUserKey)))).val()||{};rows=Object.entries(v).filter(([k,t])=>t&&t.userId===currentUserKey).map(([id,t])=>({id,...t})).sort((a,b)=>new Date(b.dateTime)-new Date(a.dateTime));}catch(e){showToast('❌ History লোড করতে সমস্যা');return;}
+  const body=shell('historyModal','Wallet Statement','history');
+  if(!rows.length){body.innerHTML='<p class="text-muted">কোনো লেনদেন নেই।</p>';return;}
+  const col={pending:'bg-warning text-dark',approved:'bg-success',rejected:'bg-danger',completed:'bg-info'};
+  window._f24Proof={};
+  body.innerHTML=rows.map(t=>{const buy=t.type==='buy',usd=buy?(t.coinAmount||t.amount):t.amount,c=t.payCurrency,loc=c?fmt(buy?t.payAmount:t.payableAmount,c)+' '+c:'';if(t.proof)window._f24Proof[t.id]=t.proof;
+   return `<div class="box mb-2"><div class="d-flex justify-content-between"><b><i class="fas ${buy?'fa-arrow-down text-success':'fa-arrow-up text-primary'} me-1"></i>${buy?'Deposit':'Withdraw'} ${usdFmt(usd)}</b><span class="badge ${col[t.status]||'bg-secondary'}">${esc(t.status)}</span></div>
+   <div class="small">${esc(t.paymentMethod||'')}${loc?' · '+esc(loc):''}</div><div class="small text-muted">${esc(new Date(t.dateTime).toLocaleString())}</div>
+   ${t.adminNote?`<div class="small mt-1"><b>অ্যাডমিন নোট:</b> ${esc(t.adminNote)}</div>`:''}
+   ${t.proof?`<button class="btn btn-sm btn-outline-success rounded-pill mt-1" onclick="f24ShowProof('${esc(t.id)}')"><i class="fas fa-image me-1"></i>পেমেন্টের স্ক্রিনশট দেখুন</button>`:''}</div>`;}).join('');
+ };
+ window.f24ShowProof=function(id){const p=(window._f24Proof||{})[id];if(!p||!/^data:image\//.test(p))return;document.getElementById('f24ProofView')?.remove();
+  document.body.insertAdjacentHTML('beforeend',`<div id="f24ProofView" style="position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center" onclick="this.remove()"><img src="${p}" style="max-width:96vw;max-height:92vh;border-radius:10px"></div>`);};
 })();
 
 // ===== logo fallback (works even if /assets is missing, e.g. file opened from phone storage) =====
