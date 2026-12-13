@@ -14,11 +14,11 @@ module.exports = async (req, res) => {
     if (chat) {
       const text = (m.text || '').trim();
       const msg = text.startsWith('/start')
-        ? '👋 Welcome to F24 Boost!\nComplete small tasks and earn dollars.\n\nTap the button to open the app. Notifications (new tasks, approvals, payments) will arrive here in this chat.'
-        : 'Tap the button to open F24 Boost.';
+        ? '👋 F24 Boost-এ স্বাগতম!\nছোট ছোট কাজ করে ডলার আয় করুন।\n\nনিচের বাটনে চাপ দিয়ে অ্যাপ খুলুন। নতুন কাজ, অ্যাপ্রুভ ও পেমেন্টের নোটিফিকেশন এখানেই পাবেন।'
+        : 'F24 Boost খুলতে নিচের বাটনে চাপ দিন।';
       await fetch('https://api.telegram.org/bot' + T + '/sendMessage', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: chat, text: msg, reply_markup: { inline_keyboard: [[{ text: '🚀 Open F24 Boost', web_app: { url: APP } }]] } })
+        body: JSON.stringify({ chat_id: chat, text: msg, reply_markup: { inline_keyboard: [[{ text: '🚀 F24 Boost খুলুন', web_app: { url: APP } }]] } })
       });
     }
   } catch (e) { /* always answer 200 so Telegram does not retry */ }
