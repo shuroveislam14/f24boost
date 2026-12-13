@@ -93,6 +93,7 @@ module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Methods', 'POST,OPTIONS');
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  let locked = null;
   try {
     init(); const db = admin.database();
     const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
@@ -120,6 +121,7 @@ module.exports = async (req, res) => {
     // atomic once-only lock
     const lock = await ref.child('pushed').transaction(v => (v ? undefined : true));
     if (!lock.committed) return res.status(200).json({ ok: true, sent: 0, failed: 0, skipped: true });
+    locked = ref;   // released again if sending crashes, so the record can be retried
 
     let uids = rec.userIds !== undefined ? rec.userIds : [rec.userId];
     if (uids !== 'all' && !Array.isArray(uids)) uids = Object.values(uids || {});
@@ -134,16 +136,19 @@ module.exports = async (req, res) => {
     };
 
     let fcm = { sent: 0, failed: 0 };
-    let fcmUids = uids;
-    if (uids === 'all') { const s = await db.ref('fcmTokens').once('value'); fcmUids = Object.keys(s.val() || {}); }
-    const tokens = await tokensFor(db, fcmUids);
+    let tokens = [];
+    if (uids === 'all') { const s = await db.ref('fcmTokens').once('value'); s.forEach(u => { u.forEach(t => { const v = t.val(); if (v && v.token) tokens.push({ uid: u.key, k: t.key, token: v.token }); }); }); }
+    else tokens = await tokensFor(db, uids);
+    const seen = new Set(); tokens = tokens.filter(t => !seen.has(t.token) && seen.add(t.token));   // one device = one message
     if (tokens.length) fcm = await sendFcm(db, tokens, data);
     const tg = await sendTelegram(db, uids, data.title, data.body, url);
 
     await ref.update({ status: 'sent', sent: fcm.sent, failed: fcm.failed, tgSent: tg.tgSent, tgFailed: tg.tgFailed, sentAt: Date.now() });
+    locked = null;
     if (rec.projectId) await db.ref('projects/' + rec.projectId).update({ pushedAt: Date.now() });
     return res.status(200).json({ ok: true, ...fcm, ...tg });
   } catch (e) {
+    if (locked) { try { await locked.child('pushed').remove(); } catch (x) {} }
     return res.status(500).json({ ok: false, error: String(e.message || e) });
   }
 };
