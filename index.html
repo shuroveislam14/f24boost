@@ -1302,7 +1302,9 @@ html{font-size:12.5px!important}
 /* --- v4: লেআউট (দুই পাশ সমান), পড়ার মতো রঙ, Google Translate টুলটিপ বন্ধ --- */
 html,body{max-width:100%;overflow-x:hidden}
 #userApp{max-width:100%;overflow-x:clip}
-#userApp .app-bar{box-sizing:border-box;width:100%;max-width:100%;display:flex;align-items:center;gap:8px;overflow:hidden}
+#userApp .app-bar{box-sizing:border-box;width:100%;max-width:100%;display:flex;align-items:center;gap:8px;overflow:visible}
+#userApp .app-bar .top-row{flex:1;min-width:0}
+#userApp .app-bar .web-dd{z-index:1000;max-height:calc(100vh - 80px);overflow-y:auto}
 #userApp .app-bar .coin-badge{min-width:0;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #userApp .page-section{box-sizing:border-box;width:100%;max-width:1120px;margin-left:auto!important;margin-right:auto!important}
 #userApp .container,#userApp .container-fluid,#userApp .main-content,#userApp .content-wrap{box-sizing:border-box;max-width:100%}
@@ -1388,6 +1390,27 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
 (function(){var B='https://f24boost.vercel.app';function u(){try{var p=location.pathname.replace(/\/+$/,'')||'/';var h=B+(p==='/'?'/':p);var c=document.querySelector('link[rel="canonical"]');if(c)c.setAttribute('href',h);var o=document.querySelector('meta[property="og:url"]');if(o)o.setAttribute('content',h);}catch(e){}}
 var ps=history.pushState,rs=history.replaceState;history.pushState=function(){var r=ps.apply(this,arguments);u();return r;};history.replaceState=function(){var r=rs.apply(this,arguments);u();return r;};
 window.addEventListener('popstate',u);u();})();
+</script>
+<style id="f24-v5">
+#userApp .app-bar{padding-top:8px;padding-bottom:8px}
+#userApp .app-bar .logo{font-size:.92rem!important;white-space:nowrap;display:inline-flex;align-items:center;gap:6px!important;line-height:1}
+#userApp .app-bar .brand-logo{width:26px!important;height:26px!important;border-radius:8px;object-fit:contain}
+#userApp .app-bar .menu-icon{font-size:1.1rem}
+.reg-video-card{background:#fff;border:1px solid #e6e1f5;border-radius:18px;padding:12px;box-shadow:0 6px 20px rgba(23,19,10,.08)}
+.reg-video-title{font-weight:700;text-align:center;color:#1b2440;margin:2px 4px 10px;font-size:.95rem;line-height:1.4}
+body.dark-mode .reg-video-card{background:#1d1810;border-color:#3a2f1a}body.dark-mode .reg-video-title{color:#f3ead2}
+</style>
+<script>
+/* ভিডিও হেল্পার: YouTube / Vimeo / Google Drive / সরাসরি .mp4 — সবই পেজের ভেতরেই চলে */
+window.f24VideoHTML=function(u){u=String(u||'').trim();if(!/^https:\/\//i.test(u))return '';var m,src='';
+ if((m=u.match(/^https:\/\/(?:www\.|m\.)?youtube\.com\/watch\?(?:[^#]*&)?v=([\w-]{6,20})/))||(m=u.match(/^https:\/\/youtu\.be\/([\w-]{6,20})/))||(m=u.match(/^https:\/\/(?:www\.)?youtube\.com\/(?:embed|shorts|live)\/([\w-]{6,20})/)))src='https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0&playsinline=1';
+ else if((m=u.match(/^https:\/\/(?:www\.)?vimeo\.com\/(\d+)/))||(m=u.match(/^https:\/\/player\.vimeo\.com\/video\/(\d+)/)))src='https://player.vimeo.com/video/'+m[1];
+ else if((m=u.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/)))src='https://drive.google.com/file/d/'+m[1]+'/preview';
+ var st='width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block';
+ if(src)return '<iframe src="'+src+'" style="'+st+'" allow="accelerometer;autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+ if(/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u))return '<video src="'+u.replace(/"/g,'&quot;')+'" controls playsinline preload="metadata" style="'+st+'"></video>';
+ return '';};
+window.f24PlayVid=function(b){var h=window.f24VideoHTML(b.getAttribute('data-url'));if(h)b.parentNode.innerHTML=h;};
 </script>
 </head>
 <body>
@@ -1795,6 +1818,7 @@ window.addEventListener('popstate',u);u();})();
             <div id="loginMessage" class="mt-2 text-center small"></div>
             <div id="registerForm" style="display:none;margin-top:20px;">
                 <h6 class="text-center mb-3"><i class="fas fa-user-plus me-2"></i>নতুন অ্যাকাউন্ট</h6>
+                 <div id="regVideoBox" style="display:none;margin-bottom:14px"></div>
                 <div class="mb-2"><input type="text" class="form-control form-control-custom" id="regFullName" placeholder="পূর্ণ নাম" /></div>
                 <div class="mb-2"><input type="text" class="form-control form-control-custom" id="regUsername" placeholder="ইউজারনেম" /></div>
                 <div class="mb-2"><input type="tel" inputmode="tel" class="form-control form-control-custom" id="regPhone" placeholder="WhatsApp নম্বর (দেশের কোড সহ, যেমন 8801XXXXXXXXX)" /><div class="small mt-1" style="color:#8b692d"><i class="fab fa-whatsapp me-1"></i>অবশ্যই আপনার চালু <b>WhatsApp নম্বর</b> দিন — ডিপোজিট/উইথড্রের যোগাযোগ ও পেমেন্টের প্রমাণ এই নম্বরে আসবে।</div></div>
@@ -3135,7 +3159,7 @@ window.addEventListener('popstate',u);u();})();
             const teamBox = document.getElementById('learningTeamGrid');
             if (teamBox) { const team = Array.isArray(about.team) ? about.team : []; teamBox.innerHTML = team.length ? team.map(m => `<article class="learning-team-card">${m.imageUrl ? `<img src="${safeUrl(m.imageUrl)}" alt="${escapeHtml(m.name||'Team member')}" loading="lazy">` : `<div class="team-placeholder"><i class="fas fa-user"></i></div>`}<h6 class="fw-bold mt-2 mb-1">${escapeHtml(m.name||'Team Member')}</h6><div class="small text-primary">${escapeHtml(m.role||'Team')}</div><p class="small text-muted mt-2 mb-0">${escapeHtml(m.bio||'')}</p></article>`).join('') : '<div class="small text-muted">টিম পরিচিতি শিগগিরই যুক্ত হবে।</div>'; }
             const tutorialBox = document.getElementById('learningTutorialList');
-            if (tutorialBox) { const items = Array.isArray(settings.tutorialSessions) ? settings.tutorialSessions : []; tutorialBox.innerHTML = items.filter(x=>x.active!==false).map(x=>`<a class="d-flex align-items-center gap-3 text-decoration-none border-bottom py-3" href="${safeUrl(x.url)}" target="_blank" rel="noopener"><i class="fas fa-circle-play text-primary fa-lg"></i><span><strong class="d-block text-dark">${escapeHtml(x.title||'Video Tutorial')}</strong><small class="text-muted">${escapeHtml(x.section||'General')} · ${escapeHtml(x.description||'ভিডিও সেশন দেখুন')}</small></span><i class="fas fa-arrow-up-right-from-square ms-auto text-muted"></i></a>`).join('') || '<div class="small text-muted">এখনো কোনো ভিডিও সেশন প্রকাশ করা হয়নি।</div>'; }
+            if (tutorialBox) { const items = Array.isArray(settings.tutorialSessions) ? settings.tutorialSessions : []; tutorialBox.innerHTML = items.filter(x=>x.active!==false).map(x=>{const u=safeUrl(x.url);const canPlay=!!(window.f24VideoHTML&&window.f24VideoHTML(x.url));return `<div class="border-bottom py-3"><div class="d-flex align-items-center gap-3"><i class="fas fa-circle-play text-primary fa-lg"></i><span class="flex-grow-1"><strong class="d-block text-dark">${escapeHtml(x.title||'Video Tutorial')}</strong><small class="text-muted">${escapeHtml(x.section||'General')} · ${escapeHtml(x.description||'ভিডিও সেশন দেখুন')}</small></span></div>${canPlay?`<div class="mt-2"><button type="button" class="btn btn-sm btn-primary rounded-pill" data-url="${escapeHtml(x.url)}" onclick="f24PlayVid(this)"><i class="fas fa-play me-1"></i>ভিডিও চালান</button></div>`:`<a class="btn btn-sm btn-outline-primary rounded-pill mt-2" href="${u}" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square me-1"></i>ভিডিও দেখুন</a>`}</div>`;}).join('') || '<div class="small text-muted">এখনো কোনো ভিডিও সেশন প্রকাশ করা হয়নি।</div>'; }
             const helpBox = document.getElementById('learningHelpLinks');
             if (helpBox) { const links = Array.isArray(settings.helpCenterLinks) ? settings.helpCenterLinks : []; helpBox.innerHTML = links.map(x=>`<a class="btn btn-outline-primary btn-sm rounded-pill me-2 mb-2" href="${safeUrl(x.url)}" target="_blank" rel="noopener"><i class="fas fa-headset me-1"></i>${escapeHtml(x.label||'Support')}</a>`).join('') || '<span class="small text-muted">Help Center-এর লিংক Admin থেকে যুক্ত করা যাবে।</span>'; }
             const socialBox=document.getElementById('learningSocialLinks'); if(socialBox){const social=settings.socialLinks||{};const names={facebook:'Facebook',youtube:'YouTube',telegram:'Telegram',whatsapp:'WhatsApp',instagram:'Instagram',website:'Website'};socialBox.innerHTML=Object.entries(names).filter(([k])=>social[k]).map(([k,label])=>`<a class="btn btn-light btn-sm rounded-pill me-2 mb-2" href="${safeUrl(social[k])}" target="_blank" rel="noopener">${label}</a>`).join('')||'<span class="small text-muted">Social link Admin থেকে যুক্ত করা যাবে।</span>'; }
@@ -6628,21 +6652,24 @@ window.submitConvert=async function(){
  function shell(id,title,icon){document.getElementById('f24-wallet-css')||document.head.insertAdjacentHTML('beforeend',css);document.getElementById(id)?.remove();
   document.body.insertAdjacentHTML('beforeend',`<div class="modal-overlay active" id="${id}"><div class="modal-content f24w" style="max-width:480px;max-height:92vh;overflow-y:auto"><button class="modal-close" onclick="closeModal('${id}')">&#215;</button><h5 class="fw-bold mb-3"><i class="fas fa-${icon} me-2 text-primary"></i>${title}</h5><div id="${id}Body"></div></div></div>`);return document.getElementById(id+'Body');}
  const methods=type=>{try{return getPaymentMethods(type);}catch(e){return [];}};
+ // মাধ্যমের নিজস্ব রেট না থাকলে অ্যাডমিনের গ্লোবাল রেট (BDT default ১২০, USD/USDT/USDC = ১)
+ const gBase=(c,S)=>{S=S||{};if(c==='USD'||c==='USDT'||c==='USDC')return 1;const cr=S.currencyRates||{};if(c==='BDT')return Number(cr.bdtPerUsd||S.bdtPerUsd)||120;const k=c.toLowerCase()+'PerUsd';return Number(cr[k]||S[k])||0;};
 
  // ---------- DEPOSIT ----------
- window.openBuyCoins=function(){
+ window.openBuyCoins=async function(){
   if(!currentUser||!currentUserKey){showToast('দয়া করে লগইন করুন');return;}
+  let GR={};try{GR=(await get(settingsRef)).val()||{};}catch(e){}
   const body=shell('buyModal','Deposit','arrow-down');
   const list=methods('deposit');
   const home=()=>{ body.innerHTML=list.length?`<div class="small text-muted mb-2">কোন মাধ্যমে ডিপোজিট করবেন?</div><div class="mgrid">${list.map(m=>`<div class="mcard" data-id="${esc(m.id)}"><div class="lg">${logo(m)}</div><b>${esc(m.name)}</b><small>${esc(cur(m))}${m.network?' · '+esc(m.network):''}</small></div>`).join('')}</div>`:'<p class="text-muted">এই মুহূর্তে কোনো ডিপোজিট মাধ্যম চালু নেই। অ্যাডমিনের সাথে যোগাযোগ করুন।</p>';
    body.querySelectorAll('.mcard').forEach(c=>c.onclick=()=>form(list.find(x=>x.id===c.dataset.id)));};
-  const form=m=>{ const c=cur(m),rate=Number(m.depositRate)||0,mn=Number(m.minDeposit)||1,mx=Number(m.maxDeposit)||0;
+  const form=m=>{ const c=cur(m),rate=Number(m.depositRate)||gBase(c,GR),mn=Number(m.minDeposit)||1,mx=Number(m.maxDeposit)||0;
    const vid=embed(m.videoUrl);
    body.innerHTML=`<button class="btn btn-sm btn-light rounded-pill mb-2" id="dpBack"><i class="fas fa-arrow-left me-1"></i>মাধ্যম বদলান</button>
    <div class="d-flex align-items-center gap-2 mb-2"><div class="mcard lg" style="width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden">${logo(m)}</div><div><b>${esc(m.name)}</b><div class="small text-muted">${esc(c)}${m.network?' · '+esc(m.network):''}</div></div></div>
    ${rate>0?`<div class="box mb-2"><b>রেট:</b> ১ USD = ${fmt(rate,c)} ${esc(c)}</div>`:'<div class="alert alert-warning small">এই মাধ্যমের রেট এখনো সেট করা হয়নি — অ্যাডমিনের সাথে যোগাযোগ করুন।</div>'}
    <label class="form-label small mb-1">কত ডলার ডিপোজিট করবেন? (ন্যূনতম $${mn}${mx?', সর্বোচ্চ $'+mx:''})</label>
-   <div class="chips mb-1">${[1,5,10,25,50,100].filter(v=>v>=mn&&(!mx||v<=mx)).map(v=>`<button type="button" data-v="${v}">$${v}</button>`).join('')}</div>
+   <div class="chips mb-1">${[1,5,10,25,50,100].filter(v=>v>=mn&&(!mx||v<=mx)).map(v=>`<button type="button" data-v="${v}">$${v}${rate>0?`<small style="display:block;font-weight:500;font-size:.68rem;opacity:.75">${fmt(v*rate,c)} ${esc(c)}</small>`:''}</button>`).join('')}</div>
    <input type="number" inputmode="decimal" step="any" min="0" class="form-control mb-2" id="dpAmt" placeholder="ডলার লিখুন">
    <div class="calc mb-3"><div>আপনাকে পাঠাতে হবে: <b id="dpPay">—</b></div><div class="small">ওয়ালেটে যোগ হবে: <b id="dpGet">—</b></div></div>
    <div class="box mb-2"><div class="small text-muted">${m.kind==='crypto'?'এই ঠিকানায় পাঠান':'এই নম্বরে পাঠান'}${m.network?' ('+esc(m.network)+')':''}</div>
@@ -6691,12 +6718,13 @@ window.submitConvert=async function(){
   const bal=()=>Math.round((Number(currentUser.coins)||0)*100)/100;
   const home=()=>{ body.innerHTML=`<div class="box mb-3 d-flex justify-content-between align-items-center"><span>আপনার ব্যালেন্স</span><b class="fs-5">${usdFmt(bal())}</b></div>`+(list.length?`<div class="small text-muted mb-2">কোন মাধ্যমে টাকা নিবেন?</div><div class="mgrid">${list.map(m=>`<div class="mcard" data-id="${esc(m.id)}"><div class="lg">${logo(m)}</div><b>${esc(m.name)}</b><small>${esc(cur(m))}${m.network?' · '+esc(m.network):''}</small></div>`).join('')}</div>`:'<p class="text-muted">এই মুহূর্তে কোনো উইথড্র মাধ্যম চালু নেই।</p>');
    body.querySelectorAll('.mcard').forEach(c=>c.onclick=()=>form(list.find(x=>x.id===c.dataset.id)));};
-  const form=m=>{ const c=cur(m),rate=Number(m.withdrawRate)||0,fee=Number(m.feePercent)||0,mn=Number(m.minWithdraw)||Number(st0.minWithdraw)||1,mx=Number(m.maxWithdraw)||Number(st0.maxWithdraw)||0;
+  const form=m=>{ const c=cur(m),rate=Number(m.withdrawRate)||gBase(c,st0),fee=Number(m.feePercent)||0,mn=Number(m.minWithdraw)||Number(st0.minWithdraw)||1,mx=Number(m.maxWithdraw)||Number(st0.maxWithdraw)||0;
    const vid=embed(m.videoUrl),label=m.accountLabel||(m.kind==='crypto'?'Wallet Address':'অ্যাকাউন্ট নম্বর');
    body.innerHTML=`<button class="btn btn-sm btn-light rounded-pill mb-2" id="wdBack"><i class="fas fa-arrow-left me-1"></i>মাধ্যম বদলান</button>
    <div class="d-flex align-items-center gap-2 mb-2"><div class="mcard lg" style="width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden">${logo(m)}</div><div><b>${esc(m.name)}</b><div class="small text-muted">${esc(c)}${m.network?' · '+esc(m.network):''}</div></div></div>
    ${rate>0?`<div class="box mb-2"><b>রেট:</b> ১ USD = ${fmt(rate,c)} ${esc(c)}${fee?` &nbsp;·&nbsp; ফি ${fee}%`:''}<div class="small text-muted">আপনার ব্যালেন্স: ${usdFmt(bal())}</div></div>`:'<div class="alert alert-warning small">এই মাধ্যমের রেট এখনো সেট করা হয়নি।</div>'}
    <label class="form-label small mb-1">কত ডলার তুলবেন? (ন্যূনতম $${mn}${mx?', সর্বোচ্চ $'+mx:''})</label>
+   <div class="chips mb-1">${[1,5,10,20,50].filter(v=>v>=mn&&(!mx||v<=mx)).map(v=>`<button type="button" data-v="${v}">$${v}${rate>0?`<small style="display:block;font-weight:500;font-size:.68rem;opacity:.75">${fmt(v*(1-fee/100)*rate,c)} ${esc(c)}</small>`:''}</button>`).join('')}</div>
    <input type="number" inputmode="decimal" step="any" min="0" class="form-control mb-2" id="wdAmt" placeholder="ডলার লিখুন">
    <div class="calc mb-3"><div>আপনি পাবেন: <b id="wdGet">—</b></div><div class="small" id="wdFee">&nbsp;</div></div>
    <input class="form-control mb-2" id="wdAcc" placeholder="${esc(label)}">
@@ -6708,6 +6736,7 @@ window.submitConvert=async function(){
    <button class="btn w-100 rounded-pill fw-bold" id="wdGo" style="background:linear-gradient(110deg,#f4d58a,#d6ad55);color:#17130a"><i class="fas fa-paper-plane me-1"></i>উইথড্র রিকোয়েস্ট পাঠান</button><div id="wdSt" class="small mt-2"></div>`;
    const amt=()=>parseFloat(document.getElementById('wdAmt').value)||0;
    document.getElementById('wdAmt').oninput=()=>{const a=amt(),f=a*fee/100,net=a-f;document.getElementById('wdGet').textContent=a>0&&rate>0?fmt(net*rate,c)+' '+c:'—';document.getElementById('wdFee').textContent=a>0&&fee?`ফি: ${usdFmt(f)} · নেট: ${usdFmt(net)}`:'\u00a0';};
+   body.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const i=document.getElementById('wdAmt');i.value=b.dataset.v;i.oninput();body.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));});
    document.getElementById('wdBack').onclick=home;
    document.getElementById('wdGo').onclick=async()=>{
     const stt=document.getElementById('wdSt'),btn=document.getElementById('wdGo'),a=Math.round(amt()*100)/100;const err=t=>{stt.innerHTML='<span class="text-danger">'+t+'</span>';};
@@ -6746,6 +6775,14 @@ window.submitConvert=async function(){
  };
  window.f24ShowProof=function(id){const p=(window._f24Proof||{})[id];if(!p||!/^data:image\//.test(p))return;document.getElementById('f24ProofView')?.remove();
   document.body.insertAdjacentHTML('beforeend',`<div id="f24ProofView" style="position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center" onclick="this.remove()"><img src="${p}" style="max-width:96vw;max-height:92vh;border-radius:10px"></div>`);};
+})();
+
+// ===== রেজিস্ট্রেশন পেজের ভিডিও (অ্যাডমিন: Site Content → Registration Video) =====
+(function(){
+ const box=document.getElementById('regVideoBox');if(!box)return;
+ const e=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ get(ref(db,'settings/registerVideo')).then(sn=>{const v=sn.val()||{};const h=window.f24VideoHTML?window.f24VideoHTML(v.url):'';if(!h)return;
+  box.innerHTML='<div class="reg-video-card"><div class="reg-video-title">'+e(v.title||'কিভাবে কাজ করবেন — ভিডিওটি দেখে নিন')+'</div>'+h+'</div>';box.style.display='block';}).catch(()=>{});
 })();
 
 // ===== logo fallback (works even if /assets is missing, e.g. file opened from phone storage) =====
