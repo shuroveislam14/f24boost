@@ -8,7 +8,7 @@
 const admin = require('firebase-admin');
 const crypto = require('crypto');
 
-const APP = (process.env.APP_URL || 'https://f24boostmicrotask.vercel.app/').replace(/\/?$/, '/');
+const APP = (process.env.APP_URL || 'https://f24boost.vercel.app/').replace(/\/?$/, '/');
 const DB_URL = 'https://f24-boost-default-rtdb.firebaseio.com';
 
 function init() {
