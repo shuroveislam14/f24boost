@@ -65,10 +65,5 @@
       "schedule": "30 20 * * *"
     }
   ],
-  "cleanUrls": true,
-  "functions": {
-    "api/*.js": {
-      "maxDuration": 60
-    }
-  }
+  "cleanUrls": true
 }
