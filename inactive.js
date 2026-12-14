@@ -6,7 +6,7 @@ module.exports = async (req, res) => {
   try {
     if (!admin.apps.length) admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)), databaseURL: 'https://f24-boost-default-rtdb.firebaseio.com' });
     const db = admin.database(), now = Date.now(), cutoff = now - 10 * 864e5;
-    const APP = (process.env.APP_URL || 'https://f24boostmicrotask.vercel.app/').replace(/\/?$/, '/');
+    const APP = (process.env.APP_URL || 'https://f24boost.vercel.app/').replace(/\/?$/, '/');
     const users = (await db.ref('users').once('value')).val() || {};
     const alltok = (await db.ref('fcmTokens').once('value')).val() || {};
     let logo = (await db.ref('branding/logoUrl').once('value')).val() || '';
