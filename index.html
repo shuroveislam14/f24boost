@@ -1646,17 +1646,20 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
     <div id="landingPage" style="display:none;">
 <header class="lp-head"><div class="lp-wrap lp-bar">
             <a class="lp-brand" onclick="goHome()"><span class="lp-mark" style="background:none;padding:0"><img class="brand-logo" style="margin:0;width:34px;height:34px" src="/assets/f24-mark.png" alt="F24 Boost"></span>F24 Boost</a>
-            <nav class="lp-links"><a href="#lp-how">How it works</a><a href="#lp-calc">Earnings</a><a href="#lp-cats">Task types</a><a href="#lp-plans">Premium</a><a href="#lp-reviews">Reviews</a><a href="#lp-about">About</a><a href="#lp-faq">FAQ</a></nav>
+            <nav class="lp-links"><a href="#lp-how">How it works</a><a href="#lp-work">Work types</a><a href="#lp-calc">Earnings</a><a href="#lp-cats">Task types</a><a href="#lp-plans">Premium</a><a href="#lp-reviews">Reviews</a><a href="#lp-about">About</a><a href="#lp-faq">FAQ</a></nav>
             <div class="lp-actions"><button class="lp-btn ghost lp-guest" onclick="goAuth('login')">Login</button><button class="lp-btn solid lp-guest" onclick="goAuth('register')">Register</button><button class="lp-btn solid lp-user" onclick="enterDashboard()">Go to Dashboard</button></div>
         </div></header>
-
-        <section class="lp-hero"><div class="lp-wrap lp-hero-grid">
+<div class="f24-mcta"><button class="lp-btn solid big lp-guest" onclick="goAuth('register')">💰 কাজ শুরু করুন →</button></div>
+<section class="lp-hero"><div class="lp-wrap lp-hero-grid">
             <div>
                 <div class="lp-pill"><i class="fas fa-circle"></i> The global micro-task marketplace</div>
                 <h1>Earn money by completing small tasks, or get your own work done by thousands of people.</h1>
                 <p>Tasks from YouTube, Facebook, Instagram, Telegram and more in one place. Finish the task, submit a screenshot, and get paid in dollars once approved.</p>
                 <div class="lp-cta"><button class="lp-btn solid big lp-guest" onclick="goAuth('register')">Start for free</button><button class="lp-btn outline big lp-guest" onclick="goAuth('login')">Log in</button><button class="lp-btn solid big lp-user" onclick="enterDashboard()">Go to Dashboard</button></div>
                 <div class="lp-trust"><span><i class="fas fa-check"></i>Free registration</span><span><i class="fas fa-check"></i>Verified users</span><span><i class="fas fa-check"></i>Real-time updates</span></div>
+<div class="f24-chips"><span>▶ Watch &amp; rate videos</span><span>📲 Test an app</span><span>⭐ Review content</span><span>🔎 Web research</span><span>📱 Social media tasks</span></div>
+<div class="lp-guest" style="margin-top:10px"><a class="f24-or" onclick="goAuth('register')">অথবা আপনার প্রথম কাজ পোস্ট করুন →</a></div>
+<div class="f24-live" style="display:none"><i></i><span>লাইভ টাস্ক এখন: <b id="f24LiveTxt">0</b></span></div>
             </div>
             <div class="lp-board" aria-hidden="true">
                 <div class="lp-board-top"><b>Live task board</b><span>Sample</span></div>
@@ -1685,7 +1688,39 @@ body.dark-mode .modal-overlay.f24-pagelike{background:#0f0d09}
             <div><b data-k="workers">0</b><span>Workers active</span></div><div><b data-k="tasks">0</b><span>Tasks completed</span></div><div><b data-k="paid">0</b><span>Paid out</span></div><div><b data-k="active">0</b><span>Live tasks now</span></div>
         </div></section>
 
-        <style>
+        <style id="f24-design-v2">
+#landingPage .lp-hero{position:relative;overflow:hidden}
+#landingPage .lp-hero::before,#landingPage .lp-hero::after{content:"";position:absolute;border-radius:26px;pointer-events:none;opacity:.5;animation:f24fl 9s ease-in-out infinite}
+#landingPage .lp-hero::before{width:120px;height:120px;left:3%;bottom:8%;background:linear-gradient(135deg,#7040d8,#b48cff);transform:rotate(18deg)}
+#landingPage .lp-hero::after{width:90px;height:90px;right:6%;top:10%;background:linear-gradient(135deg,#e7bd58,#ff8f3d);transform:rotate(-14deg);animation-delay:-4s}
+@keyframes f24fl{0%,100%{margin-top:0}50%{margin-top:-16px}}
+#landingPage .lp-hero-grid{position:relative;z-index:1}
+.f24-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.f24-chips span{padding:7px 13px;border-radius:30px;background:rgba(255,255,255,.07);border:1px solid rgba(231,189,88,.3);font-size:.85rem}
+.f24-or{cursor:pointer;font-weight:700;color:#e7bd58;text-decoration:none}.f24-or:hover{text-decoration:underline}
+.f24-live{align-items:center;gap:8px;margin-top:14px;font-size:.92rem}
+.f24-live i{width:9px;height:9px;border-radius:50%;background:#2ecc71;animation:f24p 1.8s infinite}
+@keyframes f24p{0%{box-shadow:0 0 0 0 rgba(46,204,113,.6)}70%,100%{box-shadow:0 0 0 10px rgba(46,204,113,0)}}
+#landingPage .lp-stats-grid>div{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px 14px;text-align:center}
+#landingPage .lp-stats-grid>div::before{display:block;font-size:1.9rem;margin-bottom:6px}
+#landingPage .lp-stats-grid>div:nth-child(1)::before{content:"👥"}#landingPage .lp-stats-grid>div:nth-child(2)::before{content:"✅"}#landingPage .lp-stats-grid>div:nth-child(3)::before{content:"💵"}#landingPage .lp-stats-grid>div:nth-child(4)::before{content:"⚡"}
+#landingPage .lp-live-grid>*,#landingPage .lp-panel{transition:transform .25s,box-shadow .25s}
+#landingPage .lp-live-grid>*:hover,#landingPage .lp-panel:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.35)}
+#lp-work .wc{border-color:rgba(231,189,88,.3)}
+.f24rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.f24rv.in{opacity:1;transform:none}
+.f24-mcta{display:none}
+@media(max-width:760px){.f24-mcta{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:60;pointer-events:none}.f24-mcta .lp-btn{width:100%;pointer-events:auto;box-shadow:0 10px 30px rgba(0,0,0,.45)}#landingPage{padding-bottom:76px}}
+@media(prefers-reduced-motion:reduce){.f24rv{opacity:1;transform:none;transition:none}#landingPage .lp-hero::before,#landingPage .lp-hero::after{animation:none}}
+</style>
+<script>
+(function(){
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+const arm=()=>document.querySelectorAll('#landingPage .lp-sec,#landingPage .lp-live-section').forEach(x=>{if(x.dataset.rv)return;x.dataset.rv='1';x.classList.add('f24rv');io.observe(x);});
+arm();setInterval(arm,3000);setTimeout(()=>document.querySelectorAll('.f24rv:not(.in)').forEach(x=>{const r=x.getBoundingClientRect();if(r.top<innerHeight)x.classList.add('in');}),2500);}
+setInterval(()=>{const el=document.querySelector('#lpStats [data-k="active"]'),t=document.getElementById('f24LiveTxt');if(!el||!t)return;const n=parseInt(String(el.textContent).replace(/[^\d]/g,''))||0;if(n>0){t.textContent=n.toLocaleString('en-US');t.closest('.f24-live').style.display='inline-flex';}},2500);
+})();
+</script>
+<style>
 #lp-work .w4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}
 #lp-work .wc,#lp-work .wcol,#lp-work .wt{background:rgba(127,127,127,.09);border:1px solid rgba(127,127,127,.22);border-radius:20px;padding:20px;transition:transform .25s,box-shadow .25s}
 #lp-work .wc:hover,#lp-work .wt:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.14)}
