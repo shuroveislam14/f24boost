@@ -1801,7 +1801,8 @@ window.f24PlayVid=function(b){var h=window.f24VideoHTML(b.getAttribute('data-url
             <h2>Work. Earn.<br>Or hire.</h2>
             <ul><li><i class="fas fa-shield-halved"></i>Document and face verified community</li><li><i class="fas fa-bolt"></i>Real-time wallet and approvals</li><li><i class="fas fa-crown"></i>Premium projects and community posts</li></ul></div>
         <div class="auth-card" style="background:#ffffff;border-radius:24px;padding:32px 28px;box-shadow:0 8px 30px rgba(0,0,0,0.08);border:1px solid #edf2f7;width:100%;">
-            <div class="brand" style="font-size:1.6rem;font-weight:700;color:#17130a;text-align:center;margin-bottom:6px;"><img class="brand-logo" style="width:54px;height:54px;display:block;margin:0 auto 6px" src="/assets/f24-mark.png" alt="F24 Boost"> F24 Boost</div>
+            <div style="text-align:left;margin:-14px 0 10px"><a onclick="goHome()" style="cursor:pointer;color:#8b692d;font-size:.85rem;font-weight:600;text-decoration:none"><i class="fas fa-arrow-left me-1"></i>হোমে ফিরুন</a></div>
+            <div class="brand" onclick="goHome()" title="হোমে যান" style="cursor:pointer;font-size:1.6rem;font-weight:700;color:#17130a;text-align:center;margin-bottom:6px;"><img class="brand-logo" style="width:54px;height:54px;display:block;margin:0 auto 6px" src="/assets/f24-mark.png" alt="F24 Boost"> F24 Boost</div>
             <div class="sub" style="text-align:center;color:#5d6f80;font-size:0.9rem;margin-bottom:24px;">Creator community</div>
             <div id="autoLoginTimer" class="auto-login-timer text-center" style="display:none;"><i class="fas fa-clock me-1"></i> Auto login in <span id="countdownDisplay">10</span> seconds...</div>
             <form id="loginForm">
@@ -2662,6 +2663,15 @@ window.f24PlayVid=function(b){var h=window.f24VideoHTML(b.getAttribute('data-url
             let _ck=(document.cookie.match(/(?:^|; )f24s=([^;]+)/)||[])[1];
             if (!_ck && !localStorage.getItem('f24_user') && window.F24_IN_TG && Telegram.WebApp.CloudStorage) {
                 try { const _tgk = await new Promise(res => { const t = setTimeout(() => res(''), 1800); try { Telegram.WebApp.CloudStorage.getItem('f24s', (e, v) => { clearTimeout(t); res(e ? '' : (v || '')); }); } catch (x) { clearTimeout(t); res(''); } }); if (_tgk) _ck = encodeURIComponent(_tgk); } catch (e) {}
+            }
+            // Telegram পরিচয় দিয়ে স্বয়ংক্রিয় লগইন (সার্ভার initData যাচাই করে) — স্টোরেজ মুছে গেলেও আবার লগইন লাগবে না
+            if (!_ck && !localStorage.getItem('f24_user') && window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) {
+                try {
+                    const _ac = new AbortController(); const _at = setTimeout(() => _ac.abort(), 4500);
+                    const _r = await fetch('/api/tglogin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData: Telegram.WebApp.initData }), signal: _ac.signal });
+                    clearTimeout(_at); const _j = await _r.json();
+                    if (_j && _j.ok && _j.key) _ck = encodeURIComponent(_j.key);
+                } catch (e) {}
             }
             const stored = localStorage.getItem('f24_user') || (_ck ? JSON.stringify({ key: decodeURIComponent(_ck) }) : null);
             let userData = null;
@@ -6848,12 +6858,12 @@ window.submitConvert=async function(){
   if(typeof currentUserKey==='undefined'||!currentUserKey)return;
   const ok=localStorage.getItem('f24_tg_ok_'+currentUserKey)==='1'||(currentUser&&currentUser.tgAllowed);
   const g=document.getElementById('tgGate');
-  if(ok){g&&g.remove();if(!saved&&tu.id){saved=true;update(ref(db,`users/${currentUserKey}`),{telegramId:tu.id,tgName:tu.username||'',tgAllowed:true}).catch(()=>{});}return;}
+  if(ok){g&&g.remove();if(!saved&&tu.id){saved=true;update(ref(db,`users/${currentUserKey}`),{telegramId:tu.id,tgName:tu.username||'',tgAllowed:true}).catch(()=>{});update(ref(db,'tgIndex'),{[tu.id]:currentUserKey}).catch(()=>{});}return;}
   if(g)return;
   document.body.insertAdjacentHTML('beforeend',`<div id="tgGate"><div style="max-width:380px"><img src="${window.F24_LOGO}" alt=""><h4>Turn on notifications</h4><p>Allow F24 Boost to message you in Telegram. You will get new tasks, approvals, payments and password-reset updates here. This is required to use the app.</p><button onclick="tgAllow()">Allow notifications</button><small id="tgHelp" style="display:block;margin-top:10px;opacity:.8"></small></div></div>`);
  };
  window.tgAllow=function(){
-  const done=()=>{try{localStorage.setItem('f24_tg_ok_'+currentUserKey,'1');}catch(e){}update(ref(db,`users/${currentUserKey}`),{telegramId:tu.id||null,tgName:tu.username||'',tgAllowed:true}).catch(()=>{});document.getElementById('tgGate')?.remove();try{showToast('Notifications enabled ✅');}catch(e){}};
+  const done=()=>{try{localStorage.setItem('f24_tg_ok_'+currentUserKey,'1');}catch(e){}update(ref(db,`users/${currentUserKey}`),{telegramId:tu.id||null,tgName:tu.username||'',tgAllowed:true}).catch(()=>{});if(tu.id)update(ref(db,'tgIndex'),{[tu.id]:currentUserKey}).catch(()=>{});document.getElementById('tgGate')?.remove();try{showToast('Notifications enabled ✅');}catch(e){}};
   if(TG.requestWriteAccess){TG.requestWriteAccess(a=>{if(a)done();else document.getElementById('tgHelp').textContent='Please tap Allow. If it does not appear, open the bot chat, press Start, then try again.';});}
   else{document.getElementById('tgHelp').innerHTML='Open <a href="https://t.me/'+tgBot()+'" style="color:#f4d58a">@'+tgBot()+'</a>, press Start, then come back and tap Allow.';TG.openTelegramLink&&TG.openTelegramLink('https://t.me/'+tgBot());setTimeout(done,2500);}
  };
