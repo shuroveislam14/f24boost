@@ -1412,6 +1412,33 @@ window.f24VideoHTML=function(u){u=String(u||'').trim();if(!/^https:\/\//i.test(u
  return '';};
 window.f24PlayVid=function(b){var h=window.f24VideoHTML(b.getAttribute('data-url'));if(h)b.parentNode.innerHTML=h;};
 </script>
+<script>
+/* প্রতিটি রুটের আলাদা <title> ও <meta description>; /tasks/ID → /task/ID */
+(function(){
+ var M={'':['F24 Boost – কাজের হোমপেজ | ছোট কাজ করে ডলার আয়','লাইভ মাইক্রো-টাস্ক দেখুন, কাজ করুন এবং অ্যাপ্রুভ হলে ডলার আয় করুন। বিকাশ/নগদে উইথড্র।'],
+ tasks:['কাজের তালিকা – F24 Boost','YouTube, Facebook, Instagram, Telegram সহ সব প্ল্যাটফর্মের লাইভ কাজ ও রিওয়ার্ড দেখুন।'],
+ task:['কাজের বিবরণ – F24 Boost','কাজের ধাপ, রিওয়ার্ড ও প্রমাণ জমা দেওয়ার নিয়ম দেখুন।'],
+ wallet:['ওয়ালেট – F24 Boost','আপনার ডলার ব্যালেন্স, ডিপোজিট, উইথড্র ও লেনদেনের হিসাব।'],
+ deposit:['ডিপোজিট – F24 Boost','বিকাশ/নগদে সহজে ডিপোজিট করুন, ডলারের হিসাব সাথে সাথে দেখুন।'],
+ withdraw:['উইথড্র – F24 Boost','ডলার তুলুন — কত টাকা পাবেন তা আগেই দেখুন।'],
+ referral:['রেফারেল – F24 Boost','আপনার রেফারেল লিংক শেয়ার করুন এবং ১০ লেভেল পর্যন্ত কমিশন পান।'],
+ profile:['প্রোফাইল – F24 Boost','আপনার প্রোফাইল, লেভেল ও অ্যাকাউন্ট সেটিংস।'],
+ faq:['সাধারণ প্রশ্ন (FAQ) – F24 Boost','F24 Boost সম্পর্কে সচরাচর জিজ্ঞাসিত প্রশ্নের উত্তর।'],
+ 'how-it-works':['কীভাবে কাজ করে – F24 Boost','রেজিস্ট্রেশন থেকে উইথড্র পর্যন্ত ধাপে ধাপে নির্দেশিকা।'],
+ categories:['কাজের ধরন – F24 Boost','কাজের বিভিন্ন ক্যাটাগরি ও প্ল্যাটফর্ম।'],
+ reviews:['রিভিউ – F24 Boost','ইউজারদের মতামত ও রিভিউ।'],
+ login:['লগইন – F24 Boost','আপনার F24 Boost অ্যাকাউন্টে লগইন করুন।'],
+ register:['রেজিস্ট্রেশন – F24 Boost','বিনামূল্যে অ্যাকাউন্ট খুলুন এবং কাজ শুরু করুন।']};
+ var m=location.pathname.match(/^\/tasks\/([\w-]+)\/?$/);if(m)try{history.replaceState(null,'','/task/'+m[1]);}catch(e){}
+ function t(){try{var sg=location.pathname.replace(/^\/|\/$/g,'').split('/')[0];var d=M[sg]||M[''];document.title=d[0];
+  var x=document.querySelector('meta[name="description"]');if(!x){x=document.createElement('meta');x.name='description';document.head.appendChild(x);}x.setAttribute('content',d[1]);
+  var og=document.querySelector('meta[property="og:title"]');if(og)og.setAttribute('content',d[0]);}catch(e){}}
+ var ps=history.pushState,rs=history.replaceState;
+ history.pushState=function(){var r=ps.apply(this,arguments);t();return r;};
+ history.replaceState=function(){var r=rs.apply(this,arguments);t();return r;};
+ window.addEventListener('popstate',t);window.addEventListener('DOMContentLoaded',t);t();
+})();
+</script>
 </head>
 <body>
 <div id="langBar"><i class="fas fa-language lb-ico"></i><select id="langSelect" aria-label="Language" onchange="setSiteLang(this.value)"><option value="en">🌐 English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="id">Indonesia</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh-CN">中文</option><option value="ne">नेपाली</option><option value="ta">தமிழ்</option><option value="vi">Tiếng Việt</option></select></div><div id="google_translate_element" style="display:none"></div>
@@ -5823,13 +5850,19 @@ window.f24PlayVid=function(b){var h=window.f24VideoHTML(b.getAttribute('data-url
         function loadLandingProjects() {
             const box = document.getElementById('lpLiveJobs');
             if (!box) return;
-            onValue(projectsRef, (snap) => {
+            const lpDraw = (snap) => {
                 const data = snap.val() || {};
-                const items = Object.entries(data)
+                const allLive = Object.entries(data)
                     .filter(([key, p]) => p && p.status === 'live' && !p.hidden && Number(p.remaining) > 0)
                     .map(([id, p]) => ({ id, ...p }))
-                    .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0))
-                    .slice(0, 6);
+                    .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+                // প্ল্যাটফর্ম ফিল্টার চিপ
+                const e2 = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+                const plats = [...new Set(allLive.map(p => String(p.platform || '').trim()).filter(Boolean))];
+                let fb = document.getElementById('lpLiveFilter');
+                if (!fb) { fb = document.createElement('div'); fb.id = 'lpLiveFilter'; fb.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px'; box.parentNode.insertBefore(fb, box); }
+                fb.innerHTML = plats.length > 1 ? ['', ...plats].map(x => `<button type="button" class="lp-btn ${(window.__lpPlat || '') === x ? 'solid' : 'outline'}" style="padding:6px 14px;font-size:.82rem" data-p="${e2(x)}" onclick="window.__lpPlat=this.dataset.p;window.__lpRedraw()">${x ? e2(x) : 'সব কাজ'}</button>`).join('') : '';
+                const items = allLive.filter(p => !window.__lpPlat || String(p.platform || '').trim() === window.__lpPlat).slice(0, 12);
                 if (!items.length) {
                     box.innerHTML = '<div class="lp-live-empty"><i class="fas fa-inbox me-2"></i>এই মুহূর্তে নতুন কাজ নেই। পরে আবার দেখুন।</div>';
                     return;
@@ -5851,17 +5884,20 @@ window.f24PlayVid=function(b){var h=window.f24VideoHTML(b.getAttribute('data-url
                             <strong class="lp-live-title">${esc(p.title || 'নতুন কাজ')}</strong>
                             <div class="lp-live-tags"><span class="lp-platform">${esc(p.platform || 'অন্যান্য')}</span>${taskNames.map(t => `<span>${esc(t)}</span>`).join('')}</div>
                             <div class="lp-live-meta"><strong><i class="fas fa-dollar-sign me-1"></i>${f24Fmt(f24EffReward(p)).replace("$","")}</strong><span><i class="fas fa-users me-1"></i>${Number(p.remaining || 0)}টি বাকি</span></div>
+                            ${(() => { const rem = Number(p.remaining || 0), dn = Number(p.completed || 0), tot = Number(p.participants || p.totalTasks || 0) || (dn + rem), pc = tot ? Math.min(100, Math.round(dn * 100 / tot)) : 0; return `<div style="height:6px;background:#eee;border-radius:6px;overflow:hidden;margin-top:8px"><div style="height:100%;width:${pc}%;background:linear-gradient(90deg,#d6ad55,#b8892f)"></div></div><small style="font-size:.7rem;opacity:.7">${dn}/${tot} সম্পন্ন</small>`; })()}
                         </div>
-                        <button class="lp-live-join" onclick="landingJoinProject('${esc(p.id)}')">Join Now</button>
+                        <button class="lp-live-join" onclick="landingJoinProject('${esc(p.id)}')">কাজ শুরু করুন</button>
                     </article>`;
                 }).join('');
-            }, (err) => {
+            };
+            window.__lpRedraw = () => { if (window.__lpSnap) lpDraw(window.__lpSnap); };
+            onValue(projectsRef, (snap) => { window.__lpSnap = snap; lpDraw(snap); }, (err) => {
                 console.error('Landing projects error:', err);
                 box.innerHTML = '<div class="lp-live-empty">কাজের তালিকা এখন লোড করা যাচ্ছে না।</div>';
             });
         }
         window.landingJoinProject = function(id) {
-            if (!currentUser) { goAuth('login'); return; }
+            if (!currentUser) { try { showToast('কাজ শুরু করতে লগইন করুন (অ্যাকাউন্ট না থাকলে রেজিস্টার করুন)'); } catch (e) {} goAuth('login'); return; }
             enterDashboard();
             setTimeout(() => { if (typeof window.openProjectModal === 'function') window.openProjectDetails(id); }, 700);
         };
@@ -5949,12 +5985,15 @@ window.f24PlayVid=function(b){var h=window.f24VideoHTML(b.getAttribute('data-url
         const referralFromUrl = new URLSearchParams(location.search).get('ref');
         if (referralFromUrl) {
             const refInput = document.getElementById('regReferral');
+            try { localStorage.setItem('f24_ref', referralFromUrl.trim().toUpperCase()); } catch (e) {}
             if (refInput) refInput.value = referralFromUrl.trim().toUpperCase();
             const cleanUrl = new URL(location.href); cleanUrl.searchParams.delete('ref');
             history.replaceState({}, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
         }
         initApp();
-        if (referralFromUrl) { setTimeout(() => { try { if (!currentUser) { document.getElementById('landingPage').style.display='none'; goAuth('register'); } } catch (e) {} }, 400); }
+        // রেফারেল কোড সংরক্ষিত থাকে (পরে রেজিস্ট্রেশনে স্বয়ংক্রিয় বসে); ইউজারকে জোর করে রেজিস্ট্রেশনে পাঠানো হয় না
+        try { const _sr = localStorage.getItem('f24_ref'), _ri = document.getElementById('regReferral'); if (_sr && _ri && !_ri.value) _ri.value = _sr; } catch (e) {}
+        if (referralFromUrl) { setTimeout(() => { try { if (!currentUser && typeof showToast === 'function') showToast('রেফারেল কোড প্রয়োগ হয়েছে — রেজিস্টার করলে কোড বসে যাবে'); } catch (e) {} }, 600); }
 
 // ===== F24 dedicated job details page (full page, not a popup) =====
 window.openProjectDetails = async function(projectId){
@@ -6534,7 +6573,7 @@ window.submitConvert=async function(){
   let tries=0;const iv=setInterval(()=>{tries++;const sg=cur().split('/')[0];
    if(!sg||/^(login|register)$/.test(sg)){if(tries>2)clearInterval(iv);return;}
    if(typeof currentUserKey!=='undefined'&&currentUserKey){clearInterval(iv);follow();return;}
-   if(tries>=7){clearInterval(iv);try{if(typeof goAuth==='function')goAuth('register');showToast('Please register or log in to continue');}catch(e){}}},500);
+   if(tries>=7){clearInterval(iv);try{if(!/^(tasks|task|faq|how-it-works|categories|reviews|work-types|guide)$/.test(sg))showToast('এই পেজ দেখতে লগইন করুন');}catch(e){}}},500);
  }
  if(typeof baseAuth==='function')window.goAuth=function(mode){if(mode==='login'&&typeof currentUserKey!=='undefined'&&currentUserKey&&currentUser){try{enterApp();return;}catch(e){}}try{if(cur()!==mode)history.replaceState(null,'',urlFor(mode));}catch(e){}return baseAuth.apply(this,arguments);};
  setTimeout(()=>{const sg=cur().split('/')[0];if((sg==='login'||sg==='register')&&typeof currentUserKey!=='undefined'&&!currentUserKey&&typeof goAuth==='function')goAuth(sg);},900);
@@ -6787,12 +6826,16 @@ window.submitConvert=async function(){
   document.body.insertAdjacentHTML('beforeend',`<div id="f24ProofView" style="position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center" onclick="this.remove()"><img src="${p}" style="max-width:96vw;max-height:92vh;border-radius:10px"></div>`);};
 })();
 
-// ===== রেজিস্ট্রেশন পেজের ভিডিও (অ্যাডমিন: Site Content → Registration Video) =====
+// ===== রেজিস্ট্রেশন পেজের ভিডিও + ধাপে ধাপে নির্দেশনা (অ্যাডমিন: Site Content → Registration Video) =====
 (function(){
  const box=document.getElementById('regVideoBox');if(!box)return;
  const e=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- get(ref(db,'settings/registerVideo')).then(sn=>{const v=sn.val()||{};const h=window.f24VideoHTML?window.f24VideoHTML(v.url):'';if(!h)return;
-  box.innerHTML='<div class="reg-video-card"><div class="reg-video-title">'+e(v.title||'কিভাবে কাজ করবেন — ভিডিওটি দেখে নিন')+'</div>'+h+'</div>';box.style.display='block';}).catch(()=>{});
+ const steps=['"Register" চাপুন — নাম, মোবাইল নম্বর ও পাসওয়ার্ড দিন।','অ্যাকাউন্ট ভেরিফাই করুন (প্রয়োজন হলে)।','কাজের তালিকা থেকে পছন্দের কাজ বেছে নিন।','কাজ শেষে প্রমাণের স্ক্রিনশট জমা দিন।','অ্যাপ্রুভ হলে ডলার ব্যালেন্সে যোগ হবে — Withdraw করুন।'];
+ const list='<ol style="margin:12px 4px 2px;padding-left:20px;font-size:.88rem;line-height:1.7;color:#3b3322">'+steps.map(x=>'<li>'+e(x)+'</li>').join('')+'</ol>';
+ const draw=v=>{const h=window.f24VideoHTML?window.f24VideoHTML(v&&v.url):'';
+  box.innerHTML='<div class="reg-video-card"><div class="reg-video-title">'+e((v&&v.title)||'কিভাবে কাজ করবেন — ভিডিওটি দেখে নিন')+'</div>'+(h||'<div style="text-align:center;font-size:.85rem;color:#8a7c5c;margin-bottom:4px">ভিডিও এখন পাওয়া যাচ্ছে না — নিচের ধাপগুলো অনুসরণ করুন।</div>')+list+'</div>';box.style.display='block';};
+ get(ref(db,'settings/registerVideo')).then(sn=>{const v=sn.val()||{};if(v.url)return draw(v);
+  return get(ref(db,'settings/tutorials/registerVideoUrl')).then(s2=>draw({url:s2.val()||''}));}).catch(()=>draw({url:''}));
 })();
 
 // ===== logo fallback (works even if /assets is missing, e.g. file opened from phone storage) =====
