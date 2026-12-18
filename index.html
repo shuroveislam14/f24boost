@@ -3,7 +3,7 @@
 <head>
 <!-- F24-BUILD 2026-12-09 r3 : stray patch text removed -->
     <script>if(localStorage.getItem("f24_user"))document.documentElement.classList.add("has-session")</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://f24-boost-default-rtdb.firebaseio.com" crossorigin /><link rel="preconnect" href="https://www.gstatic.com" crossorigin /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -1399,6 +1399,17 @@ window.addEventListener('popstate',u);u();})();
 .reg-video-card{background:#fff;border:1px solid #e6e1f5;border-radius:18px;padding:12px;box-shadow:0 6px 20px rgba(23,19,10,.08)}
 .reg-video-title{font-weight:700;text-align:center;color:#1b2440;margin:2px 4px 10px;font-size:.95rem;line-height:1.4}
 body.dark-mode .reg-video-card{background:#1d1810;border-color:#3a2f1a}body.dark-mode .reg-video-title{color:#f3ead2}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.role-opt{position:relative;cursor:pointer;margin:0}
+.role-opt input{position:absolute;opacity:0;pointer-events:none}
+.role-card{display:flex;flex-direction:column;gap:3px;align-items:flex-start;border:1.5px solid #e6dfcb;border-radius:14px;padding:10px 11px;background:#fff;height:100%;transition:.15s}
+.role-card i{color:#8b692d;font-size:1.1rem}.role-card b{font-size:.9rem;color:#17130a}.role-card small{font-size:.72rem;color:#6b6250;line-height:1.35}
+.role-opt input:checked+.role-card{border-color:#d6ad55;background:#fff6dc;box-shadow:0 0 0 3px rgba(214,173,85,.25)}
+html:not(.role-buyer) #buyerGuide{display:none}
+html.role-worker .menu-item[data-page="create"],html.role-worker .nav-item[data-page="create"],html.role-worker [onclick*="openMyProjects"]{display:none!important}
+html.role-buyer .menu-item[data-page="search"],html.role-buyer .nav-item[data-page="search"],html.role-buyer [onclick*="openMySubmissions"],html.role-buyer .dashboard-quick-links button[onclick*="'search'"]{display:none!important}
+html.in-telegram.tg-new .lp-guest[onclick*="'login'"]{display:none!important}
+html.in-telegram.tg-new .lp-foot a[onclick*="login"]{display:none}
 </style>
 <script>
 /* ভিডিও হেল্পার: YouTube / Vimeo / Google Drive / সরাসরি .mp4 — সবই পেজের ভেতরেই চলে */
@@ -1847,6 +1858,13 @@ window.f24PlayVid=function(b){var h=window.f24VideoHTML(b.getAttribute('data-url
             <div id="registerForm" style="display:none;margin-top:20px;">
                 <h6 class="text-center mb-3"><i class="fas fa-user-plus me-2"></i>নতুন অ্যাকাউন্ট</h6>
                  <div id="regVideoBox" style="display:none;margin-bottom:14px"></div>
+                <div class="mb-3" id="regRoleBox">
+                    <div class="small fw-bold mb-2" style="color:#17130a">আপনি কোন ধরনের ইউজার? <span class="text-danger">*</span></div>
+                    <div class="role-grid">
+                        <label class="role-opt"><input type="radio" name="regRole" value="worker"><span class="role-card"><i class="fas fa-laptop-code"></i><b>আমি ফ্রিল্যান্সার</b><small>কাজ করে ডলার আয় করব (কাজ আপলোড করা যাবে না)</small></span></label>
+                        <label class="role-opt"><input type="radio" name="regRole" value="buyer"><span class="role-card"><i class="fas fa-briefcase"></i><b>আমি বায়ার</b><small>কাজ আপলোড করে অন্যদের দিয়ে করিয়ে নেব</small></span></label>
+                    </div>
+                </div>
                 <div class="mb-2"><input type="text" class="form-control form-control-custom" id="regFullName" placeholder="পূর্ণ নাম" /></div>
                 <div class="mb-2"><input type="text" class="form-control form-control-custom" id="regUsername" placeholder="ইউজারনেম" /></div>
                 <div class="mb-2"><input type="tel" inputmode="tel" class="form-control form-control-custom" id="regPhone" placeholder="WhatsApp নম্বর (দেশের কোড সহ, যেমন 8801XXXXXXXXX)" /><div class="small mt-1" style="color:#8b692d"><i class="fab fa-whatsapp me-1"></i>অবশ্যই আপনার চালু <b>WhatsApp নম্বর</b> দিন — ডিপোজিট/উইথড্রের যোগাযোগ ও পেমেন্টের প্রমাণ এই নম্বরে আসবে।</div></div>
@@ -2077,6 +2095,16 @@ window.f24PlayVid=function(b){var h=window.f24VideoHTML(b.getAttribute('data-url
             <!-- ===== CREATE PAGE ===== -->
             <div class="page-section" id="createPage">
                 <h5 class="fw-bold mb-3"><i class="fas fa-plus-circle me-2 text-primary"></i>Create Project</h5>
+                <div id="buyerGuide" class="wallet-card" style="margin-bottom:14px;padding:14px 16px;border-radius:16px;background:#fff8e6;border:1px solid #f0d98c;color:#4a3b14">
+                    <b><i class="fas fa-circle-info me-1"></i>বায়ার: কীভাবে কাজ আপলোড করবেন</b>
+                    <ol style="margin:8px 0 0;padding-left:20px;font-size:.88rem;line-height:1.7">
+                        <li>নিচে কাজের শিরোনাম, লিংক ও নির্দেশনা লিখুন।</li>
+                        <li>কতজন কাজ করবে এবং প্রতিজনের রিওয়ার্ড ঠিক করুন।</li>
+                        <li>খরচ আপনার ব্যালেন্স থেকে কাটা হবে — দরকার হলে আগে Deposit করুন।</li>
+                        <li>"জমা দিন" চাপুন। অ্যাডমিন অ্যাপ্রুভ করলে কাজ লাইভ হবে এবং ফ্রিল্যান্সাররা করতে পারবে।</li>
+                        <li>কাজ জমা পড়লে "My Projects" থেকে দেখে অ্যাপ্রুভ বা রিজেক্ট করুন।</li>
+                    </ol>
+                </div>
                 <div id="premiumRequiredMsg" style="display:none;background:#fff3cd;color:#856404;border:1px solid #ffc107;padding:16px;border-radius:16px;margin-bottom:14px;" class="wallet-card">
                     <i class="fas fa-crown me-2"></i> <strong>প্রিমিয়াম প্রয়োজন!</strong> প্রকল্প তৈরি করতে প্রিমিয়াম সাবস্ক্রিপশন প্রয়োজন।
                     <button class="btn btn-warning btn-sm rounded-pill mt-2" onclick="openPremiumPurchase()"><i class="fas fa-crown me-1"></i>প্রিমিয়াম নিন</button>
@@ -2630,6 +2658,7 @@ window.f24PlayVid=function(b){var h=window.f24VideoHTML(b.getAttribute('data-url
             { const _d = phone.replace(/[^\d]/g, ''); if (!/^\+?[\d\s-]{8,18}$/.test(phone) || _d.length < 8 || _d.length > 15) { msg.innerHTML = '<span class="text-danger">সঠিক WhatsApp নম্বর দিন (দেশের কোডসহ, যেমন 8801XXXXXXXXX)</span>'; return; } }
             if (password.length < 6) { msg.innerHTML = '<span class="text-danger">পাসওয়ার্ড কমপক্ষে ৬ অক্ষর</span>'; return; }
             if (password !== confirmPass) { msg.innerHTML = '<span class="text-danger">পাসওয়ার্ড মিলছে না</span>'; return; }
+            if (!document.querySelector('input[name="regRole"]:checked')) { msg.innerHTML = '<span class="text-danger">উপরে বেছে নিন: আপনি ফ্রিল্যান্সার না বায়ার</span>'; return; }
             try {
                 const [dU, dP, dE] = await withTimeout(Promise.all([findUserBy('username', username), findUserBy('phone', phone), email ? findUserBy('email', email) : null]), 15000);
                 if (dU) { msg.innerHTML = '<span class="text-danger">ইউজারনেম নেওয়া হয়েছে</span>'; return; }
@@ -2649,7 +2678,8 @@ window.f24PlayVid=function(b){var h=window.f24VideoHTML(b.getAttribute('data-url
                     isPremium: false, premiumExpiry: null, verified: false,
                     joinDate: new Date().toISOString(), referralCount: 0, referralRewards: 0,
                     dailyStreak: 0, lastCheckin: null, isBlocked: false, pendingCoins: 0,
-                    totalProjects: 0, completedProjects: 0, referrerId: referrerId || null
+                    totalProjects: 0, completedProjects: 0, referrerId: referrerId || null,
+                    role: (document.querySelector('input[name="regRole"]:checked') || {}).value || 'worker'
                 };
                 const newRef = push(usersRef);
                 await set(newRef, newUser);
@@ -2750,6 +2780,7 @@ window.f24PlayVid=function(b){var h=window.f24VideoHTML(b.getAttribute('data-url
                 currentUserKey = userKey;
                 document.documentElement.classList.add('has-session');
             }
+            window.__f24SessionChecked = true;
         }
 
         // ===== AUTO LOGIN TIMER =====
@@ -6895,7 +6926,17 @@ window.submitConvert=async function(){
  document.documentElement.classList.add('in-telegram');
  try{TG.ready();TG.expand();TG.setHeaderColor&&TG.setHeaderColor('#17130a');TG.setBackgroundColor&&TG.setBackgroundColor('#0b0b12');}catch(e){}
  const tu=(TG.initDataUnsafe||{}).user||{};
- setTimeout(()=>{try{if(currentUserKey)enterApp();else goAuth('register');}catch(e){}},1200);
+ // শুরুতে ল্যান্ডিং পেজ: অ্যাকাউন্ট থাকলে শুধু "লগইন" (এক ট্যাপে অটো লগইন), না থাকলে শুধু "রেজিস্ট্রেশন"
+ (function(){const t0=Date.now();const iv=setInterval(()=>{if(!window.__f24SessionChecked&&Date.now()-t0<8000)return;clearInterval(iv);try{
+   const known=!!currentUserKey;
+   document.documentElement.classList.add(known?'tg-known':'tg-new');
+   if(known){document.querySelectorAll('.lp-user').forEach(b=>{b.innerHTML='<i class="fas fa-right-to-bracket me-1"></i> লগইন';});}
+   else{
+    document.querySelectorAll('.lp-guest').forEach(b=>{if(/goAuth\('register'\)/.test(b.getAttribute('onclick')||''))b.textContent='রেজিস্ট্রেশন করুন';});
+    const cta=document.querySelector('.lp-hero .lp-cta');
+    if(cta&&!document.getElementById('tgLoginHint'))cta.insertAdjacentHTML('afterend','<div id="tgLoginHint" style="margin-top:10px;font-size:.85rem;opacity:.85">আগে থেকে অ্যাকাউন্ট আছে? <a onclick="goAuth(\'login\')" style="cursor:pointer;text-decoration:underline">লগইন করুন</a></div>');
+   }
+ }catch(e){}},200);})();
  let saved=false;
  const gate=()=>{
   if(typeof currentUserKey==='undefined'||!currentUserKey)return;
@@ -6911,6 +6952,24 @@ window.submitConvert=async function(){
   else{document.getElementById('tgHelp').innerHTML='Open <a href="https://t.me/'+tgBot()+'" style="color:#f4d58a">@'+tgBot()+'</a>, press Start, then come back and tap Allow.';TG.openTelegramLink&&TG.openTelegramLink('https://t.me/'+tgBot());setTimeout(done,2500);}
  };
  setInterval(()=>{gate();try{if(currentUserKey&&!window._tgLoggedOut&&TG.CloudStorage&&window._tgSavedKey!==currentUserKey){window._tgSavedKey=currentUserKey;TG.CloudStorage.setItem('f24s',currentUserKey);}}catch(e){}},1500);
+})();
+
+// ===== ফ্রিল্যান্সার / বায়ার আলাদা ইউজার =====
+// role='worker': শুধু কাজ করবে (কাজ আপলোড বন্ধ) | role='buyer': কাজ আপলোড করবে, লগইনের পর সরাসরি Create পেজে যায়
+// role না থাকলে (পুরনো ইউজার) আগের মতো সব সুবিধা থাকে।
+(function(){
+ const roleOf=()=>{try{return(currentUser&&currentUser.role)||'';}catch(e){return '';}};
+ let routed=false;
+ const apply=()=>{try{const r=roleOf(),h=document.documentElement;
+  h.classList.toggle('role-worker',r==='worker');h.classList.toggle('role-buyer',r==='buyer');
+  const app=document.getElementById('userApp');const inApp=!!app&&getComputedStyle(app).display!=='none';
+  if(r==='buyer'&&inApp&&!routed){routed=true;setTimeout(()=>{try{navigateTo('create');}catch(e){}},300);}
+  if(!inApp&&!currentUserKey)routed=false;}catch(e){}};
+ setInterval(apply,1200);
+ const wrap=()=>{const n=window.navigateTo;if(typeof n!=='function'||n.__roleWrapped)return;
+  const w=function(p){if(p==='create'&&roleOf()==='worker'){try{showToast('ফ্রিল্যান্সার অ্যাকাউন্টে কাজ আপলোড করা যায় না — কাজ আপলোড করতে "বায়ার" অ্যাকাউন্ট খুলুন');}catch(e){}return;}return n.apply(this,arguments);};
+  w.__roleWrapped=true;window.navigateTo=w;};
+ setTimeout(wrap,500);setTimeout(wrap,3000);
 })();
 
 // ===== 10-level referral network on the Level page =====
